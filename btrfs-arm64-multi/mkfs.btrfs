@@ -1,0 +1,8 @@
+#!/system/bin/sh
+case "$0" in
+    */*) tool_dir=${0%/*} ;;
+    *) tool_dir=. ;;
+esac
+tool_dir=$(CDPATH= cd -P "$tool_dir" && pwd) || exit 1
+unset LD_PRELOAD LD_LIBRARY_PATH
+exec "$tool_dir/lib/ld-linux-aarch64.so.1" --inhibit-cache --library-path "$tool_dir/lib" "$tool_dir/libexec/${0##*/}" "$@"

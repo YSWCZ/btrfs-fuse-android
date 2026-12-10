@@ -1,0 +1,19 @@
+# Android ARM64 的 Btrfs-FUSE 多设备版
+
+本仓库保存 2026-12-09 的工具包。Android 通过 FUSE 调用用户态的 Linux 6.6 Btrfs 实现，可以直接读写标准 Btrfs 分区。使用成品需要 ARM64 Android、可用的 FUSE，以及能打开目标块设备和 `/dev/fuse` 的权限。
+
+手机上下载并解压 `btrfs-arm64-multi.tar.gz` 即可使用。仓库的 `btrfs-arm64-multi/` 目录也保存了原包里的全部文件，包括启动脚本、可执行文件和运行库。[下载原包](https://github.com/YSWCZ/btrfs-fuse-android/releases/tag/arm64-multi-20261209) · [原包使用说明和实测范围](btrfs-arm64-multi/README.md)
+
+如果按“大分区独立、回收的小分区另组一卷”布局，两个文件系统各自挂载。以后再回收小分区时，原包说明中 `device add` 的目标挂载点应选小分区组成的第二个卷。
+
+## 源码与重建
+
+自定义 FUSE 前端、多设备管理、控制接口、客户端、Makefile 和 btrfs-progs 补丁均保存在 Git 中。[浏览源码](btrfs-arm64-multi/src/) · [构建步骤和依赖版本](btrfs-arm64-multi/SOURCES.md) · [随包许可证](btrfs-arm64-multi/licenses/)
+
+同一版 Release 还归档了三个构建附件。
+
+- `btrfs-progs-v6.14.tar.xz` 是官方 6.14 源码包。按构建说明应用仓库里的补丁并复制 `lkl-features.h`，即可得到配套管理命令的源码。
+- `lkl-linux-9c51103caa1481493ebbbaf858f016e7f25ab921.tar.gz` 保存了此版 LKL 的完整源码，包含实际使用的 Linux Btrfs 实现。[上游提交](https://github.com/lkl/linux/commit/9c51103caa1481493ebbbaf858f016e7f25ab921)
+- `lkl-arm64-sdk.tar.gz` 保存了同一 Nix 构建产出的 ARM64 `lib/liblkl.a` 和 `include/`。在 ARM64 Linux 上重建前端时，可以直接链接这份静态库。压缩包的 `provenance/` 目录保存了原始 Nix 缓存元数据和构建配方。[对应的 Nix 构建](https://hydra.nixos.org/build/353538648)
+
+将四个压缩包与 `SHA256SUMS` 下载到同一目录后，执行 `sha256sum -c SHA256SUMS` 可逐一校验。[校验清单](SHA256SUMS)

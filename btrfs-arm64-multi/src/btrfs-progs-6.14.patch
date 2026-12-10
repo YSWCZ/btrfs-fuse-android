@@ -1,0 +1,379 @@
+--- a/cmds/device.c
++++ b/cmds/device.c
+@@ -40,6 +40,7 @@
+ #include "cmds/commands.h"
+ #include "cmds/filesystem-usage.h"
+ #include "mkfs/common.h"
++#include "lkl-features.h"
+ 
+ static const char * const device_cmd_group_usage[] = {
+ 	"btrfs device <command> [<args>]",
+@@ -56,6 +57,19 @@
+ 	NULL
+ };
+ 
++struct device_prep {
++	int fd;
++	const char *path;
++	unsigned int flags;
++};
++
++static int prepare_add_device(void *arg)
++{
++	struct device_prep *p = arg;
++	u64 bytes = 0;
++	return btrfs_prepare_device(p->fd, p->path, &bytes, 0, p->flags) ? -EIO : 0;
++}
++
+ static int cmd_device_add(const struct cmd_struct *cmd,
+ 			  int argc, char **argv)
+ {
+@@ -65,6 +79,7 @@
+ 	bool force = false;
+ 	int last_dev;
+ 	bool enqueue = false;
++	bool managed;
+ 	int zoned;
+ 	struct btrfs_ioctl_feature_flags feature_flags;
+ 
+@@ -121,11 +136,16 @@
+ 		return 1;
+ 	}
+ 	zoned = (feature_flags.incompat_flags & BTRFS_FEATURE_INCOMPAT_ZONED);
++	managed = lkl_btrfs_is_mount && lkl_btrfs_is_mount(fdmnt);
++	if (managed && !lkl_btrfs_add_device) {
++		error("device add requires the matching userspace Btrfs control library");
++		close(fdmnt);
++		return 1;
++	}
+ 
+ 	for (i = optind; i < last_dev; i++){
+ 		struct btrfs_ioctl_vol_args ioctl_args;
+ 		int	devfd, res;
+-		u64 dev_block_count = 0;
+ 		char *path;
+ 
+ 		if (!zoned && zoned_model(argv[i]) == ZONED_HOST_MANAGED) {
+@@ -142,17 +162,31 @@
+ 			continue;
+ 		}
+ 
+-		devfd = open(argv[i], O_RDWR);
++		devfd = open(argv[i], managed ? O_RDWR | O_EXCL | O_DSYNC | O_CLOEXEC : O_RDWR);
+ 		if (devfd < 0) {
+ 			error("unable to open device '%s'", argv[i]);
+ 			ret++;
+ 			continue;
+ 		}
+ 
+-		res = btrfs_prepare_device(devfd, argv[i], &dev_block_count, 0,
+-				PREP_DEVICE_ZERO_END | PREP_DEVICE_VERBOSE |
+-				(discard ? PREP_DEVICE_DISCARD : 0) |
+-				(zoned ? PREP_DEVICE_ZONED : 0));
++		struct device_prep prep = {
++			.fd = devfd,
++			.path = argv[i],
++			.flags = PREP_DEVICE_ZERO_END | PREP_DEVICE_VERBOSE |
++				 (discard ? PREP_DEVICE_DISCARD : 0) |
++				 (zoned ? PREP_DEVICE_ZONED : 0),
++		};
++		if (managed) {
++			res = lkl_btrfs_add_device(fdmnt, devfd, force, prepare_add_device, &prep);
++			close(devfd);
++			if (res) {
++				error("adding %s to the userspace Btrfs volume: %s", argv[i],
++				      strerror(-res));
++				ret++;
++			}
++			continue;
++		}
++		res = prepare_add_device(&prep);
+ 		close(devfd);
+ 		if (res) {
+ 			ret++;
+@@ -224,7 +258,19 @@
+ 
+ 	mntpnt = argv[argc - 1];
+ 
+-	fdmnt = btrfs_open_dir(mntpnt);
++	/* On a managed mount, statfs may wait for the device-list mutex
++	 * held by the removal we are trying to cancel. Identify the mount
++	 * through its FUSE control endpoint without entering guest statfs. */
++	fdmnt = -1;
++	if (argc - optind == 2 && !strcmp(argv[optind], "cancel") && lkl_btrfs_is_mount) {
++		fdmnt = open(mntpnt, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++		if (fdmnt >= 0 && !lkl_btrfs_is_mount(fdmnt)) {
++			close(fdmnt);
++			fdmnt = -1;
++		}
++	}
++	if (fdmnt < 0)
++		fdmnt = btrfs_open_dir(mntpnt);
+ 	if (fdmnt < 0)
+ 		return 1;
+ 
+--- a/cmds/scrub.c
++++ b/cmds/scrub.c
+@@ -55,6 +55,7 @@
+ #include "common/string-utils.h"
+ #include "common/help.h"
+ #include "cmds/commands.h"
++#include "lkl-features.h"
+ 
+ static unsigned unit_mode = UNITS_DEFAULT;
+ 
+@@ -442,36 +443,29 @@
+ 	return sigaction(SIGINT, &sa, NULL);
+ }
+ 
++static int scrub_state_base(char *dst, size_t size, const char *base)
++{
++	const char *dir = getenv("BTRFS_SCRUB_STATE_DIR");
++	int n;
++
++	if (dir && *dir) {
++		if (*dir != '/') return -EINVAL;
++		n = snprintf(dst, size, "%s/%s", dir, strrchr(base, '/') + 1);
++	} else {
++		n = snprintf(dst, size, "%s", base);
++	}
++	return n < 0 || (size_t)n >= size ? -ENAMETOOLONG : 0;
++}
++
+ static int scrub_datafile(const char *fn_base, const char *fn_local,
+ 				const char *fn_tmp, char *datafile, int size)
+ {
+-	int ret;
+-	int end = size - 2;
+-
+-	datafile[end + 1] = '\0';
+-	strncpy(datafile, fn_base, end);
+-	ret = strlen(datafile);
+-
+-	if (ret + 1 > end)
+-		return -EOVERFLOW;
+-
+-	datafile[ret] = '.';
+-	strncpy(datafile + ret + 1, fn_local, end - ret - 1);
+-	ret = strlen(datafile);
+-
+-	if (ret + 1 > end)
+-		return -EOVERFLOW;
+-
+-	if (fn_tmp) {
+-		datafile[ret] = '_';
+-		strncpy(datafile + ret + 1, fn_tmp, end - ret - 1);
+-		ret = strlen(datafile);
+-
+-		if (ret > end)
+-			return -EOVERFLOW;
+-	}
+-
+-	return 0;
++	char base[PATH_MAX];
++	int ret = scrub_state_base(base, sizeof(base), fn_base);
++	if (ret) return ret;
++	ret = snprintf(datafile, size, "%s.%s%s%s", base, fn_local,
++		       fn_tmp ? "_" : "", fn_tmp ? fn_tmp : "");
++	return ret < 0 || ret >= size ? -ENAMETOOLONG : 0;
+ }
+ 
+ static int scrub_open_file(const char *datafile, int m)
+@@ -945,9 +939,14 @@
+ 	return err;
+ }
+ 
++static u64 read_scrub_device_limit(int fd, u64 devid);
++static int write_scrub_device_limit(int fd, u64 devid, u64 limit);
++
+ static void *scrub_one_dev(void *ctx)
+ {
+ 	struct scrub_progress *sp = ctx;
++	const u64 devid = sp->scrub_args.devid;
++	const bool override = sp->limit != sp->old_limit;
+ 	int ret;
+ 	struct timeval tv;
+ 
+@@ -961,12 +960,27 @@
+ 	if (ret)
+ 		warning("setting ioprio failed: %m (ignored)");
+ 
++	if (override) {
++		ret = write_scrub_device_limit(sp->fd, devid, sp->limit);
++		if (ret < 0) {
++			sp->ioctl_errno = -ret;
++			ret = -1;
++			goto finished;
++		}
++	}
+ 	ret = ioctl(sp->fd, BTRFS_IOC_SCRUB, &sp->scrub_args);
++	sp->ioctl_errno = ret < 0 ? errno : 0;
++	if (override && read_scrub_device_limit(sp->fd, devid) == sp->limit) {
++		int reset = write_scrub_device_limit(sp->fd, devid, sp->old_limit);
++		if (reset < 0)
++			warning("failed to restore scrub limit on devid %llu: %s",
++				devid, strerror(-reset));
++	}
++finished:
+ 	gettimeofday(&tv, NULL);
+ 	sp->ret = ret;
+ 	sp->stats.duration = tv.tv_sec - sp->stats.t_start;
+ 	sp->stats.canceled = !!ret;
+-	sp->ioctl_errno = errno;
+ 	ret = pthread_mutex_lock(&sp->progress_mutex);
+ 	if (ret)
+ 		return ERR_PTR(-ret);
+@@ -1210,6 +1224,10 @@
+ 	u64 limit;
+ 	int ret;
+ 
++	struct lkl_scrub_limit ctl = { .devid = devid };
++	if (ioctl(fd, GET_SCRUB_LIMIT, &ctl) == 0)
++		return ctl.bytes_per_second;
++
+ 	/* /sys/fs/btrfs/FSID/devinfo/1/scrub_speed_max */
+ 	snprintf(path, sizeof(path), "devinfo/%llu/scrub_speed_max", devid);
+ 	ret = sysfs_read_fsid_file_u64(fd, path, &limit);
+@@ -1218,10 +1236,16 @@
+ 	return limit;
+ }
+ 
+-static u64 write_scrub_device_limit(int fd, u64 devid, u64 limit)
++static int write_scrub_device_limit(int fd, u64 devid, u64 limit)
+ {
+ 	char path[PATH_MAX] = { 0 };
+ 	int ret;
++
++	struct lkl_scrub_limit ctl = { .devid = devid, .bytes_per_second = limit };
++	if (ioctl(fd, SET_SCRUB_LIMIT, &ctl) == 0)
++		return 0;
++	if (errno != ENOTTY && errno != EOPNOTSUPP)
++		return -errno;
+ 
+ 	/* /sys/fs/btrfs/FSID/devinfo/1/scrub_speed_max */
+ 	snprintf(path, sizeof(path), "devinfo/%llu/scrub_speed_max", devid);
+@@ -1265,13 +1289,14 @@
+ 	pthread_t t_prog;
+ 	struct scrub_file_record **past_scrubs = NULL;
+ 	struct scrub_file_record *last_scrub = NULL;
+-	char datafile[] = SCRUB_DATA_FILE;
++	char datafile[PATH_MAX];
+ 	char fsid[BTRFS_UUID_UNPARSED_SIZE];
+ 	char sock_path[PATH_MAX] = "";
+ 	struct scrub_progress_cycle spc;
+ 	pthread_mutex_t spc_write_mutex = PTHREAD_MUTEX_INITIALIZER;
+ 	void *terr;
+ 	u64 throughput_limit = 0;
++	bool limit_given = false;
+ 	u64 devid;
+ 	bool force = false;
+ 	bool nothing_to_resume = false;
+@@ -1316,6 +1341,7 @@
+ 			break;
+ 		case GETOPT_VAL_LIMIT:
+ 			throughput_limit = arg_strtou64_with_suffix(optarg);
++			limit_given = true;
+ 			break;
+ 		default:
+ 			usage_unknown_option(cmd, argv);
+@@ -1331,6 +1357,10 @@
+ 	if (bconf.verbose == BTRFS_BCONF_QUIET && do_print)
+ 		do_print = false;
+ 
++	if (scrub_state_base(datafile, sizeof(datafile), SCRUB_DATA_FILE)) {
++		error("invalid scrub state directory");
++		return 1;
++	}
+ 	if (mkdir_p(datafile)) {
+ 		warning("cannot create scrub data file, mkdir %s failed: %m, status recording disabled",
+ 			datafile);
+@@ -1410,12 +1440,6 @@
+ 	for (i = 0; i < fi_args.num_devices; ++i) {
+ 		devid = di_args[i].devid;
+ 		sp[i].old_limit = read_scrub_device_limit(fdmnt, devid);
+-		ret = write_scrub_device_limit(fdmnt, devid, throughput_limit);
+-		if (ret < 0) {
+-			errno = -ret;
+-			warning("failed to set scrub throughput limit on devid %llu: %m",
+-				devid);
+-		}
+ 		ret = pthread_mutex_init(&sp[i].progress_mutex, NULL);
+ 		if (ret) {
+ 			errno = ret;
+@@ -1445,7 +1469,7 @@
+ 		sp[i].scrub_args.flags = readonly ? BTRFS_SCRUB_READONLY : 0;
+ 		sp[i].ioprio_class = ioprio_class;
+ 		sp[i].ioprio_classdata = ioprio_classdata;
+-		sp[i].limit = read_scrub_device_limit(fdmnt, devid);
++		sp[i].limit = limit_given ? throughput_limit : sp[i].old_limit;
+ 	}
+ 
+ 	if (!n_start && !n_resume) {
+@@ -1474,6 +1498,7 @@
+ 		if (!ret || errno != ECONNREFUSED) {
+ 			/* ... yes, so scrub must be running. error out */
+ 			error("scrub already running");
++			err = 1;
+ 			close(prg_fd);
+ 			prg_fd = -1;
+ 			goto out;
+@@ -1519,6 +1544,8 @@
+ 
+ 		if (pid) {
+ 			int stat;
++			/* The child owns the live progress socket. */
++			sock_path[0] = '\0';
+ 			scrub_handle_sigint_parent();
+ 			pr_verbose(LOG_DEFAULT,
+ 				   "scrub %s on %s, fsid %s (pid=%d)\n",
+@@ -1595,14 +1622,6 @@
+ 
+ 	err = 0;
+ 	for (i = 0; i < fi_args.num_devices; ++i) {
+-		/* Revert to the older scrub limit. */
+-		ret = write_scrub_device_limit(fdmnt, di_args[i].devid, sp[i].old_limit);
+-		if (ret < 0) {
+-			errno = -ret;
+-			warning("failed to reset scrub throughput limit on devid %llu: %m",
+-				di_args[i].devid);
+-		}
+-
+ 		if (sp[i].skip)
+ 			continue;
+ 		devid = di_args[i].devid;
+--- a/cmds/send.c
++++ b/cmds/send.c
+@@ -38,6 +38,7 @@
+ #include "common/string-utils.h"
+ #include "common/messages.h"
+ #include "cmds/commands.h"
++#include "lkl-features.h"
+ 
+ #define BTRFS_SEND_BUF_SIZE_V1	(SZ_64K)
+ #define BTRFS_MAX_COMPRESSED	(SZ_128K)
+@@ -436,12 +437,14 @@
+ 	sctx->root_path = NULL;
+ }
+ 
+-static u32 get_sysfs_proto_supported(void)
++static u32 get_sysfs_proto_supported(int fd)
+ {
+ 	int ret;
+ 	u64 version;
+ 
+-	ret = sysfs_read_file_u64("features/send_stream_version", &version);
++	ret = ioctl(fd, GET_SEND_PROTOCOL, &version);
++	if (ret < 0)
++		ret = sysfs_read_file_u64("features/send_stream_version", &version);
+ 	if (ret < 0) {
+ 		/*
+ 		 * No file or error is either no version support or old kernel
+@@ -746,7 +749,7 @@
+ 	if ((send_flags & BTRFS_SEND_FLAG_NO_FILE_DATA) && bconf.verbose > 1)
+ 		if (bconf.verbose > 1)
+ 			pr_stderr(LOG_DEFAULT, "Mode NO_FILE_DATA enabled\n");
+-	send.proto_supported = get_sysfs_proto_supported();
++	send.proto_supported = get_sysfs_proto_supported(send.mnt_fd);
+ 	if (send.proto_supported == 1) {
+ 		if (send.proto > send.proto_supported) {
+ 			error("requested version %u but kernel supports only %u",

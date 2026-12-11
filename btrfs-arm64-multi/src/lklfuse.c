@@ -20,7 +20,19 @@
 #include "members.h"
 #include <mntent.h>
 
+#ifdef LKLFUSE_VIRTIO_FLUSH
+#define LKLFUSE_VERSION "0.3-perf-20261211"
+#else
 #define LKLFUSE_VERSION "0.3"
+#endif
+
+/* Keep directory cookies and a full getdents batch between FUSE requests. */
+struct lklfuse_dir {
+	int fd;
+	off_t offset;
+	size_t pos, len;
+	char buf[64 * 1024];
+};
 
 struct lklfuse {
 	const char *file;
@@ -434,74 +446,84 @@ static int lklfuse_removexattr(const char *path, const char *name)
 
 static int lklfuse_opendir(const char *path, struct fuse_file_info *fi)
 {
-	struct lkl_dir *dir;
-	int err;
-
-	dir = lkl_opendir(path, &err);
+	struct lklfuse_dir *dir = calloc(1, sizeof(*dir));
 	if (!dir)
+		return -ENOMEM;
+	dir->fd = lkl_sys_open(path, LKL_O_RDONLY | LKL_O_DIRECTORY, 0);
+	if (dir->fd < 0) {
+		int err = dir->fd;
+		free(dir);
 		return err;
+	}
 
 	fi->fh = (uintptr_t)dir;
 
 	return 0;
 }
 
-/** Read directory
- *
- * This supersedes the old getdir() interface.  New applications
- * should use this.
- *
- * The filesystem may choose between two modes of operation:
- *
- * 1) The readdir implementation ignores the offset parameter, and
- * passes zero to the filler function's offset.  The filler
- * function will not return '1' (unless an error happens), so the
- * whole directory is read in a single readdir operation.  This
- * works just like the old getdir() method.
- *
- * 2) The readdir implementation keeps track of the offsets of the
- * directory entries.  It uses the offset parameter and always
- * passes non-zero offset to the filler function.  When the buffer
- * is full (or an error happens) the filler function will return
- * '1'.
- *
- * Introduced in version 2.3
- */
 static int lklfuse_readdir(const char *path, void *buf, fuse_fill_dir_t fill,
 			 off_t off, struct fuse_file_info *fi,
 			 enum fuse_readdir_flags flags)
 {
-	struct lkl_dir *dir = (struct lkl_dir *)(uintptr_t)fi->fh;
-	struct lkl_linux_dirent64 *de;
+	struct lklfuse_dir *dir = (struct lklfuse_dir *)(uintptr_t)fi->fh;
 
-	while ((de = lkl_readdir(dir))) {
+	if (off != dir->offset) {
+		long ret = lkl_sys_lseek(dir->fd, off, LKL_SEEK_SET);
+		if (ret < 0)
+			return ret;
+		dir->pos = dir->len = 0;
+		dir->offset = off;
+	}
+	for (;;) {
+		if (dir->pos == dir->len) {
+			long ret = lkl_sys_getdents64(dir->fd,
+				(struct lkl_linux_dirent64 *)dir->buf, sizeof(dir->buf));
+			if (ret <= 0)
+				return ret;
+			dir->pos = 0;
+			dir->len = ret;
+		}
+		struct lkl_linux_dirent64 *de = (void *)(dir->buf + dir->pos);
+		size_t header = offsetof(struct lkl_linux_dirent64, d_name);
+		if (dir->len - dir->pos < header + 1 ||
+		    de->d_reclen < header + 1 || de->d_reclen > dir->len - dir->pos ||
+		    !memchr(de->d_name, 0, de->d_reclen - header))
+			return -EIO;
 		struct stat st = { 0, };
+		enum fuse_fill_dir_flags fill_flags = 0;
 
 		st.st_ino = de->d_ino;
 		st.st_mode = de->d_type << 12;
+		if (flags & FUSE_READDIR_PLUS) {
+			struct lkl_stat lst;
+			if (!lkl_sys_fstatat(dir->fd, de->d_name, &lst,
+					    LKL_AT_SYMLINK_NOFOLLOW)) {
+				lklfuse_xlat_stat(&lst, &st);
+				fill_flags = FUSE_FILL_DIR_PLUS;
+			}
+		}
 
-		if (fill(buf, de->d_name, &st, 0, 0))
-			break;
+		/* Do not consume an entry which did not fit in the reply. */
+		if (fill(buf, de->d_name, &st, de->d_off, fill_flags))
+			return 0;
+		dir->pos += de->d_reclen;
+		dir->offset = de->d_off;
 	}
-
-	if (!de)
-		return lkl_errdir(dir);
-
-	return 0;
 }
 
 static int lklfuse_releasedir(const char *path, struct fuse_file_info *fi)
 {
-	struct lkl_dir *dir = (struct lkl_dir *)(uintptr_t)fi->fh;
-
-	return lkl_closedir(dir);
+	struct lklfuse_dir *dir = (struct lklfuse_dir *)(uintptr_t)fi->fh;
+	int ret = lkl_sys_close(dir->fd);
+	free(dir);
+	return ret;
 }
 
 static int lklfuse_fsyncdir(const char *path, int datasync,
 			  struct fuse_file_info *fi)
 {
-	struct lkl_dir *dir = (struct lkl_dir *)(uintptr_t)fi->fh;
-	int fd = lkl_dirfd(dir);
+	struct lklfuse_dir *dir = (struct lklfuse_dir *)(uintptr_t)fi->fh;
+	int fd = dir->fd;
 
 	if (datasync)
 		return lkl_sys_fdatasync(fd);
@@ -560,10 +582,9 @@ static void *lklfuse_init(struct fuse_conn_info *conn, struct fuse_config *cfg)
 	if (!strcmp(lklfuse.type, "btrfs"))
 		fuse_set_feature_flag(conn, FUSE_CAP_IOCTL_DIR);
 	cfg->nullpath_ok = 1;
-	/* disable fuse lookup and attr caches */
-	cfg->entry_timeout = 0;
-	cfg->attr_timeout = 0;
-	cfg->negative_timeout = 0;
+	/* Honor libfuse's cache options (one-second positive caches by default).
+	 * Administrative changes bypass FUSE, so keep negative caching disabled
+	 * by default and allow strict entry_timeout=0,attr_timeout=0 mounts. */
 	/* lkl provides valid st_ino values */
 	cfg->use_ino = 1;
 
@@ -578,7 +599,7 @@ static int lklfuse_admin(const char *path, unsigned int cmd, void *arg,
 	if (!fi || (flags & FUSE_IOCTL_COMPAT))
 		return -ENOTTY;
 	int fd = (flags & FUSE_IOCTL_DIR)
-		? lkl_dirfd((struct lkl_dir *)(uintptr_t)fi->fh) : (int)fi->fh;
+		? ((struct lklfuse_dir *)(uintptr_t)fi->fh)->fd : (int)fi->fh;
 	const struct fuse_context *ctx = fuse_get_context();
 	return admin_identify(cmd, data, fd, ctx->uid, ctx->pid);
 }

@@ -10,6 +10,10 @@ BUNDLE ?= ..
 MEMBER_LIBS ?= -lblkid -luuid
 all: $(BUNDLE)/libexec/lklfuse $(BUNDLE)/lib/libbtrfs-control.so
 
+.PHONY: all perf
+perf:
+	sh perf/build.sh "$(LKL_SDK)" "$(BUNDLE)"
+
 $(BUNDLE)/libexec/lklfuse: lklfuse.c admin.c members.c members.h control.c control.h lkl-features.h admin.h
 	$(CC) $(CFLAGS) -fPIE -pie -D_FILE_OFFSET_BITS=64 -I$(LKL_INCLUDE) $(FUSE_FLAGS) lklfuse.c admin.c members.c control.c $(MEMBER_LIBS) $(LKL_ARCHIVE) $(FUSE_LIB) -ldl -pthread -lrt -o $@
 

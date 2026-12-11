@@ -9,6 +9,8 @@
 
 ## 重建管理工具
 
+2026-12-11 性能版的额外块设备前端和构建脚本位于 `src/perf/`，固定使用下述同版 SDK，另见 [PERFORMANCE.md](PERFORMANCE.md)。原始归档中的可执行文件保持原版本。
+
 在 ARM64 Linux 构建机上准备 C 编译器、pkg-config、libfuse3、libblkid、libuuid 的开发头文件和链接库。构建管理程序还需要 btrfs-progs 的常规依赖，包括 libudev、LZO、Zstd 和 zlib 的开发包。请使用与包内运行库 ABI 兼容的版本。本包的 libfuse SONAME 为 `libfuse3.so.4`。在工具包目录中运行以下命令，指定同一 Nix 构建的 LKL 头文件和静态库。手机上使用成品只需解压。
 
 ```sh

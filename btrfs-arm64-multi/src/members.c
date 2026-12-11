@@ -23,6 +23,7 @@ struct member {
     char *input;
     char *path;
     struct lkl_disk disk;
+    int claim_fd;
     struct stat st;
     int disk_id;
     unsigned int part;
@@ -31,7 +32,7 @@ struct member {
     bool active;
 };
 
-static struct member primary = {.disk.fd = -1}, *last = &primary;
+static struct member primary = {.disk.fd = -1, .claim_fd = -1}, *last = &primary;
 static int guest_root = -1;
 static bool read_only;
 /* Serialize changes, but never hold the registry lock across guest I/O or
@@ -107,6 +108,7 @@ int members_option(const char *path)
     if (!m)
         return -ENOMEM;
     m->disk.fd = -1;
+    m->claim_fd = -1;
     m->input = strdup(path);
     if (!m->input) {
         free(m);
@@ -129,7 +131,13 @@ int members_open(const char *name, int part, int ro, const char *type)
     primary.part = part;
     read_only = ro;
     for (struct member *m = &primary; m; m = m->next) {
+        /* Buffered backing writes require the matching FLUSH-capable virtio
+         * backend. Keep the original durability policy for normal builds. */
+#ifdef LKLFUSE_VIRTIO_FLUSH
+        int flags = ro ? O_RDONLY : O_RDWR;
+#else
         int flags = ro ? O_RDONLY : O_RDWR | O_DSYNC;
+#endif
         /* O_EXCL also excludes a mounted native block device. For regular
          * files flock on the same open description protects the backing image. */
         m->disk.fd = open(m->input, flags | O_CLOEXEC | O_EXCL);
@@ -284,7 +292,16 @@ int members_unmount(char *mountpoint)
         if (e < 0)
             return e;
     }
-    return lkl_umount_timeout(mountpoint, 0, 1000);
+    /* LKL may defer the final mount teardown until after umount returns.
+     * Halting immediately can otherwise discard metadata which was never
+     * fsynced by an application. Commit before starting that teardown. */
+    int fd = lkl_sys_open(mountpoint, LKL_O_RDONLY | LKL_O_DIRECTORY, 0);
+    if (fd < 0)
+        return fd;
+    int sync_error = lkl_sys_syncfs(fd);
+    lkl_sys_close(fd);
+    int e = lkl_umount_timeout(mountpoint, 0, 1000);
+    return sync_error < 0 ? sync_error : e;
 }
 
 static int writable(int fd)
@@ -322,6 +339,8 @@ static void free_member(struct member *m)
 {
     if (m->disk.fd >= 0)
         close(m->disk.fd);
+    if (m->claim_fd >= 0)
+        close(m->claim_fd);
     free(m->path);
     free(m->input);
     if (m != &primary)
@@ -344,6 +363,7 @@ long members_add(int sock, int fsfd, int hostfd, int force)
     struct member *m = calloc(1, sizeof(*m));
     if (!m)
         return -ENOMEM;
+    m->claim_fd = -1;
     m->disk.fd = fcntl(hostfd, F_DUPFD_CLOEXEC, 0);
     m->disk_id = -1;
     pthread_mutex_lock(&changes);
@@ -366,6 +386,24 @@ long members_add(int sock, int fsfd, int hostfd, int force)
         if (!e && !uuid_compare(uuid, fs.fsid))
             e = -EEXIST;
     }
+    /* SCM_RIGHTS preserves the CLI's O_DSYNC open description. Reopen the
+     * pinned device for the backend so the CLI retains its preparation
+     * policy and every member uses the same FLUSH-aware write policy. */
+#ifdef LKLFUSE_VIRTIO_FLUSH
+    if (!e) {
+        char link[64];
+        snprintf(link, sizeof(link), "/proc/self/fd/%d", m->disk.fd);
+        int fd = open(link, O_RDWR | O_CLOEXEC);
+        if (fd < 0)
+            e = -errno;
+        else {
+            /* Retain the original exclusive claim and flock for the whole
+             * membership lifetime, including CLI preparation. */
+            m->claim_fd = m->disk.fd;
+            m->disk.fd = fd;
+        }
+    }
+#endif
     if (!e) {
         m->disk_id = lkl_disk_add(&m->disk);
         e = m->disk_id < 0 ? m->disk_id : guest_node(m, true);

@@ -1,5 +1,7 @@
 # Android ARM64 的 Btrfs-FUSE 多设备版
 
+2026-12-11 新增了可重建的性能版：改进 FLUSH、目录批量读取和属性缓存，并补齐退出前同步。[下载性能版](https://github.com/YSWCZ/btrfs-fuse-android/releases/tag/arm64-perf-20261211) · [性能数据、构建与使用](btrfs-arm64-multi/PERFORMANCE.md)。下述 Release 是 2026-12-09 原始归档。
+
 本仓库保存 2026-12-09 的工具包。Android 通过 FUSE 调用用户态的 Linux 6.6 Btrfs 实现，可以直接读写标准 Btrfs 分区。使用成品需要 ARM64 Android、可用的 FUSE，以及能打开目标块设备和 `/dev/fuse` 的权限。
 
 手机上下载并解压 `btrfs-arm64-multi.tar.gz` 即可使用。仓库的 `btrfs-arm64-multi/` 目录也保存了原包里的全部文件，包括启动脚本、可执行文件和运行库。[下载原包](https://github.com/YSWCZ/btrfs-fuse-android/releases/tag/arm64-multi-20261209) · [原包使用说明和实测范围](btrfs-arm64-multi/README.md)

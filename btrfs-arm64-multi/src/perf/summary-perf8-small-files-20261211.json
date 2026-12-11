@@ -1,0 +1,1170 @@
+{
+  "driver_sha256": "f835989933b01cfb0ba70ceec8bbaf9d2fa00b017bdb5653dbdb0bd7ec6b46e6",
+  "full_runs": 38,
+  "all_files_remount_verified": true,
+  "max_driver_Swap_KiB": 0,
+  "timing_groups": [
+    {
+      "image_MiB": 512,
+      "memory_MiB": 256,
+      "clients": 1,
+      "runs": [
+        "01-timing-1",
+        "06-timing-1",
+        "08-timing-1"
+      ],
+      "phases": {
+        "create": {
+          "operations": 1536,
+          "median_operations_s": 1720.8698179073936,
+          "min_operations_s": 1720.8433103810055,
+          "max_operations_s": 2121.9725545698325,
+          "median_seconds": 0.8925718749997031,
+          "median_driver_cpu_s": 0.41000000000000003,
+          "median_client_p95_us": 571.875,
+          "median_fsync_p95_us": null
+        },
+        "read_once": {
+          "operations": 1536,
+          "median_operations_s": 3826.1689921707516,
+          "min_operations_s": 2914.9627592796496,
+          "max_operations_s": 3965.2588083125866,
+          "median_seconds": 0.40144593799777795,
+          "median_driver_cpu_s": 0.29,
+          "median_client_p95_us": 418.177,
+          "median_fsync_p95_us": null
+        },
+        "read_reopen": {
+          "operations": 6144,
+          "median_operations_s": 8694.204419577358,
+          "min_operations_s": 7053.328310812999,
+          "max_operations_s": 9217.988356942456,
+          "median_seconds": 0.7066776559986465,
+          "median_driver_cpu_s": 0.35,
+          "median_client_p95_us": 196.667,
+          "median_fsync_p95_us": null
+        },
+        "overwrite": {
+          "operations": 6144,
+          "median_operations_s": 2156.9220946651435,
+          "min_operations_s": 2123.4997055514395,
+          "max_operations_s": 2355.2965189907663,
+          "median_seconds": 2.848503437002364,
+          "median_driver_cpu_s": 1.0599999999999998,
+          "median_client_p95_us": 381.197,
+          "median_fsync_p95_us": null
+        },
+        "scan_names": {
+          "operations": 64,
+          "median_operations_s": 510.9576464053589,
+          "min_operations_s": 426.4605440688508,
+          "max_operations_s": 572.8489709098368,
+          "median_seconds": 0.12525499999901513,
+          "median_driver_cpu_s": 0.05999999999999961,
+          "median_client_p95_us": 2457.969,
+          "median_fsync_p95_us": null
+        },
+        "scan_stat": {
+          "operations": 64,
+          "median_operations_s": 94.33777579613763,
+          "min_operations_s": 91.17904343370343,
+          "max_operations_s": 101.04852656266473,
+          "median_seconds": 0.6784132809989387,
+          "median_driver_cpu_s": 0.2200000000000002,
+          "median_client_p95_us": 13899.427,
+          "median_fsync_p95_us": null
+        },
+        "write_fsync": {
+          "operations": 128,
+          "median_operations_s": 1886.6446972210038,
+          "min_operations_s": 1844.398395602775,
+          "max_operations_s": 1985.1934346579494,
+          "median_seconds": 0.0678453129985428,
+          "median_driver_cpu_s": 0.050000000000000266,
+          "median_client_p95_us": 752.343,
+          "median_fsync_p95_us": 487.813
+        }
+      }
+    },
+    {
+      "image_MiB": 512,
+      "memory_MiB": 256,
+      "clients": 4,
+      "runs": [
+        "02-timing-4",
+        "05-timing-4",
+        "07-timing-4",
+        "17-timing-4-mb256",
+        "18-timing-4-mb256"
+      ],
+      "phases": {
+        "create": {
+          "operations": 1536,
+          "median_operations_s": 2309.9703702154106,
+          "min_operations_s": 2181.2185295186327,
+          "max_operations_s": 2486.107997547894,
+          "median_seconds": 0.6649435939980322,
+          "median_driver_cpu_s": 0.28,
+          "median_client_p95_us": 15080.052,
+          "median_fsync_p95_us": null
+        },
+        "read_once": {
+          "operations": 1536,
+          "median_operations_s": 6113.843467098564,
+          "min_operations_s": 5215.450905072521,
+          "max_operations_s": 6415.335270805138,
+          "median_seconds": 0.25123312499999884,
+          "median_driver_cpu_s": 0.24999999999999994,
+          "median_client_p95_us": 970.156,
+          "median_fsync_p95_us": null
+        },
+        "read_reopen": {
+          "operations": 6144,
+          "median_operations_s": 27727.000226141357,
+          "min_operations_s": 18653.536997358304,
+          "max_operations_s": 30443.628931436404,
+          "median_seconds": 0.2215890630031936,
+          "median_driver_cpu_s": 0.20000000000000007,
+          "median_client_p95_us": 232.812,
+          "median_fsync_p95_us": null
+        },
+        "overwrite": {
+          "operations": 6144,
+          "median_operations_s": 3096.9928140764973,
+          "min_operations_s": 2516.2756169665804,
+          "max_operations_s": 3280.338393425611,
+          "median_seconds": 1.9838599470022018,
+          "median_driver_cpu_s": 0.7400000000000001,
+          "median_client_p95_us": 14794.583,
+          "median_fsync_p95_us": null
+        },
+        "scan_names": {
+          "operations": 64,
+          "median_operations_s": 517.1005515993342,
+          "min_operations_s": 311.62365433421047,
+          "max_operations_s": 590.9610094282875,
+          "median_seconds": 0.12376703100017039,
+          "median_driver_cpu_s": 0.06000000000000005,
+          "median_client_p95_us": 9599.167,
+          "median_fsync_p95_us": null
+        },
+        "scan_stat": {
+          "operations": 64,
+          "median_operations_s": 175.63780240288,
+          "min_operations_s": 135.25487425308899,
+          "max_operations_s": 190.99957991690263,
+          "median_seconds": 0.364386248998926,
+          "median_driver_cpu_s": 0.2100000000000002,
+          "median_client_p95_us": 27121.094,
+          "median_fsync_p95_us": null
+        },
+        "write_fsync": {
+          "operations": 128,
+          "median_operations_s": 2465.4895982020316,
+          "min_operations_s": 2273.7428671761973,
+          "max_operations_s": 2637.3315183189493,
+          "median_seconds": 0.05191666600148892,
+          "median_driver_cpu_s": 0.04999999999999982,
+          "median_client_p95_us": 2241.354,
+          "median_fsync_p95_us": 1058.021
+        }
+      }
+    },
+    {
+      "image_MiB": 512,
+      "memory_MiB": 256,
+      "clients": 8,
+      "runs": [
+        "03-timing-8",
+        "04-timing-8",
+        "09-timing-8"
+      ],
+      "phases": {
+        "create": {
+          "operations": 1536,
+          "median_operations_s": 2404.4284688311673,
+          "min_operations_s": 1970.400694649343,
+          "max_operations_s": 2428.7506930465747,
+          "median_seconds": 0.6388212500023656,
+          "median_driver_cpu_s": 0.28,
+          "median_client_p95_us": 20467.604,
+          "median_fsync_p95_us": null
+        },
+        "read_once": {
+          "operations": 1536,
+          "median_operations_s": 5738.365694304567,
+          "min_operations_s": 5629.766560871885,
+          "max_operations_s": 6103.83297025298,
+          "median_seconds": 0.26767203099734616,
+          "median_driver_cpu_s": 0.25000000000000006,
+          "median_client_p95_us": 1963.281,
+          "median_fsync_p95_us": null
+        },
+        "read_reopen": {
+          "operations": 6144,
+          "median_operations_s": 29399.107366368542,
+          "min_operations_s": 28926.269993602848,
+          "max_operations_s": 30316.57640856927,
+          "median_seconds": 0.2089859370025806,
+          "median_driver_cpu_s": 0.20999999999999996,
+          "median_client_p95_us": 385.0,
+          "median_fsync_p95_us": null
+        },
+        "overwrite": {
+          "operations": 6144,
+          "median_operations_s": 3344.809739941379,
+          "min_operations_s": 3037.9420599157206,
+          "max_operations_s": 3443.051170659859,
+          "median_seconds": 1.8368757799980813,
+          "median_driver_cpu_s": 0.7599999999999999,
+          "median_client_p95_us": 17055.052,
+          "median_fsync_p95_us": null
+        },
+        "scan_names": {
+          "operations": 64,
+          "median_operations_s": 487.1682212070436,
+          "min_operations_s": 447.58293327315045,
+          "max_operations_s": 489.33775093288534,
+          "median_seconds": 0.13137145900327596,
+          "median_driver_cpu_s": 0.06000000000000005,
+          "median_client_p95_us": 19121.354,
+          "median_fsync_p95_us": null
+        },
+        "scan_stat": {
+          "operations": 64,
+          "median_operations_s": 184.96850924004943,
+          "min_operations_s": 162.4867240407011,
+          "max_operations_s": 185.9743719525468,
+          "median_seconds": 0.34600484300244716,
+          "median_driver_cpu_s": 0.20999999999999996,
+          "median_client_p95_us": 51545.625,
+          "median_fsync_p95_us": null
+        },
+        "write_fsync": {
+          "operations": 128,
+          "median_operations_s": 2542.004741783564,
+          "min_operations_s": 2114.4410143507794,
+          "max_operations_s": 2649.3664691743884,
+          "median_seconds": 0.05035395799859543,
+          "median_driver_cpu_s": 0.050000000000000044,
+          "median_client_p95_us": 4355.104,
+          "median_fsync_p95_us": 1400.782
+        }
+      }
+    },
+    {
+      "image_MiB": 512,
+      "memory_MiB": 512,
+      "clients": 4,
+      "runs": [
+        "16-timing-4-mb512",
+        "19-timing-4-mb512"
+      ],
+      "phases": {
+        "create": {
+          "operations": 1536,
+          "median_operations_s": 2332.836136483821,
+          "min_operations_s": 2178.388825362955,
+          "max_operations_s": 2487.283447604688,
+          "median_seconds": 0.6613247394998325,
+          "median_driver_cpu_s": 0.28500000000000003,
+          "median_client_p95_us": 14943.9845,
+          "median_fsync_p95_us": null
+        },
+        "read_once": {
+          "operations": 1536,
+          "median_operations_s": 6578.714206578671,
+          "min_operations_s": 6247.442021261924,
+          "max_operations_s": 6909.986391895418,
+          "median_seconds": 0.23407380200114858,
+          "median_driver_cpu_s": 0.23500000000000001,
+          "median_client_p95_us": 838.4894999999999,
+          "median_fsync_p95_us": null
+        },
+        "read_reopen": {
+          "operations": 6144,
+          "median_operations_s": 26546.346445200594,
+          "min_operations_s": 23835.245198832064,
+          "max_operations_s": 29257.447691569123,
+          "median_seconds": 0.23388367200095672,
+          "median_driver_cpu_s": 0.21000000000000002,
+          "median_client_p95_us": 238.80200000000002,
+          "median_fsync_p95_us": null
+        },
+        "overwrite": {
+          "operations": 6144,
+          "median_operations_s": 2821.8888685388893,
+          "min_operations_s": 2798.5975039998775,
+          "max_operations_s": 2845.180233077901,
+          "median_seconds": 2.177413384499232,
+          "median_driver_cpu_s": 0.945,
+          "median_client_p95_us": 14801.4585,
+          "median_fsync_p95_us": null
+        },
+        "scan_names": {
+          "operations": 64,
+          "median_operations_s": 543.2287942208695,
+          "min_operations_s": 505.4786940084202,
+          "max_operations_s": 580.9788944333189,
+          "median_seconds": 0.11838578149945533,
+          "median_driver_cpu_s": 0.05500000000000005,
+          "median_client_p95_us": 10335.937999999998,
+          "median_fsync_p95_us": null
+        },
+        "scan_stat": {
+          "operations": 64,
+          "median_operations_s": 186.93722903731242,
+          "min_operations_s": 185.86562115387784,
+          "max_operations_s": 188.00883692074703,
+          "median_seconds": 0.3423721614999522,
+          "median_driver_cpu_s": 0.20499999999999996,
+          "median_client_p95_us": 24719.5055,
+          "median_fsync_p95_us": null
+        },
+        "write_fsync": {
+          "operations": 128,
+          "median_operations_s": 2415.0803313049105,
+          "min_operations_s": 2053.848341460842,
+          "max_operations_s": 2776.3123211489788,
+          "median_seconds": 0.05421317699801875,
+          "median_driver_cpu_s": 0.05999999999999994,
+          "median_client_p95_us": 2339.1405,
+          "median_fsync_p95_us": 1122.708
+        }
+      }
+    },
+    {
+      "image_MiB": 4096,
+      "memory_MiB": 256,
+      "clients": 1,
+      "runs": [
+        "25-volume4096-timing-1",
+        "30-volume4096-timing-1",
+        "32-volume4096-timing-1"
+      ],
+      "phases": {
+        "create": {
+          "operations": 1536,
+          "median_operations_s": 3369.8871456830966,
+          "min_operations_s": 3100.3087267663677,
+          "max_operations_s": 3940.2132764735807,
+          "median_seconds": 0.4558016139999381,
+          "median_driver_cpu_s": 0.31,
+          "median_client_p95_us": 402.812,
+          "median_fsync_p95_us": null
+        },
+        "read_once": {
+          "operations": 1536,
+          "median_operations_s": 3342.202449220394,
+          "min_operations_s": 3081.710278016064,
+          "max_operations_s": 3730.6968951969625,
+          "median_seconds": 0.45957718700083205,
+          "median_driver_cpu_s": 0.36,
+          "median_client_p95_us": 472.344,
+          "median_fsync_p95_us": null
+        },
+        "read_reopen": {
+          "operations": 6144,
+          "median_operations_s": 7529.257987009945,
+          "min_operations_s": 7472.868724769899,
+          "max_operations_s": 7601.370360798421,
+          "median_seconds": 0.8160166659981769,
+          "median_driver_cpu_s": 0.43000000000000005,
+          "median_client_p95_us": 227.187,
+          "median_fsync_p95_us": null
+        },
+        "overwrite": {
+          "operations": 6144,
+          "median_operations_s": 3986.087917368032,
+          "min_operations_s": 3481.526527256319,
+          "max_operations_s": 4734.530705961748,
+          "median_seconds": 1.541360884999449,
+          "median_driver_cpu_s": 0.9800000000000002,
+          "median_client_p95_us": 448.489,
+          "median_fsync_p95_us": null
+        },
+        "scan_names": {
+          "operations": 64,
+          "median_operations_s": 417.92364549389083,
+          "min_operations_s": 315.8950917557645,
+          "max_operations_s": 518.0499615072233,
+          "median_seconds": 0.15313802099990426,
+          "median_driver_cpu_s": 0.08000000000000007,
+          "median_client_p95_us": 3465.938,
+          "median_fsync_p95_us": null
+        },
+        "scan_stat": {
+          "operations": 64,
+          "median_operations_s": 91.14453822505692,
+          "min_operations_s": 89.71074409212481,
+          "max_operations_s": 93.97285147798932,
+          "median_seconds": 0.7021814059989993,
+          "median_driver_cpu_s": 0.2300000000000002,
+          "median_client_p95_us": 14528.542,
+          "median_fsync_p95_us": null
+        },
+        "write_fsync": {
+          "operations": 128,
+          "median_operations_s": 1692.3859753604204,
+          "min_operations_s": 1464.5117063464215,
+          "max_operations_s": 1895.8808596313,
+          "median_seconds": 0.07563286499862443,
+          "median_driver_cpu_s": 0.06000000000000005,
+          "median_client_p95_us": 928.489,
+          "median_fsync_p95_us": 585.26
+        }
+      }
+    },
+    {
+      "image_MiB": 4096,
+      "memory_MiB": 256,
+      "clients": 4,
+      "runs": [
+        "26-volume4096-timing-4",
+        "29-volume4096-timing-4",
+        "31-volume4096-timing-4"
+      ],
+      "phases": {
+        "create": {
+          "operations": 1536,
+          "median_operations_s": 4623.910589650406,
+          "min_operations_s": 4147.81135133219,
+          "max_operations_s": 5015.523846324578,
+          "median_seconds": 0.3321863540004415,
+          "median_driver_cpu_s": 0.26,
+          "median_client_p95_us": 1485.416,
+          "median_fsync_p95_us": null
+        },
+        "read_once": {
+          "operations": 1536,
+          "median_operations_s": 6002.41430706607,
+          "min_operations_s": 5378.223855218903,
+          "max_operations_s": 6365.7715382281895,
+          "median_seconds": 0.2558970309983124,
+          "median_driver_cpu_s": 0.26000000000000006,
+          "median_client_p95_us": 944.063,
+          "median_fsync_p95_us": null
+        },
+        "read_reopen": {
+          "operations": 6144,
+          "median_operations_s": 29133.074387966644,
+          "min_operations_s": 19893.242641490015,
+          "max_operations_s": 30851.19795898148,
+          "median_seconds": 0.21089432300141198,
+          "median_driver_cpu_s": 0.20999999999999996,
+          "median_client_p95_us": 208.906,
+          "median_fsync_p95_us": null
+        },
+        "overwrite": {
+          "operations": 6144,
+          "median_operations_s": 10038.059849665417,
+          "min_operations_s": 9317.480467294736,
+          "max_operations_s": 11930.953799375724,
+          "median_seconds": 0.612070468996535,
+          "median_driver_cpu_s": 0.5900000000000001,
+          "median_client_p95_us": 454.583,
+          "median_fsync_p95_us": null
+        },
+        "scan_names": {
+          "operations": 64,
+          "median_operations_s": 522.9060763335491,
+          "min_operations_s": 444.26415649850156,
+          "max_operations_s": 535.6521671019017,
+          "median_seconds": 0.12239291700097965,
+          "median_driver_cpu_s": 0.07000000000000006,
+          "median_client_p95_us": 12039.219,
+          "median_fsync_p95_us": null
+        },
+        "scan_stat": {
+          "operations": 64,
+          "median_operations_s": 170.79784897830785,
+          "min_operations_s": 125.50815334154751,
+          "max_operations_s": 175.39842938613717,
+          "median_seconds": 0.37471197900231346,
+          "median_driver_cpu_s": 0.21999999999999997,
+          "median_client_p95_us": 34444.375,
+          "median_fsync_p95_us": null
+        },
+        "write_fsync": {
+          "operations": 128,
+          "median_operations_s": 1545.9598338819962,
+          "min_operations_s": 1384.466662655048,
+          "max_operations_s": 2177.0944558614015,
+          "median_seconds": 0.08279645899892785,
+          "median_driver_cpu_s": 0.08000000000000007,
+          "median_client_p95_us": 4653.125,
+          "median_fsync_p95_us": 1923.802
+        }
+      }
+    },
+    {
+      "image_MiB": 4096,
+      "memory_MiB": 256,
+      "clients": 8,
+      "runs": [
+        "27-volume4096-timing-8",
+        "28-volume4096-timing-8",
+        "33-volume4096-timing-8"
+      ],
+      "phases": {
+        "create": {
+          "operations": 1536,
+          "median_operations_s": 4693.370207553366,
+          "min_operations_s": 4222.248750572892,
+          "max_operations_s": 4745.725407548194,
+          "median_seconds": 0.32727015600175946,
+          "median_driver_cpu_s": 0.26,
+          "median_client_p95_us": 3304.531,
+          "median_fsync_p95_us": null
+        },
+        "read_once": {
+          "operations": 1536,
+          "median_operations_s": 5409.165933090948,
+          "min_operations_s": 5308.619112342023,
+          "max_operations_s": 5718.467407362733,
+          "median_seconds": 0.2839624480002385,
+          "median_driver_cpu_s": 0.27,
+          "median_client_p95_us": 2546.25,
+          "median_fsync_p95_us": null
+        },
+        "read_reopen": {
+          "operations": 6144,
+          "median_operations_s": 27887.659574283884,
+          "min_operations_s": 27009.450115805532,
+          "max_operations_s": 30370.21274495486,
+          "median_seconds": 0.2203125000014552,
+          "median_driver_cpu_s": 0.20999999999999996,
+          "median_client_p95_us": 406.511,
+          "median_fsync_p95_us": null
+        },
+        "overwrite": {
+          "operations": 6144,
+          "median_operations_s": 11956.920360244349,
+          "min_operations_s": 11312.033141959866,
+          "max_operations_s": 12328.10101959002,
+          "median_seconds": 0.5138446870005282,
+          "median_driver_cpu_s": 0.5,
+          "median_client_p95_us": 692.396,
+          "median_fsync_p95_us": null
+        },
+        "scan_names": {
+          "operations": 64,
+          "median_operations_s": 507.7572655826571,
+          "min_operations_s": 481.1238752993906,
+          "max_operations_s": 538.4894188731354,
+          "median_seconds": 0.12604447900230298,
+          "median_driver_cpu_s": 0.05999999999999983,
+          "median_client_p95_us": 19880.521,
+          "median_fsync_p95_us": null
+        },
+        "scan_stat": {
+          "operations": 64,
+          "median_operations_s": 169.5619937893168,
+          "min_operations_s": 168.95487221913382,
+          "max_operations_s": 187.02453413804992,
+          "median_seconds": 0.3774430730009044,
+          "median_driver_cpu_s": 0.2200000000000002,
+          "median_client_p95_us": 57522.031,
+          "median_fsync_p95_us": null
+        },
+        "write_fsync": {
+          "operations": 128,
+          "median_operations_s": 2274.6246780454953,
+          "min_operations_s": 1996.7711898010393,
+          "max_operations_s": 2282.7907238570806,
+          "median_seconds": 0.05627301999993506,
+          "median_driver_cpu_s": 0.05999999999999983,
+          "median_client_p95_us": 5592.812,
+          "median_fsync_p95_us": 1508.698
+        }
+      }
+    }
+  ],
+  "wait_attribution": [
+    {
+      "label": "21-waits-4-mb256",
+      "image_MiB": 512,
+      "memory_MiB": 256,
+      "phases": {
+        "create": {
+          "reserve_wait_count_ge_5ms": 20,
+          "reserve_wait_ms": 437.379425,
+          "example_stack": [
+            "sem_down",
+            "__switch_to",
+            "__schedule",
+            "schedule",
+            "__reserve_bytes",
+            "btrfs_reserve_metadata_bytes",
+            "start_transaction",
+            "btrfs_start_transaction",
+            "btrfs_create_common",
+            "btrfs_create",
+            "path_openat",
+            "do_filp_open",
+            "do_sys_openat2",
+            "do_sys_open",
+            "sys_openat",
+            "lkl_syscall",
+            "lklfuse_open3",
+            "main",
+            "_start"
+          ]
+        },
+        "read_once": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "read_reopen": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "overwrite": {
+          "reserve_wait_count_ge_5ms": 83,
+          "reserve_wait_ms": 1953.731769,
+          "example_stack": [
+            "sem_down",
+            "__switch_to",
+            "__schedule",
+            "schedule",
+            "__reserve_bytes",
+            "btrfs_reserve_metadata_bytes",
+            "btrfs_delalloc_reserve_metadata",
+            "btrfs_buffered_write",
+            "btrfs_do_write_iter",
+            "btrfs_file_write_iter",
+            "vfs_write",
+            "ksys_pwrite64",
+            "sys_pwrite64",
+            "lkl_syscall",
+            "lklfuse_write",
+            "main",
+            "_start"
+          ]
+        },
+        "scan_names": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "scan_stat": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "write_fsync": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        }
+      }
+    },
+    {
+      "label": "22-waits-4-mb512",
+      "image_MiB": 512,
+      "memory_MiB": 512,
+      "phases": {
+        "create": {
+          "reserve_wait_count_ge_5ms": 20,
+          "reserve_wait_ms": 434.506667,
+          "example_stack": [
+            "sem_down",
+            "__switch_to",
+            "__schedule",
+            "schedule",
+            "__reserve_bytes",
+            "btrfs_reserve_metadata_bytes",
+            "start_transaction",
+            "btrfs_start_transaction",
+            "btrfs_create_common",
+            "btrfs_create",
+            "path_openat",
+            "do_filp_open",
+            "do_sys_openat2",
+            "do_sys_open",
+            "sys_openat",
+            "lkl_syscall",
+            "lklfuse_open3",
+            "main",
+            "_start"
+          ]
+        },
+        "read_once": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "read_reopen": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "overwrite": {
+          "reserve_wait_count_ge_5ms": 83,
+          "reserve_wait_ms": 1767.802444,
+          "example_stack": [
+            "sem_down",
+            "__switch_to",
+            "__schedule",
+            "schedule",
+            "__reserve_bytes",
+            "btrfs_reserve_metadata_bytes",
+            "btrfs_delalloc_reserve_metadata",
+            "btrfs_buffered_write",
+            "btrfs_do_write_iter",
+            "btrfs_file_write_iter",
+            "vfs_write",
+            "ksys_pwrite64",
+            "sys_pwrite64",
+            "lkl_syscall",
+            "lklfuse_write",
+            "main",
+            "_start"
+          ]
+        },
+        "scan_names": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "scan_stat": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "write_fsync": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        }
+      }
+    },
+    {
+      "label": "23-volume4096-profile-4",
+      "image_MiB": 4096,
+      "memory_MiB": 256,
+      "phases": {
+        "create": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "read_once": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "read_reopen": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "overwrite": {
+          "reserve_wait_count_ge_5ms": 4,
+          "reserve_wait_ms": 24.139376,
+          "example_stack": [
+            "sem_down",
+            "__switch_to",
+            "__schedule",
+            "schedule",
+            "__reserve_bytes",
+            "btrfs_reserve_metadata_bytes",
+            "btrfs_delalloc_reserve_metadata",
+            "btrfs_buffered_write",
+            "btrfs_do_write_iter",
+            "btrfs_file_write_iter",
+            "vfs_write",
+            "ksys_pwrite64",
+            "sys_pwrite64",
+            "lkl_syscall",
+            "lklfuse_write",
+            "main",
+            "_start"
+          ]
+        },
+        "scan_names": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "scan_stat": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        },
+        "write_fsync": {
+          "reserve_wait_count_ge_5ms": 0,
+          "reserve_wait_ms": 0,
+          "example_stack": []
+        }
+      }
+    }
+  ],
+  "environment_ranges": {
+    "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": [
+      1689600,
+      2246400
+    ],
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": [
+      2227200,
+      2400000
+    ],
+    "/sys/class/power_supply/battery/capacity": [
+      68,
+      70
+    ],
+    "/sys/class/power_supply/battery/temp": [
+      405,
+      412
+    ],
+    "/sys/class/thermal/thermal_zone36/temp": [
+      50200,
+      64100
+    ],
+    "/sys/class/thermal/thermal_zone64/temp": [
+      46341,
+      50198
+    ],
+    "/sys/class/thermal/thermal_zone26/temp": [
+      49800,
+      82200
+    ],
+    "/sys/class/thermal/thermal_zone2/temp": [
+      49000,
+      61400
+    ],
+    "/sys/class/thermal/thermal_zone54/temp": [
+      48400,
+      59200
+    ],
+    "/sys/class/thermal/thermal_zone82/temp": [
+      -273000,
+      -273000
+    ],
+    "/sys/class/thermal/thermal_zone16/temp": [
+      0,
+      0
+    ],
+    "/sys/class/thermal/thermal_zone44/temp": [
+      48200,
+      61000
+    ],
+    "/sys/class/thermal/thermal_zone72/temp": [
+      43039,
+      48216
+    ],
+    "/sys/class/thermal/thermal_zone34/temp": [
+      48600,
+      59800
+    ],
+    "/sys/class/thermal/thermal_zone62/temp": [
+      48729,
+      56761
+    ],
+    "/sys/class/thermal/thermal_zone24/temp": [
+      49400,
+      61400
+    ],
+    "/sys/class/thermal/thermal_zone0/temp": [
+      0,
+      0
+    ],
+    "/sys/class/thermal/thermal_zone52/temp": [
+      48800,
+      60300
+    ],
+    "/sys/class/thermal/thermal_zone80/temp": [
+      2400,
+      2400
+    ],
+    "/sys/class/thermal/thermal_zone14/temp": [
+      0,
+      0
+    ],
+    "/sys/class/thermal/thermal_zone42/temp": [
+      48600,
+      57900
+    ],
+    "/sys/class/thermal/thermal_zone70/temp": [
+      45286,
+      47235
+    ],
+    "/sys/class/thermal/thermal_zone32/temp": [
+      49000,
+      60200
+    ],
+    "/sys/class/thermal/thermal_zone9/temp": [
+      52100,
+      76000
+    ],
+    "/sys/class/thermal/thermal_zone60/temp": [
+      37000,
+      37000
+    ],
+    "/sys/class/thermal/thermal_zone22/temp": [
+      52900,
+      77200
+    ],
+    "/sys/class/thermal/thermal_zone50/temp": [
+      48800,
+      58000
+    ],
+    "/sys/class/thermal/thermal_zone79/temp": [
+      48115,
+      58233
+    ],
+    "/sys/class/thermal/thermal_zone12/temp": [
+      0,
+      0
+    ],
+    "/sys/class/thermal/thermal_zone40/temp": [
+      49400,
+      60600
+    ],
+    "/sys/class/thermal/thermal_zone69/temp": [
+      40505,
+      41319
+    ],
+    "/sys/class/thermal/thermal_zone30/temp": [
+      50900,
+      76000
+    ],
+    "/sys/class/thermal/thermal_zone7/temp": [
+      52100,
+      74100
+    ],
+    "/sys/class/thermal/thermal_zone59/temp": [
+      30,
+      32
+    ],
+    "/sys/class/thermal/thermal_zone20/temp": [
+      52100,
+      74900
+    ],
+    "/sys/class/thermal/thermal_zone49/temp": [
+      48800,
+      58400
+    ],
+    "/sys/class/thermal/thermal_zone77/temp": [
+      43913,
+      48619
+    ],
+    "/sys/class/thermal/thermal_zone10/temp": [
+      19,
+      199
+    ],
+    "/sys/class/thermal/thermal_zone39/temp": [
+      49400,
+      62500
+    ],
+    "/sys/class/thermal/thermal_zone67/temp": [
+      44755,
+      46581
+    ],
+    "/sys/class/thermal/thermal_zone29/temp": [
+      50900,
+      72600
+    ],
+    "/sys/class/thermal/thermal_zone5/temp": [
+      52100,
+      77600
+    ],
+    "/sys/class/thermal/thermal_zone57/temp": [
+      39612,
+      40764
+    ],
+    "/sys/class/thermal/thermal_zone19/temp": [
+      52100,
+      77600
+    ],
+    "/sys/class/thermal/thermal_zone47/temp": [
+      49600,
+      62600
+    ],
+    "/sys/class/thermal/thermal_zone75/temp": [
+      44753,
+      50636
+    ],
+    "/sys/class/thermal/thermal_zone37/temp": [
+      50200,
+      65200
+    ],
+    "/sys/class/thermal/thermal_zone65/temp": [
+      47992,
+      51808
+    ],
+    "/sys/class/thermal/thermal_zone27/temp": [
+      50200,
+      75700
+    ],
+    "/sys/class/thermal/thermal_zone3/temp": [
+      51700,
+      76000
+    ],
+    "/sys/class/thermal/thermal_zone55/temp": [
+      49900,
+      63400
+    ],
+    "/sys/class/thermal/thermal_zone83/temp": [
+      47000,
+      50000
+    ],
+    "/sys/class/thermal/thermal_zone17/temp": [
+      51700,
+      74500
+    ],
+    "/sys/class/thermal/thermal_zone45/temp": [
+      48600,
+      59400
+    ],
+    "/sys/class/thermal/thermal_zone73/temp": [
+      42299,
+      47039
+    ],
+    "/sys/class/thermal/thermal_zone35/temp": [
+      49000,
+      59800
+    ],
+    "/sys/class/thermal/thermal_zone63/temp": [
+      40636,
+      41722
+    ],
+    "/sys/class/thermal/thermal_zone25/temp": [
+      50500,
+      76800
+    ],
+    "/sys/class/thermal/thermal_zone1/temp": [
+      0,
+      0
+    ],
+    "/sys/class/thermal/thermal_zone53/temp": [
+      48000,
+      58000
+    ],
+    "/sys/class/thermal/thermal_zone81/temp": [
+      40500,
+      41200
+    ],
+    "/sys/class/thermal/thermal_zone15/temp": [
+      51700,
+      72900
+    ],
+    "/sys/class/thermal/thermal_zone43/temp": [
+      49000,
+      59400
+    ],
+    "/sys/class/thermal/thermal_zone71/temp": [
+      47343,
+      53922
+    ],
+    "/sys/class/thermal/thermal_zone33/temp": [
+      49000,
+      59800
+    ],
+    "/sys/class/thermal/thermal_zone61/temp": [
+      37000,
+      37000
+    ],
+    "/sys/class/thermal/thermal_zone23/temp": [
+      52500,
+      77200
+    ],
+    "/sys/class/thermal/thermal_zone51/temp": [
+      49200,
+      61500
+    ],
+    "/sys/class/thermal/thermal_zone13/temp": [
+      52500,
+      76000
+    ],
+    "/sys/class/thermal/thermal_zone41/temp": [
+      49000,
+      57500
+    ],
+    "/sys/class/thermal/thermal_zone31/temp": [
+      49000,
+      61400
+    ],
+    "/sys/class/thermal/thermal_zone8/temp": [
+      -1108,
+      238
+    ],
+    "/sys/class/thermal/thermal_zone21/temp": [
+      52500,
+      76800
+    ],
+    "/sys/class/thermal/thermal_zone78/temp": [
+      43577,
+      48484
+    ],
+    "/sys/class/thermal/thermal_zone11/temp": [
+      52100,
+      75700
+    ],
+    "/sys/class/thermal/thermal_zone68/temp": [
+      44775,
+      46566
+    ],
+    "/sys/class/thermal/thermal_zone6/temp": [
+      3968,
+      4102
+    ],
+    "/sys/class/thermal/thermal_zone58/temp": [
+      40489,
+      42297
+    ],
+    "/sys/class/thermal/thermal_zone48/temp": [
+      48800,
+      58400
+    ],
+    "/sys/class/thermal/thermal_zone76/temp": [
+      45459,
+      56754
+    ],
+    "/sys/class/thermal/thermal_zone38/temp": [
+      49400,
+      62100
+    ],
+    "/sys/class/thermal/thermal_zone66/temp": [
+      -40960,
+      -40960
+    ],
+    "/sys/class/thermal/thermal_zone28/temp": [
+      50500,
+      79900
+    ],
+    "/sys/class/thermal/thermal_zone4/temp": [
+      0,
+      0
+    ],
+    "/sys/class/thermal/thermal_zone56/temp": [
+      41076,
+      42305
+    ],
+    "/sys/class/thermal/thermal_zone84/temp": [
+      47000,
+      50000
+    ],
+    "/sys/class/thermal/thermal_zone18/temp": [
+      52100,
+      76400
+    ],
+    "/sys/class/thermal/thermal_zone46/temp": [
+      48600,
+      63700
+    ],
+    "/sys/class/thermal/thermal_zone74/temp": [
+      50838,
+      59309
+    ]
+  },
+  "scope": "Userspace FUSE/LKL r8; temporary tmpfs images; no driver changes.",
+  "limits": [
+    "Client timing includes validation and scheduling.",
+    "Callback/wait/debug sampling runs are excluded from speed summaries.",
+    "Sparse image capacity affects Btrfs metadata allocation and reservation.",
+    "These short tmpfs runs do not measure physical storage or long-term stability."
+  ]
+}

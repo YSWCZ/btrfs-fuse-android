@@ -23,6 +23,12 @@ python3 src/perf/test-directories.py --bundle /工具包 \
   --driver /工具包/libexec/lklfuse --label perf8 --image-dir /dev
 ```
 
+### 第八轮后续：小文件与并发画像
+
+保持 r8 驱动不变，新增 1／4／8 路客户端、4 KiB 文件的独立镜像基准。主对照使用 4 GiB 稀疏镜像，每种并发度三次：反复打开读取中位数约为 7529／29133／27888 次每秒，覆盖写约为 3986／10038／11957 次每秒。这是同一驱动的负载扩展性，不能当作新版本提速或实际存储吞吐。
+
+最初 512 MiB 小镜像中的写长尾定位到 LKL Btrfs 元数据空间预留；增大 LKL 内存未消除，大镜像上等待明显减少，因此后续小文件基准记录容量和空间分配，默认采用 4 GiB。38 次正式运行均通过全部文件的卸载重挂校验，驱动未观察到换页。普通计时与回调、等待栈和协议采样分开；详见 [方法、限制与下一步](PROFILE-SMALL-FILES.md)、[原始记录](src/perf/results-perf8-small-files-20261211.json.gz) 和 [汇总](src/perf/summary-perf8-small-files-20261211.json)。
+
 ## 第七轮：可写文件关闭时的空 FLUSH 往返
 
 第七轮归档版本为 `0.3-perf7-20261211`，完整包为 `btrfs-arm64-perf-20261211-r7.tar.gz`。实际 `/data/nd` 仍运行第二轮驱动，第七轮尚未部署到该分区或发布 Release。

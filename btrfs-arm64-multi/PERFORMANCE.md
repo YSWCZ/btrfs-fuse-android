@@ -2,6 +2,25 @@
 
 性能版针对底层写入和目录访问。原始 2026-12-09 工具包与其校验清单仍作为归档保存；性能版另行构建和打包。
 
+## 第二轮：硬件 CRC32C
+
+第二轮在 CPU 支持时使用 ARM64 CRC32C 指令，运行时读取 HWCAP，缺少指令支持时继续使用 SDK 中原有的软件实现。保留 Linux 的初值、增量计算和最终取反语义，不改变磁盘格式或关闭数据校验。链接时只覆盖固定 SDK 中 `__crc32c_le` 的引用，原软件实现通过其既有别名保留。
+
+两轮交替测试上一轮性能版和第二轮版本，LKL 内存均为 512 MiB。以下取两次测量的中位数，原始 JSON 见 [results-perf2-20261211.json](src/perf/results-perf2-20261211.json)。
+
+| 测试 | 第一轮性能版 | 第二轮 |
+| --- | --- | --- |
+| tmpfs 镜像：256 MiB 写入加 fsync | 236.2 MiB/s | 299.9 MiB/s，+27% |
+| tmpfs 镜像：重挂读取，含 SHA-256 | 187.1 MiB/s | 226.4 MiB/s，+21% |
+| 当前 Btrfs 卷中的镜像：重挂读取 | 171.7 MiB/s | 201.8 MiB/s，+18% |
+| 当前 Btrfs 卷中的镜像：写入加 fsync | 154.4 MiB/s | 154.8 MiB/s，未观察到稳定提升 |
+
+tmpfs 对比用于衡量软件开销，不能当作持久化存储速度。实际存储的写入结果波动较大。标准 CRC32C 向量、不同初值、非对齐长度、增量计算均与独立逐位算法一致，也验证了固定 SDK 的软件回退。已通过新建卷、双成员添加/移除、272 MiB 文件与快照重挂、SHA-256 及离线数据校验。
+
+随后在本机实际分区进行了一次升级前后对比，均写入 1 GiB 数据并调用 `fsync`：第一轮性能版 223.7 MiB/s，第二轮 288.4 MiB/s；随后读取并计算 SHA-256 分别为 204.0 和 305.7 MiB/s，校验均通过。这是单次实际分区测量，仍会受缓存和设备状态影响。第二轮已经用于 `/data/nd` 挂载。
+
+第二轮完整包名为 `btrfs-arm64-perf-20261211-r2.tar.gz`，版本显示为 `0.3-perf2-20261211`。解压后的目录和挂载用法与第一轮相同。
+
 ## 实测
 
 在同一台 ARM64 Android 6.6.150 设备上，将临时 Btrfs 镜像放在当前用户态 Btrfs 卷中，使用相同的 256 MiB LKL 内存、单线程 FUSE 和配套运行库，依次测试原版与性能版。两轮均使用 64 MiB 随机数据，写入计时包含 `fsync`，目录包含 1200 个长文件名。原始 JSON 见 [src/perf/results-20261211.json](src/perf/results-20261211.json)。
@@ -47,19 +66,23 @@ cd btrfs-arm64-perf
 
 ## 重建与复测
 
-从原 Release 解压 `lkl-arm64-sdk.tar.gz`。性能构建固定使用该 SDK 的私有 virtio ABI，构建脚本检查 `liblkl.a` 的 SHA-256。它只替换块设备前端，不重编译内核中的 Btrfs。
+从原 Release 解压 `lkl-arm64-sdk.tar.gz`。性能构建固定使用该 SDK 的私有 virtio ABI，构建脚本检查 `liblkl.a` 的 SHA-256。它替换块设备前端，并为 CRC32C 调用增加硬件加速，不重编译内核中的 Btrfs。
 
 ```sh
 sh src/perf/build.sh /绝对路径/lkl-arm64-sdk /绝对路径/输出目录
 ```
 
-将输出的 `libexec/lklfuse` 和 `lib/libbtrfs-control.so` 配合原包脚本与运行库使用。若要直接生成完整包，运行 `sh src/perf/package.sh /绝对路径/输出目录 /绝对路径/dist`。
+将输出的 `libexec/lklfuse` 和 `lib/libbtrfs-control.so` 配合原包脚本与运行库使用。若要直接生成第二轮完整包，运行 `sh src/perf/package.sh /绝对路径/输出目录 /绝对路径/dist 20261211-r2`。
 
 ```sh
 cc -O2 -I/绝对路径/lkl-arm64-sdk/include src/perf/test-flush.c -o /临时目录/test-flush
 /临时目录/test-flush
+cc -O2 src/perf/test-crc32c.c -o /临时目录/test-crc32c
+/临时目录/test-crc32c
 python3 src/perf/bench.py --bundle /原工具包 --driver /输出目录/libexec/lklfuse \
   --label perf --image-dir /有足够空间的目录
 ```
 
 测试会创建并删除自己的临时镜像，通过 `/dev/fuse` 挂载，检查 `fsync`、目录分页、回退定位和重挂。需要 root 权限和 `umount`。`--image-dir` 决定实际测试的存储；放在 tmpfs 上只能衡量软件开销，不能测持久化设备吞吐。
+
+要验证真正链接的 SDK 软件实现，再为 `test-crc32c.c` 添加 `-DLKLFUSE_TEST_PINNED_CRC`，链接构建目录中的 `objects/liblkl-perf.a -ldl -pthread -lrt`。基准支持 `--memory` 指定 LKL 内存，`--log-file` 保存驱动日志。

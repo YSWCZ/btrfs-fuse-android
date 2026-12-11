@@ -26,6 +26,8 @@ parser.add_argument("--work-dir", type=Path, default=Path("/dev"))
 parser.add_argument("--mib", type=int, default=64)
 parser.add_argument("--entries", type=int, default=1200)
 parser.add_argument("--options", default="")
+parser.add_argument("--memory", type=int, default=256, help="LKL memory in MiB")
+parser.add_argument("--log-file", type=Path, help="save the driver's log after the test")
 parser.add_argument("--legacy", action="store_true",
                     help="record known legacy directory failures without aborting")
 args = parser.parse_args()
@@ -89,7 +91,7 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
     log = (Path(work) / "driver.log").open("w+")
 
     def start():
-        options = "type=btrfs,mb=256" + ("," + args.options if args.options else "")
+        options = f"type=btrfs,mb={args.memory}" + ("," + args.options if args.options else "")
         proc = subprocess.Popen(command(driver, image, mount, "-s", "-f", "-o", options),
                                 stdout=log, stderr=log)
         deadline = time.monotonic() + 30
@@ -110,7 +112,8 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
         subprocess.run(["umount", str(mount)], check=True, timeout=30)
         assert proc.wait(timeout=30) == 0
 
-    results = {"label": args.label, "MiB": args.mib, "entries": args.entries}
+    results = {"label": args.label, "MiB": args.mib, "entries": args.entries,
+               "memory_MiB": args.memory}
     proc = start()
     try:
         data = os.urandom(1024 * 1024)
@@ -176,5 +179,9 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
         results["remount_sha256_ok"] = True
     finally:
         stop(proc)
+        if args.log_file:
+            log.flush()
+            log.seek(0)
+            args.log_file.write_text(log.read())
         log.close()
     print(json.dumps(results, sort_keys=True), flush=True)

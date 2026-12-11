@@ -22,7 +22,16 @@ cd "$out/objects"
 "${AR:-ar}" x "$sdk/lib/liblkl.a" liblkl-in.o lkl.o
 "${OBJCOPY:-objcopy}" --redefine-sym lkl_disk_add=lkl_disk_add_legacy \
  --redefine-sym lkl_disk_remove=lkl_disk_remove_legacy liblkl-in.o liblkl-perf.o
-"${AR:-ar}" rcs liblkl-perf.a liblkl-perf.o lkl.o
+# The pinned object retains relocations to this local checksum symbol.
+# Make it weak so our runtime-dispatched implementation replaces callers;
+# retain the original software implementation under its existing alias.
+"${OBJCOPY:-objcopy}" --globalize-symbol=__crc32c_le --weaken-symbol=__crc32c_le \
+ --globalize-symbol=__crc32c_le_base lkl.o lkl-crc.o
+archive_tmp=$(mktemp "$out/objects/liblkl-perf.XXXXXX.a")
+printf '!<arch>\n' > "$archive_tmp"
+"${AR:-ar}" rcs "$archive_tmp" liblkl-perf.o lkl-crc.o
+mv "$archive_tmp" liblkl-perf.a
 "${CC:-cc}" ${CFLAGS:--O2 -g} -I"$sdk/include" -c "$src/perf/virtio_blk.c" -o virtio_blk.o
+"${CC:-cc}" ${CFLAGS:--O2 -g} -c "$src/perf/crc32c.c" -o crc32c.o
 make -B -C "$src" BUNDLE="$out" CFLAGS="${CFLAGS:--O2 -g} -DLKLFUSE_VIRTIO_FLUSH" \
- LKL_INCLUDE="$sdk/include" LKL_ARCHIVE="$out/objects/virtio_blk.o $out/objects/liblkl-perf.a"
+ LKL_INCLUDE="$sdk/include" LKL_ARCHIVE="$out/objects/virtio_blk.o $out/objects/crc32c.o $out/objects/liblkl-perf.a"

@@ -21,7 +21,7 @@
 #include <mntent.h>
 
 #ifdef LKLFUSE_VIRTIO_FLUSH
-#define LKLFUSE_VERSION "0.3-perf-20261211"
+#define LKLFUSE_VERSION "0.3-perf2-20261211"
 #else
 #define LKLFUSE_VERSION "0.3"
 #endif

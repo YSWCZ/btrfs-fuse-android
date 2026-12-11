@@ -2,6 +2,10 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+/* Test the optional driver label without defining a duplicate SDK symbol. */
+#define LKLFUSE_CRC_DRIVER_LABEL
+#define lklfuse_crc_driver_name test_driver_name
+char test_driver_name[64] = "crc32c-generic";
 #include "crc32c.c"
 
 /* Independent bitwise reference. */
@@ -34,6 +38,9 @@ int main(void)
     int supported = have_crc32;
     for (int mode = 0; mode <= supported; mode++) {
         have_crc32 = mode;
+        strcpy(test_driver_name, "crc32c-generic");
+        crc32c_label_driver();
+        assert(!strcmp(test_driver_name, mode ? "crc32c-lklhw" : "crc32c-generic"));
         assert(~__crc32c_le(~0U, "123456789", 9) == 0xe3069283U);
         assert(__crc32c_le(0x12345678, NULL, 0) == 0x12345678);
         for (size_t off = 0; off < 8; off++) {

@@ -28,6 +28,10 @@ parser.add_argument("--entries", type=int, default=1200)
 parser.add_argument("--options", default="")
 parser.add_argument("--memory", type=int, default=256, help="LKL memory in MiB")
 parser.add_argument("--log-file", type=Path, help="save the driver's log after the test")
+parser.add_argument("--readahead-kib", type=int,
+                    help="set only this temporary mount's BDI read-ahead")
+parser.add_argument("--control-library", type=Path,
+                    help="also check cache coherence after a management reflink")
 parser.add_argument("--legacy", action="store_true",
                     help="record known legacy directory failures without aborting")
 args = parser.parse_args()
@@ -41,6 +45,19 @@ loader = bundle / "lib/ld-linux-aarch64.so.1"
 def command(executable, *argv):
     return [str(loader), "--inhibit-cache", "--library-path", str(bundle / "lib"),
             str(executable), *map(str, argv)]
+
+
+def checksum(path):
+    digest = hashlib.sha256()
+    with path.open("rb", buffering=0) as f:
+        while chunk := f.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def driver_cpu_seconds(proc):
+    fields = Path(f"/proc/{proc.pid}/stat").read_text().rsplit(")", 1)[1].split()
+    return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
 
 
 class Dirent(ctypes.Structure):
@@ -102,6 +119,10 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
             if os.path.ismount(mount):
                 # FUSE can be attached before the guest is ready.
                 mount.stat()
+                if args.readahead_kib is not None:
+                    dev = mount.stat().st_dev
+                    bdi = Path(f"/sys/class/bdi/{os.major(dev)}:{os.minor(dev)}")
+                    (bdi / "read_ahead_kb").write_text(str(args.readahead_kib))
                 return proc
             time.sleep(0.02)
         proc.terminate()
@@ -113,9 +134,14 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
         assert proc.wait(timeout=30) == 0
 
     results = {"label": args.label, "MiB": args.mib, "entries": args.entries,
-               "memory_MiB": args.memory}
+               "memory_MiB": args.memory, "readahead_KiB": args.readahead_kib,
+               "options": args.options}
     proc = start()
     try:
+        dev = mount.stat().st_dev
+        bdi = Path(f"/sys/class/bdi/{os.major(dev)}:{os.minor(dev)}/read_ahead_kb")
+        if bdi.exists():
+            results["actual_readahead_KiB"] = int(bdi.read_text())
         data = os.urandom(1024 * 1024)
         expected = hashlib.sha256()
         t = time.monotonic()
@@ -130,9 +156,51 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
         for _ in range(args.mib):
             expected.update(data)
         t = time.monotonic()
-        digest = hashlib.sha256((mount / "payload").read_bytes()).hexdigest()
+        digest = checksum(mount / "payload")
         results["warm_read_MiB_s"] = args.mib / (time.monotonic() - t)
         assert digest == expected.hexdigest()
+        cpu = driver_cpu_seconds(proc)
+        t = time.monotonic()
+        for _ in range(3):
+            assert checksum(mount / "payload") == digest
+        results["reopen_read_MiB_s"] = 3 * args.mib / (time.monotonic() - t)
+        results["reopen_driver_cpu_s"] = driver_cpu_seconds(proc) - cpu
+        # Cached data must be refreshed after writes, truncation and rename.
+        cached = mount / "coherence"
+        cached.write_bytes(b"old-data")
+        assert cached.read_bytes() == b"old-data"
+        assert cached.read_bytes() == b"old-data"
+        cached.write_bytes(b"new-data")
+        assert cached.read_bytes() == b"new-data"
+        with cached.open("r+b") as f:
+            f.truncate(3)
+        assert cached.read_bytes() == b"new"
+        replacement = mount / "replacement"
+        replacement.write_bytes(b"replaced")
+        replacement.replace(cached)
+        assert cached.read_bytes() == b"replaced"
+        results["reopen_cache_coherence_ok"] = True
+        if args.control_library:
+            client = ctypes.CDLL(str(args.control_library.resolve()), use_errno=True)
+            client.ioctl.argtypes = [ctypes.c_int, ctypes.c_ulong]
+            client.ioctl.restype = ctypes.c_int
+            source = mount / "clone-source"
+            source.write_bytes(b"b" * 8192)
+            cached.write_bytes(b"a" * 8192)
+            assert cached.read_bytes() == b"a" * 8192
+            assert cached.read_bytes() == b"a" * 8192
+            before_clone = cached.stat()
+            with source.open("rb") as a, cached.open("r+b") as b:
+                # FICLONE through the control socket, without O_TRUNC or
+                # a FUSE write callback to invalidate the destination.
+                ret = client.ioctl(b.fileno(), 0x40049409, ctypes.c_int(a.fileno()))
+                if ret < 0:
+                    raise OSError(ctypes.get_errno(), "management reflink failed")
+            # Equal size/mtime defeats auto_cache's metadata heuristic.
+            # Restore mtime to make the regression deterministic.
+            os.utime(cached, ns=(before_clone.st_atime_ns, before_clone.st_mtime_ns))
+            assert cached.read_bytes() == b"b" * 8192
+            results["management_reflink_cache_coherence_ok"] = True
         directory = mount / "many"
         directory.mkdir()
         names = [f"f{i:05d}-" + "x" * 110 for i in range(args.entries)]
@@ -149,6 +217,36 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
             for name in names:
                 assert (directory / name).stat().st_size == 0
         results["stat_5x_s"] = time.monotonic() - t
+        cpu = driver_cpu_seconds(proc)
+        t = time.monotonic()
+        for _ in range(3):
+            for name in names:
+                with (directory / name).open("rb", buffering=0) as f:
+                    assert f.read(1) == b""
+        results["open_read_close_3x_s"] = time.monotonic() - t
+        results["open_read_close_driver_cpu_s"] = driver_cpu_seconds(proc) - cpu
+        # Small writable files exercise close-time FLUSH overhead, which the
+        # read-only open benchmark deliberately avoids. Explicit fsync and
+        # normal-unmount/remount checks follow the measured batch.
+        small_data = os.urandom(4096)
+        cpu = driver_cpu_seconds(proc)
+        t = time.monotonic()
+        for _ in range(3):
+            for name in names:
+                with (directory / name).open("r+b", buffering=0) as f:
+                    assert f.write(small_data) == len(small_data)
+        results["open_write_close_3x_s"] = time.monotonic() - t
+        results["open_write_close_driver_cpu_s"] = driver_cpu_seconds(proc) - cpu
+        for name in (names[0], names[-1]):
+            assert (directory / name).read_bytes() == small_data
+        fd = os.open(directory / names[0], os.O_RDWR)
+        duplicate = os.dup(fd)
+        os.close(fd)
+        assert os.pwrite(duplicate, b"dup", 0) == 3
+        os.fsync(duplicate)
+        os.close(duplicate)
+        assert (directory / names[0]).read_bytes() == b"dup" + small_data[3:]
+        results["duplicate_close_write_ok"] = True
         try:
             check_cookies(directory)
             results["directory_cookies_ok"] = True
@@ -170,12 +268,15 @@ with tempfile.TemporaryDirectory(prefix=".btrfs-perf-", dir=args.image_dir) as i
     proc = start()
     try:
         t = time.monotonic()
-        assert hashlib.sha256((mount / "payload").read_bytes()).hexdigest() == digest
+        assert checksum(mount / "payload") == digest
         results["remount_read_MiB_s"] = args.mib / (time.monotonic() - t)
         results["unsynced_metadata_survived_unmount"] = ((mount / "many").exists() and
             set(os.listdir(mount / "many")) == set(names))
         if not args.legacy:
             assert results["unsynced_metadata_survived_unmount"]
+        assert (directory / names[0]).read_bytes() == b"dup" + small_data[3:]
+        assert (directory / names[-1]).read_bytes() == small_data
+        results["small_writes_survived_unmount"] = True
         results["remount_sha256_ok"] = True
     finally:
         stop(proc)

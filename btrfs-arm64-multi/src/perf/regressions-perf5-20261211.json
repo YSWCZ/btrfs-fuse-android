@@ -1,0 +1,36 @@
+{
+  "maximum_segments_and_flush_unit_test": "passed: feature negotiation, 17-segment READ/WRITE, I/O errors, FLUSH",
+  "functional": {
+    "MiB": 256,
+    "actual_readahead_KiB": 2048,
+    "create_s": 0.7506876560000819,
+    "directory_cookies_ok": true,
+    "durable_MiB_s": 194.33133078950752,
+    "entries": 1200,
+    "label": "perf5-regression",
+    "list_5x_s": 0.05588374999933876,
+    "management_reflink_cache_coherence_ok": true,
+    "memory_MiB": 256,
+    "open_read_close_3x_s": 0.6475663019991771,
+    "open_read_close_driver_cpu_s": 0.20000000000000018,
+    "options": "",
+    "readahead_KiB": null,
+    "remount_read_MiB_s": 210.63754765767143,
+    "remount_sha256_ok": true,
+    "reopen_cache_coherence_ok": true,
+    "reopen_driver_cpu_s": 1.02,
+    "reopen_read_MiB_s": 428.52624272725274,
+    "stat_5x_s": 0.04839744800119661,
+    "unsynced_metadata_survived_unmount": true,
+    "warm_read_MiB_s": 566.2364260767077,
+    "write_fsync_s": 1.3173377599996456,
+    "write_s": 1.2760090619995026
+  },
+  "management": {
+    "multi_device_add_remove_remount": true,
+    "snapshot_sha256": true,
+    "offline_data_csum_check": true,
+    "MiB": 272
+  },
+  "management_output": "\nLabel: none  uuid: 201a91f6-d546-4e0d-a490-85ad1fdcdd00\n\tTotal devices 2 FS bytes used 144.00KiB\n\tdevid    1 size 512.00MiB used 88.00MiB path /dev/block/loop51\n\tdevid    2 size 512.00MiB used 0.00B path /dev/block/loop52\n\ncandidate claim and buffered backend fds verified\nCreate subvolume '/dev/btrfs-perf-review/multi-45nijq81/mount/work'\n\nCreate readonly snapshot of '/dev/btrfs-perf-review/multi-45nijq81/mount/work' in '/dev/btrfs-perf-review/multi-45nijq81/mount/snapshot'\n\nreflink cache coherence verified\n\n\nLabel: none  uuid: 201a91f6-d546-4e0d-a490-85ad1fdcdd00\n\tTotal devices 1 FS bytes used 272.51MiB\n\tdevid    1 size 512.00MiB used 511.00MiB path /dev/block/loop51\n\n{\"multi_device_add_remove_remount\": true, \"snapshot_sha256\": true, \"offline_data_csum_check\": true, \"MiB\": 272}\n"
+}

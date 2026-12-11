@@ -27,11 +27,14 @@ cd "$out/objects"
 # retain the original software implementation under its existing alias.
 "${OBJCOPY:-objcopy}" --globalize-symbol=__crc32c_le --weaken-symbol=__crc32c_le \
  --globalize-symbol=__crc32c_le_base lkl.o lkl-crc.o
+# Export only the CRC crypto driver's inline name. No shash struct is mirrored
+# in userspace. The helper validates the pinned ELF section and field first.
+"${PYTHON:-python3}" "$src/perf/export-crc-driver.py" "${OBJCOPY:-objcopy}" lkl-crc.o
 archive_tmp=$(mktemp "$out/objects/liblkl-perf.XXXXXX.a")
 printf '!<arch>\n' > "$archive_tmp"
 "${AR:-ar}" rcs "$archive_tmp" liblkl-perf.o lkl-crc.o
 mv "$archive_tmp" liblkl-perf.a
 "${CC:-cc}" ${CFLAGS:--O2 -g} -I"$sdk/include" -c "$src/perf/virtio_blk.c" -o virtio_blk.o
-"${CC:-cc}" ${CFLAGS:--O2 -g} -c "$src/perf/crc32c.c" -o crc32c.o
+"${CC:-cc}" ${CFLAGS:--O2 -g} -DLKLFUSE_CRC_DRIVER_LABEL -c "$src/perf/crc32c.c" -o crc32c.o
 make -B -C "$src" BUNDLE="$out" CFLAGS="${CFLAGS:--O2 -g} -DLKLFUSE_VIRTIO_FLUSH" \
  LKL_INCLUDE="$sdk/include" LKL_ARCHIVE="$out/objects/virtio_blk.o $out/objects/crc32c.o $out/objects/liblkl-perf.a"

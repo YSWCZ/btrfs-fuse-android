@@ -18,20 +18,22 @@
 #include <lkl_host.h>
 #include "admin.h"
 #include "members.h"
+#include "readahead.h"
 #include <mntent.h>
 
 #ifdef LKLFUSE_VIRTIO_FLUSH
-#define LKLFUSE_VERSION "0.3-perf2-20261211"
+#define LKLFUSE_VERSION "0.3-perf8-20261211"
 #else
 #define LKLFUSE_VERSION "0.3"
 #endif
 
 /* Keep directory cookies and a full getdents batch between FUSE requests. */
+#define LKLFUSE_DIRENT_BUFSIZE (64 * 1024)
 struct lklfuse_dir {
 	int fd;
 	off_t offset;
 	size_t pos, len;
-	char buf[64 * 1024];
+	char *buf;
 };
 
 struct lklfuse {
@@ -44,9 +46,15 @@ struct lklfuse {
 	int part;
 	int ro;
 	int mb;
+	int readahead_kb;
+	int readahead_fd;
+	/* Accessed only by callbacks on the single fuse_loop thread. */
+	char *spare_dir_buf;
 	char guest_mount[32];
 } lklfuse = {
 	.mb = 64,
+	.readahead_kb = 2048,
+	.readahead_fd = -1,
 };
 
 #define LKLFUSE_OPT(t, p, v) { t, offsetof(struct lklfuse, p), v }
@@ -61,6 +69,7 @@ static struct fuse_opt lklfuse_opts[] = {
 	LKLFUSE_OPT("log=%s", log, 0),
 	LKLFUSE_OPT("type=%s", type, 0),
 	LKLFUSE_OPT("mb=%d", mb, 0),
+	LKLFUSE_OPT("readahead_kb=%d", readahead_kb, 0),
 	LKLFUSE_OPT("opts=%s", opts, 0),
 	LKLFUSE_OPT("part=%d", part, 0),
 	LKLFUSE_OPT("lock=%s", lock, 0),
@@ -89,6 +98,7 @@ static void usage(void)
 "    -o log=FILE            log file\n"
 "    -o type=fstype         filesystem type\n"
 "    -o mb=memory           amount of memory to allocate in MB (default: 64)\n"
+"    -o readahead_kb=N      host read-ahead in KiB (default: 2048, 0: unchanged)\n"
 "    -o part=partition      partition number in a whole-disk image\n"
 "    -o ro                  open block-device read-only\n"
 "    -o lock=FILE           only mount after taking an exclusive lock on FILE\n"
@@ -326,6 +336,10 @@ static int lklfuse_open3(const char *path, bool create, mode_t mode,
 		return ret;
 
 	fi->fh = ret;
+	/* Read-only closes need no no-op FUSE FLUSH round trip. RELEASE
+	 * still closes the guest fd; fsync/fdatasync are unchanged. */
+	if ((fi->flags & O_ACCMODE) == O_RDONLY)
+		fi->noflush = 1;
 
 	return 0;
 }
@@ -403,11 +417,6 @@ static int lklfuse_statfs(const char *path, struct statvfs *stat)
 	return 0;
 }
 
-static int lklfuse_flush(const char *path, struct fuse_file_info *fi)
-{
-	return 0;
-}
-
 static int lklfuse_release(const char *path, struct fuse_file_info *fi)
 {
 	return lkl_sys_close(fi->fh);
@@ -467,6 +476,16 @@ static int lklfuse_readdir(const char *path, void *buf, fuse_fill_dir_t fill,
 {
 	struct lklfuse_dir *dir = (struct lklfuse_dir *)(uintptr_t)fi->fh;
 
+	/* Directory handles used only for fstat, fsync or management ioctls
+	 * need no getdents storage. The guest fills this buffer before use. */
+	if (!dir->buf) {
+		dir->buf = lklfuse.spare_dir_buf;
+		lklfuse.spare_dir_buf = NULL;
+		if (!dir->buf)
+			dir->buf = malloc(LKLFUSE_DIRENT_BUFSIZE);
+		if (!dir->buf)
+			return -ENOMEM;
+	}
 	if (off != dir->offset) {
 		long ret = lkl_sys_lseek(dir->fd, off, LKL_SEEK_SET);
 		if (ret < 0)
@@ -477,7 +496,7 @@ static int lklfuse_readdir(const char *path, void *buf, fuse_fill_dir_t fill,
 	for (;;) {
 		if (dir->pos == dir->len) {
 			long ret = lkl_sys_getdents64(dir->fd,
-				(struct lkl_linux_dirent64 *)dir->buf, sizeof(dir->buf));
+				(struct lkl_linux_dirent64 *)dir->buf, LKLFUSE_DIRENT_BUFSIZE);
 			if (ret <= 0)
 				return ret;
 			dir->pos = 0;
@@ -515,6 +534,11 @@ static int lklfuse_releasedir(const char *path, struct fuse_file_info *fi)
 {
 	struct lklfuse_dir *dir = (struct lklfuse_dir *)(uintptr_t)fi->fh;
 	int ret = lkl_sys_close(dir->fd);
+	/* Keep at most one buffer for the next directory traversal. */
+	if (!lklfuse.spare_dir_buf)
+		lklfuse.spare_dir_buf = dir->buf;
+	else
+		free(dir->buf);
 	free(dir);
 	return ret;
 }
@@ -579,6 +603,19 @@ static off_t lklfuse_lseek(const char *path, off_t off, int whence,
 
 static void *lklfuse_init(struct fuse_conn_info *conn, struct fuse_config *cfg)
 {
+	if (lklfuse.readahead_fd >= 0) {
+		char value[32];
+		int len = snprintf(value, sizeof(value), "%d\n", lklfuse.readahead_kb);
+		ssize_t n;
+		do { n = write(lklfuse.readahead_fd, value, len); } while (n < 0 && errno == EINTR);
+		if (n == len)
+			conn->max_readahead = lklfuse.readahead_kb * 1024U;
+		else
+			fprintf(stderr, "cannot set mount read-ahead: %s\n",
+				strerror(n < 0 ? errno : EIO));
+		close(lklfuse.readahead_fd);
+		lklfuse.readahead_fd = -1;
+	}
 	if (!strcmp(lklfuse.type, "btrfs"))
 		fuse_set_feature_flag(conn, FUSE_CAP_IOCTL_DIR);
 	cfg->nullpath_ok = 1;
@@ -623,7 +660,9 @@ const struct fuse_operations lklfuse_ops = {
 	.read = lklfuse_read,
 	.write = lklfuse_write,
 	.statfs = lklfuse_statfs,
-	.flush = lklfuse_flush,
+	/* No close-time guest work or POSIX locks: libfuse returns ENOSYS once,
+	 * letting Linux skip later FLUSH messages. The kernel still waits for
+	 * its pending writes and checks mapping errors; fsync/release stay below. */
 	.release = lklfuse_release,
 	.fsync = lklfuse_fsync,
 	.setxattr = lklfuse_setxattr,
@@ -921,6 +960,13 @@ int main(int argc, char **argv)
 
 	if (fuse_opt_parse(&args, &lklfuse, lklfuse_opts, lklfuse_opt_proc))
 		return 1;
+	/* Keep libfuse's default open-time data invalidation. Administrative
+	 * same-size writes can preserve mtime within one guest clock tick, so
+	 * auto_cache cannot reliably detect them. */
+	if (lklfuse.readahead_kb < 0 || lklfuse.readahead_kb > 16384) {
+		fprintf(stderr, "readahead_kb must be between 0 and 16384\n");
+		return 1;
+	}
 
 	if (!lklfuse.file || !lklfuse.type) {
 		fprintf(stderr, "no file or filesystem type specified\n");
@@ -969,6 +1015,12 @@ int main(int argc, char **argv)
 	ret = fuse_mount(fuse, cli_opts.mountpoint);
 	if (ret < 0)
 		goto out_remove_signals;
+	if (lklfuse.readahead_kb) {
+		lklfuse.readahead_fd = readahead_open(cli_opts.mountpoint);
+		if (lklfuse.readahead_fd < 0)
+			fprintf(stderr, "cannot tune mount read-ahead: %s (using host default)\n",
+				strerror(-lklfuse.readahead_fd));
+	}
 
 	fuse_opt_free_args(&args);
 
@@ -1019,10 +1071,12 @@ out_remove_signals:
 
 out_fuse_destroy:
 	fuse_destroy(fuse);
+	free(lklfuse.spare_dir_buf);
 
 out_members:
 	members_close();
 out_free:
+	if (lklfuse.readahead_fd >= 0) close(lklfuse.readahead_fd);
 	if (notify_fd >= 0) close(notify_fd);
 	free(cli_opts.mountpoint);
 

@@ -1,0 +1,261 @@
+{
+  "description": "Final r8 directory comparison: lazy batch allocation and one spare batch, fresh tmpfs images, benchmark processes on CPUs 0-5. Host power policies unchanged.",
+  "utc": "2026-12-11T18:50:15.274926+00:00",
+  "runs": [
+    {
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "directory_fsync_rename_rewind_ok": true,
+      "driver_sha256": "73e34dab7e3d552063e2dd64e0d59a73e1d8b135e921ebb0d147f499820727c3",
+      "empty_and_repeated_list_ok": true,
+      "handles": 768,
+      "held_extra_RSS_KiB": 39064,
+      "held_memory": {
+        "Anonymous_KiB": 53240,
+        "Rss_KiB": 63208,
+        "Swap_KiB": 0
+      },
+      "hold_open_driver_cpu_s": 0.039999999999999994,
+      "hold_open_s": 0.06737515600252664,
+      "idle_memory": {
+        "Anonymous_KiB": 14176,
+        "Rss_KiB": 24144,
+        "Swap_KiB": 0
+      },
+      "interleaved_paged_readdir_ok": true,
+      "iterations": 4096,
+      "label": "r7-final-directories-0",
+      "list_1024x_driver_cpu_s": 0.07999999999999999,
+      "list_1024x_s": 0.1668380730006902,
+      "normal_unmount_ok": true,
+      "open_fstat_close_driver_cpu_s": 0.14,
+      "open_fstat_close_s": 0.2552563540011761,
+      "cpu_max_kHz": {
+        "policy6": 1689600,
+        "policy0": 2400000
+      },
+      "battery_capacity": 75
+    },
+    {
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "directory_fsync_rename_rewind_ok": true,
+      "driver_sha256": "f835989933b01cfb0ba70ceec8bbaf9d2fa00b017bdb5653dbdb0bd7ec6b46e6",
+      "empty_and_repeated_list_ok": true,
+      "handles": 768,
+      "held_extra_RSS_KiB": 3428,
+      "held_memory": {
+        "Anonymous_KiB": 17496,
+        "Rss_KiB": 27536,
+        "Swap_KiB": 0
+      },
+      "hold_open_driver_cpu_s": 0.020000000000000004,
+      "hold_open_s": 0.0466036459984025,
+      "idle_memory": {
+        "Anonymous_KiB": 14068,
+        "Rss_KiB": 24108,
+        "Swap_KiB": 0
+      },
+      "interleaved_paged_readdir_ok": true,
+      "iterations": 4096,
+      "label": "r8-final-directories-1",
+      "list_1024x_driver_cpu_s": 0.1,
+      "list_1024x_s": 0.18470203100150684,
+      "normal_unmount_ok": true,
+      "open_fstat_close_driver_cpu_s": 0.15,
+      "open_fstat_close_s": 0.2909624999992957,
+      "cpu_max_kHz": {
+        "policy6": 1689600,
+        "policy0": 2400000
+      },
+      "battery_capacity": 75
+    },
+    {
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "directory_fsync_rename_rewind_ok": true,
+      "driver_sha256": "f835989933b01cfb0ba70ceec8bbaf9d2fa00b017bdb5653dbdb0bd7ec6b46e6",
+      "empty_and_repeated_list_ok": true,
+      "handles": 768,
+      "held_extra_RSS_KiB": 3432,
+      "held_memory": {
+        "Anonymous_KiB": 17500,
+        "Rss_KiB": 27540,
+        "Swap_KiB": 0
+      },
+      "hold_open_driver_cpu_s": 0.03,
+      "hold_open_s": 0.07339546799994423,
+      "idle_memory": {
+        "Anonymous_KiB": 14068,
+        "Rss_KiB": 24108,
+        "Swap_KiB": 0
+      },
+      "interleaved_paged_readdir_ok": true,
+      "iterations": 4096,
+      "label": "r8-final-directories-2",
+      "list_1024x_driver_cpu_s": 0.07,
+      "list_1024x_s": 0.15305375000025379,
+      "normal_unmount_ok": true,
+      "open_fstat_close_driver_cpu_s": 0.15999999999999998,
+      "open_fstat_close_s": 0.2955845309988945,
+      "cpu_max_kHz": {
+        "policy6": 1689600,
+        "policy0": 2400000
+      },
+      "battery_capacity": 75
+    },
+    {
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "directory_fsync_rename_rewind_ok": true,
+      "driver_sha256": "73e34dab7e3d552063e2dd64e0d59a73e1d8b135e921ebb0d147f499820727c3",
+      "empty_and_repeated_list_ok": true,
+      "handles": 768,
+      "held_extra_RSS_KiB": 39080,
+      "held_memory": {
+        "Anonymous_KiB": 53232,
+        "Rss_KiB": 63224,
+        "Swap_KiB": 0
+      },
+      "hold_open_driver_cpu_s": 0.049999999999999996,
+      "hold_open_s": 0.0716602079992299,
+      "idle_memory": {
+        "Anonymous_KiB": 14152,
+        "Rss_KiB": 24144,
+        "Swap_KiB": 0
+      },
+      "interleaved_paged_readdir_ok": true,
+      "iterations": 4096,
+      "label": "r7-final-directories-3",
+      "list_1024x_driver_cpu_s": 0.13,
+      "list_1024x_s": 0.23503333400003612,
+      "normal_unmount_ok": true,
+      "open_fstat_close_driver_cpu_s": 0.17,
+      "open_fstat_close_s": 0.31191843699707533,
+      "cpu_max_kHz": {
+        "policy6": 1689600,
+        "policy0": 2400000
+      },
+      "battery_capacity": 75
+    },
+    {
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "directory_fsync_rename_rewind_ok": true,
+      "driver_sha256": "73e34dab7e3d552063e2dd64e0d59a73e1d8b135e921ebb0d147f499820727c3",
+      "empty_and_repeated_list_ok": true,
+      "handles": 768,
+      "held_extra_RSS_KiB": 39076,
+      "held_memory": {
+        "Anonymous_KiB": 53232,
+        "Rss_KiB": 63200,
+        "Swap_KiB": 0
+      },
+      "hold_open_driver_cpu_s": 0.049999999999999996,
+      "hold_open_s": 0.07855947899952298,
+      "idle_memory": {
+        "Anonymous_KiB": 14156,
+        "Rss_KiB": 24124,
+        "Swap_KiB": 0
+      },
+      "interleaved_paged_readdir_ok": true,
+      "iterations": 4096,
+      "label": "r7-final-directories-4",
+      "list_1024x_driver_cpu_s": 0.10999999999999999,
+      "list_1024x_s": 0.19799625000086962,
+      "normal_unmount_ok": true,
+      "open_fstat_close_driver_cpu_s": 0.17,
+      "open_fstat_close_s": 0.3202255199976207,
+      "cpu_max_kHz": {
+        "policy6": 1689600,
+        "policy0": 2400000
+      },
+      "battery_capacity": 75
+    },
+    {
+      "cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "directory_fsync_rename_rewind_ok": true,
+      "driver_sha256": "f835989933b01cfb0ba70ceec8bbaf9d2fa00b017bdb5653dbdb0bd7ec6b46e6",
+      "empty_and_repeated_list_ok": true,
+      "handles": 768,
+      "held_extra_RSS_KiB": 3428,
+      "held_memory": {
+        "Anonymous_KiB": 17496,
+        "Rss_KiB": 27536,
+        "Swap_KiB": 0
+      },
+      "hold_open_driver_cpu_s": 0.020000000000000004,
+      "hold_open_s": 0.056622864001838025,
+      "idle_memory": {
+        "Anonymous_KiB": 14068,
+        "Rss_KiB": 24108,
+        "Swap_KiB": 0
+      },
+      "interleaved_paged_readdir_ok": true,
+      "iterations": 4096,
+      "label": "r8-final-directories-5",
+      "list_1024x_driver_cpu_s": 0.08999999999999997,
+      "list_1024x_s": 0.1694635929998185,
+      "normal_unmount_ok": true,
+      "open_fstat_close_driver_cpu_s": 0.13,
+      "open_fstat_close_s": 0.25930578100087587,
+      "cpu_max_kHz": {
+        "policy6": 1689600,
+        "policy0": 2400000
+      },
+      "battery_capacity": 75
+    }
+  ],
+  "medians": {
+    "r7": {
+      "held_extra_RSS_KiB": 39076,
+      "hold_open_s": 0.0716602079992299,
+      "open_fstat_close_s": 0.31191843699707533,
+      "list_1024x_s": 0.19799625000086962
+    },
+    "r8": {
+      "held_extra_RSS_KiB": 3428,
+      "hold_open_s": 0.056622864001838025,
+      "open_fstat_close_s": 0.2909624999992957,
+      "list_1024x_s": 0.1694635929998185
+    }
+  },
+  "extra_RSS_reduction_percent": 91.22735182720851
+}

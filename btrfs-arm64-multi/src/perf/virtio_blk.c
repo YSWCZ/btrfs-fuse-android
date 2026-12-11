@@ -89,7 +89,11 @@ int lkl_disk_add(struct lkl_disk *disk)
 	dev->dev.device_id = LKL_VIRTIO_ID_BLOCK;
 	dev->dev.vendor_id = 0;
 	/* The host request handler maps FLUSH to fdatasync/fsync. */
-	dev->dev.device_features = 1ULL << LKL_VIRTIO_BLK_F_FLUSH;
+	/* Without SEG_MAX Linux defaults to one data segment per request.
+	 * Keep two slots for the header/status within the pinned virtio ABI. */
+	dev->dev.device_features = (1ULL << LKL_VIRTIO_BLK_F_FLUSH) |
+		(1ULL << LKL_VIRTIO_BLK_F_SEG_MAX);
+	dev->config.seg_max = htole32(VIRTIO_REQ_MAX_BUFS - 2);
 	dev->dev.config_gen = 0;
 	dev->dev.config_data = &dev->config;
 	dev->dev.config_len = sizeof(dev->config);

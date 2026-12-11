@@ -10,6 +10,7 @@
 struct lkl_host_operations lkl_host_ops;
 struct lkl_dev_blk_ops lkl_dev_blk_ops;
 static int calls, completions, host_status;
+static int expected_type = LKL_DEV_BLK_TYPE_FLUSH, expected_count;
 
 int lkl_printf(const char *fmt, ...)
 {
@@ -19,7 +20,11 @@ int lkl_printf(const char *fmt, ...)
 
 int virtio_dev_setup(struct virtio_dev *dev, int queues, int count)
 {
-    (void)dev; (void)queues; (void)count;
+    struct virtio_blk_dev *blk = container_of(dev, struct virtio_blk_dev, dev);
+    assert(queues == 1 && count == 32);
+    assert(dev->device_features & (1ULL << LKL_VIRTIO_BLK_F_FLUSH));
+    assert(dev->device_features & (1ULL << LKL_VIRTIO_BLK_F_SEG_MAX));
+    assert(le32toh(blk->config.seg_max) == VIRTIO_REQ_MAX_BUFS - 2);
     return 0;
 }
 
@@ -38,10 +43,24 @@ void virtio_req_complete(struct virtio_req *req, uint32_t len)
 static int request(struct lkl_disk disk, struct lkl_blk_req *req)
 {
     (void)disk;
-    assert(req->type == LKL_DEV_BLK_TYPE_FLUSH);
-    assert(req->count == 0);
+    assert(req->type == (unsigned)expected_type);
+    assert(req->count == expected_count);
+    if (expected_count) {
+        assert(req->sector == 123);
+        for (int i = 0; i < expected_count; i++) {
+            assert(req->buf[i].iov_len == 4096);
+            assert(((unsigned char *)req->buf[i].iov_base)[0] == (unsigned char)i);
+        }
+    }
     calls++;
     return host_status;
+}
+
+static int capacity(struct lkl_disk disk, unsigned long long *bytes)
+{
+    (void)disk;
+    *bytes = 1024 * 1024;
+    return 0;
 }
 
 int main(void)
@@ -71,6 +90,33 @@ int main(void)
     assert(!blk_check_features(&dev.dev));
     dev.dev.driver_features |= 1ULL << 63;
     assert(blk_check_features(&dev.dev) == -LKL_EINVAL);
-    puts("FLUSH completion, sync error propagation and feature negotiation: OK");
+    /* A full descriptor chain must preserve every data segment and offset. */
+    unsigned char blocks[VIRTIO_REQ_MAX_BUFS - 2][4096];
+    req.buf_count = VIRTIO_REQ_MAX_BUFS;
+    req.buf[0].iov_len = sizeof(hdr);
+    req.buf[VIRTIO_REQ_MAX_BUFS - 1] = (struct iovec){&trailer, sizeof(trailer)};
+    for (int i = 0; i < VIRTIO_REQ_MAX_BUFS - 2; i++) {
+        memset(blocks[i], i, sizeof(blocks[i]));
+        req.buf[i + 1] = (struct iovec){blocks[i], sizeof(blocks[i])};
+    }
+    hdr.sector = htole64(123);
+    expected_count = VIRTIO_REQ_MAX_BUFS - 2;
+    for (int type = LKL_DEV_BLK_TYPE_READ; type <= LKL_DEV_BLK_TYPE_WRITE; type++) {
+        expected_type = type;
+        hdr.type = htole32(type);
+        host_status = LKL_DEV_BLK_STATUS_OK;
+        assert(!blk_enqueue(&dev.dev, 0, &req));
+        assert(trailer.status == LKL_DEV_BLK_STATUS_OK);
+        host_status = LKL_DEV_BLK_STATUS_IOERR;
+        assert(!blk_enqueue(&dev.dev, 0, &req));
+        assert(trailer.status == LKL_DEV_BLK_STATUS_IOERR);
+    }
+    lkl_host_ops.mem_alloc = malloc;
+    lkl_host_ops.mem_free = free;
+    ops.get_capacity = capacity;
+    struct lkl_disk disk = {.ops = &ops};
+    assert(lkl_disk_add(&disk) >= 0);
+    assert(!lkl_disk_remove(disk));
+    puts("FLUSH, maximum-segment READ/WRITE, I/O errors and SEG_MAX negotiation: OK");
     return 0;
 }

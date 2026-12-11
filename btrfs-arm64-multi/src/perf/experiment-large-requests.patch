@@ -1,0 +1,688 @@
+--- a/src/perf/build.sh
++++ b/src/perf/build.sh
+@@ -21,7 +21,9 @@
+ cd "$out/objects"
+ "${AR:-ar}" x "$sdk/lib/liblkl.a" liblkl-in.o lkl.o
+ "${OBJCOPY:-objcopy}" --redefine-sym lkl_disk_add=lkl_disk_add_legacy \
+- --redefine-sym lkl_disk_remove=lkl_disk_remove_legacy liblkl-in.o liblkl-perf.o
++ --redefine-sym lkl_disk_remove=lkl_disk_remove_legacy \
++ --weaken-symbol=virtio_process_queue --weaken-symbol=virtio_req_complete \
++ liblkl-in.o liblkl-perf.o
+ # The pinned object retains relocations to this local checksum symbol.
+ # Make it weak so our runtime-dispatched implementation replaces callers;
+ # retain the original software implementation under its existing alias.
+@@ -35,6 +37,7 @@
+ "${AR:-ar}" rcs "$archive_tmp" liblkl-perf.o lkl-crc.o
+ mv "$archive_tmp" liblkl-perf.a
+ "${CC:-cc}" ${CFLAGS:--O2 -g} -I"$sdk/include" -c "$src/perf/virtio_blk.c" -o virtio_blk.o
++"${CC:-cc}" ${CFLAGS:--O2 -g} -I"$sdk/include" -c "$src/perf/virtio_queue.c" -o virtio_queue.o
+ "${CC:-cc}" ${CFLAGS:--O2 -g} -DLKLFUSE_CRC_DRIVER_LABEL -c "$src/perf/crc32c.c" -o crc32c.o
+ make -B -C "$src" BUNDLE="$out" CFLAGS="${CFLAGS:--O2 -g} -DLKLFUSE_VIRTIO_FLUSH" \
+- LKL_INCLUDE="$sdk/include" LKL_ARCHIVE="$out/objects/virtio_blk.o $out/objects/crc32c.o $out/objects/liblkl-perf.a"
++ LKL_INCLUDE="$sdk/include" LKL_ARCHIVE="$out/objects/virtio_blk.o $out/objects/virtio_queue.o $out/objects/crc32c.o $out/objects/liblkl-perf.a"
+--- a/src/perf/test-flush.c
++++ b/src/perf/test-flush.c
+@@ -11,6 +11,12 @@
+ struct lkl_dev_blk_ops lkl_dev_blk_ops;
+ static int calls, completions, host_status;
+ static int expected_type = LKL_DEV_BLK_TYPE_FLUSH, expected_count;
++static struct iovec *test_bufs;
++
++struct iovec *virtio_req_buffers(struct virtio_req *req)
++{
++    return test_bufs ? test_bufs : req->buf;
++}
+ 
+ int lkl_printf(const char *fmt, ...)
+ {
+@@ -21,10 +27,10 @@
+ int virtio_dev_setup(struct virtio_dev *dev, int queues, int count)
+ {
+     struct virtio_blk_dev *blk = container_of(dev, struct virtio_blk_dev, dev);
+-    assert(queues == 1 && count == 32);
++    assert(queues == 1 && count == LKLFUSE_BLOCK_QUEUE_SIZE);
+     assert(dev->device_features & (1ULL << LKL_VIRTIO_BLK_F_FLUSH));
+     assert(dev->device_features & (1ULL << LKL_VIRTIO_BLK_F_SEG_MAX));
+-    assert(le32toh(blk->config.seg_max) == VIRTIO_REQ_MAX_BUFS - 2);
++    assert(le32toh(blk->config.seg_max) == LKLFUSE_BLOCK_MAX_BUFS - 2);
+     return 0;
+ }
+ 
+@@ -91,16 +97,18 @@
+     dev.dev.driver_features |= 1ULL << 63;
+     assert(blk_check_features(&dev.dev) == -LKL_EINVAL);
+     /* A full descriptor chain must preserve every data segment and offset. */
+-    unsigned char blocks[VIRTIO_REQ_MAX_BUFS - 2][4096];
+-    req.buf_count = VIRTIO_REQ_MAX_BUFS;
+-    req.buf[0].iov_len = sizeof(hdr);
+-    req.buf[VIRTIO_REQ_MAX_BUFS - 1] = (struct iovec){&trailer, sizeof(trailer)};
+-    for (int i = 0; i < VIRTIO_REQ_MAX_BUFS - 2; i++) {
++    unsigned char blocks[LKLFUSE_BLOCK_MAX_BUFS - 2][4096];
++    struct iovec bufs[LKLFUSE_BLOCK_MAX_BUFS];
++    test_bufs = bufs;
++    req.buf_count = LKLFUSE_BLOCK_MAX_BUFS;
++    bufs[0] = (struct iovec){&hdr, sizeof(hdr)};
++    bufs[LKLFUSE_BLOCK_MAX_BUFS - 1] = (struct iovec){&trailer, sizeof(trailer)};
++    for (int i = 0; i < LKLFUSE_BLOCK_MAX_BUFS - 2; i++) {
+         memset(blocks[i], i, sizeof(blocks[i]));
+-        req.buf[i + 1] = (struct iovec){blocks[i], sizeof(blocks[i])};
++        bufs[i + 1] = (struct iovec){blocks[i], sizeof(blocks[i])};
+     }
+     hdr.sector = htole64(123);
+-    expected_count = VIRTIO_REQ_MAX_BUFS - 2;
++    expected_count = LKLFUSE_BLOCK_MAX_BUFS - 2;
+     for (int type = LKL_DEV_BLK_TYPE_READ; type <= LKL_DEV_BLK_TYPE_WRITE; type++) {
+         expected_type = type;
+         hdr.type = htole32(type);
+--- /dev/null
++++ b/src/perf/test-virtio-queue.c
+@@ -0,0 +1,206 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Exercise real descriptor parsing and block dispatch together. */
++#include <assert.h>
++#include <setjmp.h>
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include "virtio_queue.c"
++#include "virtio_blk.c"
++
++struct lkl_host_operations lkl_host_ops;
++struct lkl_dev_blk_ops lkl_dev_blk_ops;
++static jmp_buf panic_jump;
++static int panicking, calls, irqs, host_status;
++static unsigned expected_type;
++static int expected_count;
++static struct iovec expected[LKLFUSE_BLOCK_MAX_BUFS];
++static struct lkl_vring_desc descriptors[LKLFUSE_BLOCK_QUEUE_SIZE];
++static _Alignas(8) unsigned char avail_storage[4096], used_storage[4096];
++static struct virtio_queue queue;
++static struct virtio_blk_dev device;
++static struct lkl_virtio_blk_outhdr header;
++static struct virtio_blk_req_trailer trailer;
++static unsigned char payload[LKLFUSE_BLOCK_MAX_BUFS][16];
++
++int lkl_printf(const char *fmt, ...) { (void)fmt; return 0; }
++int lkl_trigger_irq(int irq) { assert(irq == 7); irqs++; return 0; }
++int virtio_dev_setup(struct virtio_dev *dev, int queues, int count)
++{
++    (void)dev; (void)queues; (void)count;
++    return 0;
++}
++int virtio_dev_cleanup(struct virtio_dev *dev) { (void)dev; return 0; }
++
++static void panic_host(void)
++{
++    assert(panicking);
++    longjmp(panic_jump, 1);
++}
++
++static int host_request(struct lkl_disk disk, struct lkl_blk_req *req)
++{
++    (void)disk;
++    assert(req->type == expected_type && req->count == expected_count);
++    assert(req->sector == 123);
++    for (int i = 0; i < req->count; i++) {
++        assert(req->buf[i].iov_base == expected[i + 1].iov_base);
++        assert(req->buf[i].iov_len == expected[i + 1].iov_len);
++        assert(*(unsigned char *)req->buf[i].iov_base == (unsigned char)i);
++    }
++    calls++;
++    return host_status;
++}
++
++static struct lkl_dev_blk_ops host_ops = {.request = host_request};
++
++static void reset(uint16_t start)
++{
++    memset(descriptors, 0, sizeof(descriptors));
++    memset(avail_storage, 0, sizeof(avail_storage));
++    memset(used_storage, 0, sizeof(used_storage));
++    queue = (struct virtio_queue){
++        .num_max = LKLFUSE_BLOCK_QUEUE_SIZE, .num = LKLFUSE_BLOCK_QUEUE_SIZE,
++        .ready = 1, .desc = descriptors,
++        .avail = (void *)avail_storage, .used = (void *)used_storage,
++        .last_avail_idx = start, .last_used_idx_signaled = start,
++    };
++    queue.used->idx = htole16(start);
++    device = (struct virtio_blk_dev){
++        .dev = {.device_id = LKL_VIRTIO_ID_BLOCK, .queue = &queue,
++                .ops = &blk_ops, .irq = 7}, .ops = &host_ops,
++    };
++    calls = irqs = host_status = 0;
++}
++
++static unsigned descriptor_index(unsigned i)
++{
++    /* Noncontiguous chains catch accidental use of consecutive indices. */
++    return (i * 73 + 11) & (LKLFUSE_BLOCK_QUEUE_SIZE - 1);
++}
++
++static void chain(unsigned count)
++{
++    for (unsigned i = 0; i < count; i++) {
++        unsigned index = descriptor_index(i);
++        descriptors[index] = (struct lkl_vring_desc){
++            .addr = htole64((uintptr_t)expected[i].iov_base),
++            .len = htole32(expected[i].iov_len),
++            .flags = htole16(i + 1 < count ? LKL_VRING_DESC_F_NEXT : 0),
++            .next = htole16(descriptor_index(i + 1)),
++        };
++    }
++    queue.avail->ring[queue.last_avail_idx & (queue.num - 1)] =
++        htole16(descriptor_index(0));
++    queue.avail->idx = htole16((uint16_t)(queue.last_avail_idx + 1));
++}
++
++static void block_case(unsigned segments, unsigned type, int status, uint16_t start)
++{
++    reset(start);
++    expected_type = type;
++    expected_count = segments;
++    host_status = status;
++    header = (struct lkl_virtio_blk_outhdr){.type = htole32(type), .sector = htole64(123)};
++    trailer.status = 255;
++    expected[0] = (struct iovec){&header, sizeof(header)};
++    for (unsigned i = 0; i < segments; i++) {
++        memset(payload[i], i, sizeof(payload[i]));
++        expected[i + 1] = (struct iovec){payload[i], sizeof(payload[i])};
++    }
++    expected[segments + 1] = (struct iovec){&trailer, sizeof(trailer)};
++    chain(segments + 2);
++    virtio_process_queue(&device.dev, 0);
++    assert(calls == 1 && irqs == 1 && trailer.status == status);
++    assert(queue.last_avail_idx == (uint16_t)(start + 1));
++    assert(le16toh(queue.used->idx) == (uint16_t)(start + 1));
++    assert(le32toh(queue.used->ring[start & (queue.num - 1)].id) == descriptor_index(0));
++}
++
++static int legacy_enqueue(struct virtio_dev *dev, int q, struct virtio_req *req)
++{
++    (void)dev; (void)q;
++    assert(virtio_req_buffers(req) == req->buf);
++    assert(req->buf_count == VIRTIO_REQ_MAX_BUFS);
++    for (unsigned i = 0; i < VIRTIO_REQ_MAX_BUFS; i++)
++        assert(req->buf[i].iov_base == expected[i].iov_base);
++    calls++;
++    virtio_req_complete(req, 70000);
++    return 0;
++}
++
++static int merge_enqueue(struct virtio_dev *dev, int q, struct virtio_req *req)
++{
++    (void)dev; (void)q;
++    assert(virtio_req_buffers(req) == req->buf && req->buf_count == 3);
++    calls++;
++    virtio_req_complete(req, 40);
++    return 0;
++}
++
++static void rejected_chain(unsigned count, int cycle)
++{
++    reset(0);
++    for (unsigned i = 0; i < LKLFUSE_BLOCK_MAX_BUFS; i++)
++        expected[i] = (struct iovec){payload[i], sizeof(payload[i])};
++    chain(LKLFUSE_BLOCK_MAX_BUFS);
++    unsigned last = descriptor_index(LKLFUSE_BLOCK_MAX_BUFS - 1);
++    descriptors[last].flags = htole16(LKL_VRING_DESC_F_NEXT);
++    descriptors[last].next = htole16(cycle ? descriptor_index(0) : descriptor_index(count - 1));
++    if (!cycle)
++        descriptors[descriptor_index(count - 1)] = (struct lkl_vring_desc){
++            .addr = htole64((uintptr_t)payload[0]), .len = htole32(16),
++        };
++    panicking = 1;
++    if (!setjmp(panic_jump)) {
++        virtio_process_queue(&device.dev, 0);
++        assert(!"oversized/cyclic chain was accepted");
++    }
++    panicking = 0;
++    assert(calls == 0 && irqs == 0 && queue.used->idx == 0);
++}
++
++int main(void)
++{
++    lkl_host_ops.panic = panic_host;
++    block_case(0, LKL_DEV_BLK_TYPE_FLUSH, LKL_DEV_BLK_STATUS_OK, 0);
++    block_case(0, LKL_DEV_BLK_TYPE_FLUSH, LKL_DEV_BLK_STATUS_IOERR, 65535);
++    for (unsigned n = 1; n <= LKLFUSE_BLOCK_MAX_BUFS - 2; n++) {
++        block_case(n, LKL_DEV_BLK_TYPE_WRITE, LKL_DEV_BLK_STATUS_OK, 0);
++        block_case(n, LKL_DEV_BLK_TYPE_READ, LKL_DEV_BLK_STATUS_OK, 65535);
++    }
++    block_case(126, LKL_DEV_BLK_TYPE_WRITE, LKL_DEV_BLK_STATUS_IOERR, 65534);
++    rejected_chain(LKLFUSE_BLOCK_MAX_BUFS + 1, 0);
++    rejected_chain(LKLFUSE_BLOCK_MAX_BUFS, 1);
++    reset(0);
++    static struct virtio_dev_ops legacy_ops = {.enqueue = legacy_enqueue};
++    device.dev.device_id = LKL_VIRTIO_ID_NET;
++    device.dev.ops = &legacy_ops;
++    for (unsigned i = 0; i < VIRTIO_REQ_MAX_BUFS; i++)
++        expected[i] = (struct iovec){payload[i], sizeof(payload[i])};
++    chain(VIRTIO_REQ_MAX_BUFS);
++    virtio_process_queue(&device.dev, 0);
++    assert(calls == 1 && le32toh(queue.used->ring[0].len) == 70000);
++    /* Preserve legacy mergeable RX, including partial last-buffer completion. */
++    reset(65534);
++    static struct virtio_dev_ops merge_ops = {.enqueue = merge_enqueue};
++    device.dev.device_id = LKL_VIRTIO_ID_NET;
++    device.dev.ops = &merge_ops;
++    queue.max_merge_len = 32;
++    for (unsigned i = 0; i < 3; i++) {
++        unsigned index = descriptor_index(i);
++        descriptors[index] = (struct lkl_vring_desc){
++            .addr = htole64((uintptr_t)payload[i]), .len = htole32(16),
++        };
++        queue.avail->ring[(65534 + i) & (queue.num - 1)] = htole16(index);
++    }
++    queue.avail->idx = htole16(1);
++    virtio_process_queue(&device.dev, 0);
++    assert(calls == 1 && irqs == 1 && queue.last_avail_idx == 1);
++    assert(le16toh(queue.used->idx) == 1);
++    assert(le32toh(queue.used->ring[254].len) == 16);
++    assert(le32toh(queue.used->ring[255].len) == 16);
++    assert(le32toh(queue.used->ring[0].len) == 8);
++    puts("1..126 segments, FLUSH/errors, ring wrap, chain bounds and legacy/mergeable layout: OK");
++    return 0;
++}
+--- a/src/perf/virtio.h
++++ b/src/perf/virtio.h
+@@ -14,6 +14,10 @@
+ #endif
+ 
+ #define VIRTIO_REQ_MAX_BUFS	(MAX_SKB_FRAGS + 2)
++
++/* Separate storage in virtio_queue.c; never enlarge the pinned SDK struct. */
++#define LKLFUSE_BLOCK_MAX_BUFS 128
++#define LKLFUSE_BLOCK_QUEUE_SIZE 256
+ 
+ struct virtio_req {
+ 	uint16_t buf_count;
+@@ -83,6 +87,7 @@
+  * @len - the total size in bytes of the completed request
+  */
+ void virtio_req_complete(struct virtio_req *req, uint32_t len);
++struct iovec *virtio_req_buffers(struct virtio_req *req);
+ void virtio_process_queue(struct virtio_dev *dev, uint32_t qidx);
+ void virtio_set_queue_max_merge_len(struct virtio_dev *dev, int q, int len);
+ 
+--- a/src/perf/virtio_blk.c
++++ b/src/perf/virtio_blk.c
+@@ -31,6 +31,7 @@
+ 	struct lkl_virtio_blk_outhdr *h;
+ 	struct virtio_blk_req_trailer *t;
+ 	struct lkl_blk_req lkl_req;
++	struct iovec *bufs = virtio_req_buffers(req);
+ 	(void)q;
+ 
+ 	/* FLUSH has only a header and a status descriptor, without data. */
+@@ -39,18 +40,18 @@
+ 		goto out;
+ 	}
+ 
+-	h = req->buf[0].iov_base;
+-	t = req->buf[req->buf_count - 1].iov_base;
++	h = bufs[0].iov_base;
++	t = bufs[req->buf_count - 1].iov_base;
+ 	blk_dev = container_of(dev, struct virtio_blk_dev, dev);
+ 
+ 	t->status = LKL_DEV_BLK_STATUS_IOERR;
+ 
+-	if (req->buf[0].iov_len != sizeof(*h)) {
++	if (bufs[0].iov_len != sizeof(*h)) {
+ 		lkl_printf("virtio_blk: bad header buf\n");
+ 		goto out;
+ 	}
+ 
+-	if (req->buf[req->buf_count - 1].iov_len != sizeof(*t)) {
++	if (bufs[req->buf_count - 1].iov_len != sizeof(*t)) {
+ 		lkl_printf("virtio_blk: bad status buf\n");
+ 		goto out;
+ 	}
+@@ -58,7 +59,7 @@
+ 	lkl_req.type = le32toh(h->type);
+ 	lkl_req.prio = le32toh(h->ioprio);
+ 	lkl_req.sector = le64toh(h->sector);
+-	lkl_req.buf = &req->buf[1];
++	lkl_req.buf = &bufs[1];
+ 	lkl_req.count = req->buf_count - 2;
+ 
+ 	t->status = blk_dev->ops->request(blk_dev->disk, &lkl_req);
+@@ -89,11 +90,11 @@
+ 	dev->dev.device_id = LKL_VIRTIO_ID_BLOCK;
+ 	dev->dev.vendor_id = 0;
+ 	/* The host request handler maps FLUSH to fdatasync/fsync. */
+-	/* Without SEG_MAX Linux defaults to one data segment per request.
+-	 * Keep two slots for the header/status within the pinned virtio ABI. */
++	/* The replacement queue parser has separate block descriptor storage;
++	 * the SDK's 19-slot virtio_req layout remains intact for other devices. */
+ 	dev->dev.device_features = (1ULL << LKL_VIRTIO_BLK_F_FLUSH) |
+ 		(1ULL << LKL_VIRTIO_BLK_F_SEG_MAX);
+-	dev->config.seg_max = htole32(VIRTIO_REQ_MAX_BUFS - 2);
++	dev->config.seg_max = htole32(LKLFUSE_BLOCK_MAX_BUFS - 2);
+ 	dev->dev.config_gen = 0;
+ 	dev->dev.config_data = &dev->config;
+ 	dev->dev.config_len = sizeof(dev->config);
+@@ -111,7 +112,7 @@
+ 	}
+ 	dev->config.capacity = htole64(capacity / 512);
+ 
+-	ret = virtio_dev_setup(&dev->dev, 1, 32);
++	ret = virtio_dev_setup(&dev->dev, 1, LKLFUSE_BLOCK_QUEUE_SIZE);
+ 	if (ret)
+ 		goto out_free;
+ 
+--- /dev/null
++++ b/src/perf/virtio_queue.c
+@@ -0,0 +1,313 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Request parsing/completion from tools/lkl/lib/virtio.c, LKL commit
++ * 9c51103caa1481493ebbbaf858f016e7f25ab921. Setup, MMIO and device lifetime
++ * remain in the SHA-256-pinned SDK. Keep struct virtio_queue ABI unchanged.
++ *
++ * The SDK's public virtio_req layout stays unchanged for legacy frontends.
++ * Only block devices use a separate, bounded descriptor array, whose lifetime
++ * covers the synchronous enqueue/completion callback. No indirect descriptors
++ * or asynchronous completion are advertised or introduced here.
++ */
++#include <string.h>
++#include <stdio.h>
++#include <stdbool.h>
++#include <inttypes.h>
++#include <lkl_host.h>
++#include <lkl/linux/virtio_ring.h>
++#include "virtio.h"
++#include "endian.h"
++
++#define VIRTIO_MMIO_INT_VRING 0x01
++
++#define virtio_panic(msg, ...) do {					\
++		lkl_printf("LKL virtio error" msg, ##__VA_ARGS__);	\
++		lkl_host_ops.panic(); __builtin_trap();					\
++	} while (0)
++
++struct virtio_queue {
++	uint32_t num_max;
++	uint32_t num;
++	uint32_t ready;
++	uint32_t max_merge_len;
++
++	struct lkl_vring_desc *desc;
++	struct lkl_vring_avail *avail;
++	struct lkl_vring_used *used;
++	uint16_t last_avail_idx;
++	uint16_t last_used_idx_signaled;
++};
++
++struct _virtio_req {
++	struct virtio_req req;
++	struct virtio_dev *dev;
++	struct virtio_queue *q;
++	uint16_t idx;
++	struct iovec *bufs;
++};
++
++
++struct iovec *virtio_req_buffers(struct virtio_req *req)
++{
++	return (container_of(req, struct _virtio_req, req))->bufs;
++}
++
++static inline uint16_t virtio_get_used_event(struct virtio_queue *q)
++{
++	return q->avail->ring[q->num];
++}
++
++static inline void virtio_set_avail_event(struct virtio_queue *q, uint16_t val)
++{
++	memcpy(&q->used->ring[q->num], &val, sizeof(val));
++}
++
++static inline void virtio_deliver_irq(struct virtio_dev *dev)
++{
++	dev->int_status |= VIRTIO_MMIO_INT_VRING;
++	/* Make sure all memory writes before are visible to the driver. */
++	__sync_synchronize();
++	lkl_trigger_irq(dev->irq);
++}
++
++static inline uint16_t virtio_get_used_idx(struct virtio_queue *q)
++{
++	return le16toh(q->used->idx);
++}
++
++static inline void virtio_add_used(struct virtio_queue *q, uint16_t used_idx,
++				   uint16_t avail_idx, uint32_t len)
++{
++	uint16_t desc_idx = q->avail->ring[avail_idx & (q->num - 1)];
++
++	used_idx = used_idx & (q->num - 1);
++	q->used->ring[used_idx].id = htole32(le16toh(desc_idx));
++	q->used->ring[used_idx].len = htole32(len);
++}
++
++/*
++ * Make sure all memory writes before are visible to the driver before updating
++ * the idx.  We need it here even we already have one in virtio_deliver_irq()
++ * because there might already be an driver thread reading the idx and dequeuing
++ * used buffers.
++ */
++static inline void virtio_sync_used_idx(struct virtio_queue *q, uint16_t idx)
++{
++	__sync_synchronize();
++	q->used->idx = htole16(idx);
++}
++
++#define min_len(a, b) (a < b ? a : b)
++
++void virtio_req_complete(struct virtio_req *req, uint32_t len)
++{
++	int send_irq = 0;
++	struct _virtio_req *_req = container_of(req, struct _virtio_req, req);
++	struct virtio_queue *q = _req->q;
++	uint16_t avail_idx = _req->idx;
++	uint16_t used_idx = virtio_get_used_idx(_req->q);
++	int i;
++
++	/*
++	 * We've potentially used up multiple (non-chained) descriptors and have
++	 * to create one "used" entry for each descriptor we've consumed.
++	 */
++	for (i = 0; i < req->buf_count; i++) {
++		uint32_t used_len;
++
++		if (!q->max_merge_len)
++			used_len = len;
++		else
++			used_len = min_len(len,  _req->bufs[i].iov_len);
++
++		virtio_add_used(q, used_idx++, avail_idx++, used_len);
++
++		len -= used_len;
++		if (!len)
++			break;
++	}
++	virtio_sync_used_idx(q, used_idx);
++	q->last_avail_idx = avail_idx;
++
++	/*
++	 * Triggers the irq whenever there is no available buffer.
++	 */
++	if (q->last_avail_idx == le16toh(q->avail->idx))
++		send_irq = 1;
++
++	/*
++	 * There are two rings: q->avail and q->used for each of the rx and tx
++	 * queues that are used to pass buffers between kernel driver and the
++	 * virtio device implementation.
++	 *
++	 * Kernel maitains the first one and appends buffers to it. In rx queue,
++	 * it's empty buffers kernel offers to store received packets. In tx
++	 * queue, it's buffers containing packets to transmit. Kernel notifies
++	 * the device by mmio write (see VIRTIO_MMIO_QUEUE_NOTIFY below).
++	 *
++	 * The virtio device (here in this file) maintains the
++	 * q->used and appends buffer to it after consuming it from q->avail.
++	 *
++	 * The device needs to notify the driver by triggering irq here. The
++	 * LKL_VIRTIO_RING_F_EVENT_IDX is enabled in this implementation so
++	 * kernel can set virtio_get_used_event(q) to tell the device to "only
++	 * trigger the irq when this item in q->used ring is populated."
++	 *
++	 * Because driver and device are run in two different threads. When
++	 * driver sets virtio_get_used_event(q), q->used->idx may already be
++	 * increased to a larger one. So we need to trigger the irq when
++	 * virtio_get_used_event(q) < q->used->idx.
++	 *
++	 * To avoid unnessary irqs for each packet after
++	 * virtio_get_used_event(q) < q->used->idx, last_used_idx_signaled is
++	 * stored and irq is only triggered if
++	 * last_used_idx_signaled <= virtio_get_used_event(q) < q->used->idx
++	 *
++	 * This is what lkl_vring_need_event() checks and it evens covers the
++	 * case when those numbers wrap up.
++	 */
++	if (send_irq || lkl_vring_need_event(le16toh(virtio_get_used_event(q)),
++					     virtio_get_used_idx(q),
++					     q->last_used_idx_signaled)) {
++		q->last_used_idx_signaled = virtio_get_used_idx(q);
++		virtio_deliver_irq(_req->dev);
++	}
++}
++
++/*
++ * Grab the vring_desc from the queue at the appropriate index in the
++ * queue's circular buffer, converting from little-endian to
++ * the host's endianness.
++ */
++static inline
++struct lkl_vring_desc *vring_desc_at_le_idx(struct virtio_queue *q,
++					    __lkl__virtio16 le_idx)
++{
++	return &q->desc[le16toh(le_idx) & (q->num -1)];
++}
++
++static inline
++struct lkl_vring_desc *vring_desc_at_avail_idx(struct virtio_queue *q,
++					       uint16_t idx)
++{
++	uint16_t desc_idx = q->avail->ring[idx & (q->num - 1)];
++
++	return vring_desc_at_le_idx(q, desc_idx);
++}
++
++/* Initialize buf to hold the same info as the vring_desc */
++static void add_dev_buf_from_vring_desc(struct virtio_req *req,
++					struct lkl_vring_desc *vring_desc)
++{
++	struct iovec *buf = &virtio_req_buffers(req)[req->buf_count++];
++
++	buf->iov_base = (void *)(uintptr_t)le64toh(vring_desc->addr);
++	buf->iov_len = le32toh(vring_desc->len);
++
++	if (!(buf->iov_base && buf->iov_len))
++		virtio_panic("bad vring_desc: %p %d\n",
++			     buf->iov_base, (int)buf->iov_len);
++
++	req->total_len += buf->iov_len;
++}
++
++static struct lkl_vring_desc *get_next_desc(struct virtio_queue *q,
++					    struct lkl_vring_desc *desc,
++					    uint16_t *idx)
++{
++	uint16_t desc_idx;
++
++	if (q->max_merge_len) {
++		if (++(*idx) == le16toh(q->avail->idx))
++			return NULL;
++		desc_idx = q->avail->ring[*idx & (q->num - 1)];
++		return vring_desc_at_le_idx(q, desc_idx);
++	}
++
++	if (!(le16toh(desc->flags) & LKL_VRING_DESC_F_NEXT))
++		return NULL;
++	return vring_desc_at_le_idx(q, desc->next);
++}
++
++/*
++ * Below there are two distinctly different (per packet) buffer allocation
++ * schemes for us to deal with:
++ *
++ * 1. One or more descriptors chained through "next" as indicated by the
++ *    LKL_VRING_DESC_F_NEXT flag,
++ * 2. One or more descriptors from the ring sequentially, as many as are
++ *    available and needed. This is the RX only "mergeable_rx_bufs" mode.
++ *    The mode is entered when the VIRTIO_NET_F_MRG_RXBUF device feature
++ *    is enabled.
++ */
++static int virtio_process_one(struct virtio_dev *dev, int qidx)
++{
++	struct virtio_queue *q = &dev->queue[qidx];
++	uint16_t idx = q->last_avail_idx;
++	struct _virtio_req _req = {
++		.dev = dev,
++		.q = q,
++		.idx = idx,
++	};
++	struct iovec block_bufs[LKLFUSE_BLOCK_MAX_BUFS];
++	bool block = dev->device_id == LKL_VIRTIO_ID_BLOCK;
++	unsigned max_bufs = block ? LKLFUSE_BLOCK_MAX_BUFS : VIRTIO_REQ_MAX_BUFS;
++	_req.bufs = block ? block_bufs : _req.req.buf;
++	struct virtio_req *req = &_req.req;
++	struct lkl_vring_desc *desc = vring_desc_at_avail_idx(q, _req.idx);
++
++	do {
++		add_dev_buf_from_vring_desc(req, desc);
++		if (q->max_merge_len && req->total_len > q->max_merge_len)
++			break;
++		desc = get_next_desc(q, desc, &idx);
++	} while (desc && req->buf_count < max_bufs);
++
++	if (!q->max_merge_len && desc)
++		virtio_panic("too many chained bufs");
++
++	return dev->ops->enqueue(dev, qidx, req);
++}
++
++/* NB: we can enter this function two different ways in the case of
++ * netdevs --- either through a tx/rx thread poll (which the LKL
++ * scheduler knows nothing about) or through virtio_write called
++ * inside an interrupt handler, so to be safe, it's not enough to
++ * synchronize only the tx/rx polling threads.
++ *
++ * At the moment, it seems like only netdevs require the
++ * synchronization we do here (i.e. locking around operations on a
++ * particular virtqueue, with dev->ops->acquire_queue), since they
++ * have these two different entry points, one of which isn't managed
++ * by the LKL scheduler. So only devs corresponding to netdevs will
++ * have non-NULL acquire/release_queue.
++ *
++ * In the future, this may change. If you see errors thrown in virtio
++ * driver code by block/console devices, you should be suspicious of
++ * the synchronization going on here.
++ */
++void virtio_process_queue(struct virtio_dev *dev, uint32_t qidx)
++{
++	struct virtio_queue *q = &dev->queue[qidx];
++
++	if (!q->ready)
++		return;
++
++	if (dev->ops->acquire_queue)
++		dev->ops->acquire_queue(dev, qidx);
++
++	while (q->last_avail_idx != le16toh(q->avail->idx)) {
++		/*
++		 * Make sure following loads happens after loading
++		 * q->avail->idx.
++		 */
++		__sync_synchronize();
++		if (virtio_process_one(dev, qidx) < 0)
++			break;
++		if (q->last_avail_idx == le16toh(q->avail->idx))
++			virtio_set_avail_event(q, q->avail->idx);
++	}
++
++	if (dev->ops->release_queue)
++		dev->ops->release_queue(dev, qidx);
++}
++

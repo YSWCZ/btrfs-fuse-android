@@ -1,0 +1,51 @@
+{
+  "driver_version": "0.3-perf6-20261211",
+  "driver_sha256": "a484d34e089f4c5ba8e7eaece87e0fd56900dac5d5b524e197c4aa3410aa16a6",
+  "sdk_archive_sha256": "b980f0ded6171b94edb65f70e2406d4ea43ff03df8488013ff9a9f7812f7112f",
+  "crc32c_unit_test": "passed: known vector, initial seeds, unaligned, incremental, forced software fallback; driver label only when hardware CRC supported",
+  "crc32c_pinned_sdk_test": "passed: same cases using the linked SDK software fallback",
+  "export_crc_driver_tests": "passed: exact field, changed field rejection, read-only section rejection, wrong architecture rejection, truncated file rejection",
+  "maximum_segments_and_flush_unit_test": "passed: feature negotiation, 17-segment READ/WRITE, I/O errors, FLUSH",
+  "functional": {
+    "MiB": 256,
+    "actual_readahead_KiB": 2048,
+    "create_s": 0.2779241140015074,
+    "directory_cookies_ok": true,
+    "durable_MiB_s": 366.2485890380113,
+    "entries": 1200,
+    "label": "perf6-regression",
+    "list_5x_s": 0.01651630199921783,
+    "management_reflink_cache_coherence_ok": true,
+    "memory_MiB": 256,
+    "open_read_close_3x_s": 0.3550410419993568,
+    "open_read_close_driver_cpu_s": 0.17000000000000015,
+    "options": "",
+    "readahead_KiB": null,
+    "remount_read_MiB_s": 470.70220666329953,
+    "remount_sha256_ok": true,
+    "reopen_cache_coherence_ok": true,
+    "reopen_driver_cpu_s": 0.91,
+    "reopen_read_MiB_s": 636.7396937871939,
+    "stat_5x_s": 0.047250884999812115,
+    "unsynced_metadata_survived_unmount": true,
+    "warm_read_MiB_s": 628.388317058851,
+    "write_fsync_s": 0.698978802000056,
+    "write_s": 0.679608749000181
+  },
+  "management": {
+    "multi_device_add_remove_remount": true,
+    "snapshot_sha256": true,
+    "offline_data_csum_check": true,
+    "MiB": 272
+  },
+  "management_output": "\nLabel: none  uuid: 5b6686d6-825b-4adf-a504-9aef642cdab8\n\tTotal devices 2 FS bytes used 144.00KiB\n\tdevid    1 size 512.00MiB used 88.00MiB path /dev/block/loop51\n\tdevid    2 size 512.00MiB used 0.00B path /dev/block/loop52\n\ncandidate claim and buffered backend fds verified\nCreate subvolume '/dev/btrfs-perf-review/multi-h3rb7xnj/mount/work'\n\nCreate readonly snapshot of '/dev/btrfs-perf-review/multi-h3rb7xnj/mount/work' in '/dev/btrfs-perf-review/multi-h3rb7xnj/mount/snapshot'\n\nreflink cache coherence verified\n\n\nLabel: none  uuid: 5b6686d6-825b-4adf-a504-9aef642cdab8\n\tTotal devices 1 FS bytes used 272.51MiB\n\tdevid    1 size 512.00MiB used 511.00MiB path /dev/block/loop51\n\n{\"multi_device_add_remove_remount\": true, \"snapshot_sha256\": true, \"offline_data_csum_check\": true, \"MiB\": 272}\n",
+  "integrity": {
+    "clean_remount_ok": true,
+    "clean_offline_check_ok": true,
+    "corrupt_read_eio": true,
+    "driver_checksum_error": true,
+    "corrupt_offline_check_rejected": true,
+    "corrupt_offline_check_output": "[1/8] checking log skipped (none written)\n[2/8] checking root items\n[3/8] checking extents\n[4/8] checking free space tree\n[5/8] checking fs roots\n[6/8] checking csums against data\nmirror 1 bytenr 13635584 csum 0x8418ceeb expected csum 0x272c98b8\nERROR: errors found in csum tree\n[7/8] checking root refs\n[8/8] checking quota groups skipped (not enabled on this FS)\nOpening filesystem to check...\nChecking filesystem on /dev/btrfs-integrity-grtomc7w/disk.img\nUUID: bfeb06be-8a4a-481c-93a1-5f600ada0209\nfound 1196032 bytes used, error(s) found\ntotal csum bytes: 1024\ntotal tree bytes: 147456\ntotal fs tree bytes: 32768\ntotal extent tree bytes: 16384\nbtree space waste bytes: 138924\nfile data blocks allocated: 1048576\n referenced 1048576\n"
+  },
+  "integrity_command": "python3 src/perf/test-integrity.py --bundle /workspace/btrfs-fuse-android/btrfs-arm64-multi --driver /dev/btrfs-perf-review/perf6/libexec/lklfuse --log-file /dev/btrfs-perf-review/perf6-integrity.log"
+}

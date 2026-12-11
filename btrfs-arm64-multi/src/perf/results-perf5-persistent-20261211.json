@@ -1,0 +1,526 @@
+[
+  {
+    "label": "perf5-persistent-0",
+    "memory_MiB": 256,
+    "file_MiB": 256,
+    "sync_MiB": 64,
+    "options": "",
+    "rounds": [
+      {
+        "round": 0,
+        "seconds": 2.1224187490006443,
+        "MiB_s": 120.61710259605434,
+        "VmRSS": 268724,
+        "VmSwap": 0
+      },
+      {
+        "round": 1,
+        "seconds": 1.2550999480008613,
+        "MiB_s": 203.96781978021747,
+        "VmRSS": 268076,
+        "VmSwap": 0
+      },
+      {
+        "round": 2,
+        "seconds": 1.3421815100009553,
+        "MiB_s": 190.73426216385425,
+        "VmRSS": 268076,
+        "VmSwap": 0
+      },
+      {
+        "round": 3,
+        "seconds": 1.3980505719991925,
+        "MiB_s": 183.1121170630642,
+        "VmRSS": 268096,
+        "VmSwap": 0
+      },
+      {
+        "round": 4,
+        "seconds": 1.7034265099973709,
+        "MiB_s": 150.28532108520204,
+        "VmRSS": 268096,
+        "VmSwap": 0
+      },
+      {
+        "round": 5,
+        "seconds": 1.3875799470006314,
+        "MiB_s": 184.49387406712322,
+        "VmRSS": 267712,
+        "VmSwap": 0
+      },
+      {
+        "round": 6,
+        "seconds": 1.5393660930021724,
+        "MiB_s": 166.30222087114578,
+        "VmRSS": 267712,
+        "VmSwap": 0
+      },
+      {
+        "round": 7,
+        "seconds": 1.4173751039998024,
+        "MiB_s": 180.6155613130028,
+        "VmRSS": 267716,
+        "VmSwap": 0
+      },
+      {
+        "round": 8,
+        "seconds": 1.399906197002565,
+        "MiB_s": 182.86939549816918,
+        "VmRSS": 267716,
+        "VmSwap": 0
+      },
+      {
+        "round": 9,
+        "seconds": 1.3841118739983358,
+        "MiB_s": 184.95614755509843,
+        "VmRSS": 267728,
+        "VmSwap": 0
+      },
+      {
+        "round": 10,
+        "seconds": 1.3522258330012846,
+        "MiB_s": 189.3174895437431,
+        "VmRSS": 267732,
+        "VmSwap": 0
+      },
+      {
+        "round": 11,
+        "seconds": 1.3781010929997137,
+        "MiB_s": 185.76285970629672,
+        "VmRSS": 267732,
+        "VmSwap": 0
+      },
+      {
+        "round": 12,
+        "seconds": 1.4372609370002465,
+        "MiB_s": 178.1165781450276,
+        "VmRSS": 267736,
+        "VmSwap": 0
+      },
+      {
+        "round": 13,
+        "seconds": 1.3792004690003523,
+        "MiB_s": 185.6147860691705,
+        "VmRSS": 267736,
+        "VmSwap": 0
+      },
+      {
+        "round": 14,
+        "seconds": 1.3956366139973397,
+        "MiB_s": 183.42883629770404,
+        "VmRSS": 267508,
+        "VmSwap": 0
+      },
+      {
+        "round": 15,
+        "seconds": 1.4562904159975005,
+        "MiB_s": 175.78911265762213,
+        "VmRSS": 267508,
+        "VmSwap": 0
+      }
+    ],
+    "total_MiB_s": 174.9701580119022,
+    "driver_cpu_s": 7.91,
+    "fsync_p50_s": 0.09459929700096836,
+    "fsync_p95_s": 0.16156677099934313,
+    "fsync_max_s": 0.3263667710016307,
+    "write_p95_s": 0.004215208002278814,
+    "write_max_s": 0.1628492180025205,
+    "remount_sha256_ok": true,
+    "host_memory_pressure_before": "some avg10=0.55 avg60=2.18 avg300=2.21 total=257943427\nfull avg10=0.54 avg60=2.07 avg300=2.04 total=230196264\n",
+    "host_memory_pressure_after": "some avg10=2.50 avg60=2.54 avg300=2.30 total=258907459\nfull avg10=2.12 avg60=2.33 avg300=2.11 total=231105157\n"
+  },
+  {
+    "label": "perf4-persistent-1",
+    "memory_MiB": 256,
+    "file_MiB": 256,
+    "sync_MiB": 64,
+    "options": "",
+    "rounds": [
+      {
+        "round": 0,
+        "seconds": 1.5261238540006161,
+        "MiB_s": 167.74523203271852,
+        "VmRSS": 268728,
+        "VmSwap": 0
+      },
+      {
+        "round": 1,
+        "seconds": 1.9596092179999687,
+        "MiB_s": 130.63829137386927,
+        "VmRSS": 268896,
+        "VmSwap": 0
+      },
+      {
+        "round": 2,
+        "seconds": 1.7078701549980906,
+        "MiB_s": 149.8942991952958,
+        "VmRSS": 268892,
+        "VmSwap": 0
+      },
+      {
+        "round": 3,
+        "seconds": 1.9960623430015403,
+        "MiB_s": 128.25250719125583,
+        "VmRSS": 268884,
+        "VmSwap": 0
+      },
+      {
+        "round": 4,
+        "seconds": 1.7969339060000493,
+        "MiB_s": 142.46489486630733,
+        "VmRSS": 268888,
+        "VmSwap": 0
+      },
+      {
+        "round": 5,
+        "seconds": 1.814984373999323,
+        "MiB_s": 141.04804629028476,
+        "VmRSS": 268908,
+        "VmSwap": 0
+      },
+      {
+        "round": 6,
+        "seconds": 1.8909817180028767,
+        "MiB_s": 135.37941565631283,
+        "VmRSS": 268912,
+        "VmSwap": 0
+      },
+      {
+        "round": 7,
+        "seconds": 2.053906665998511,
+        "MiB_s": 124.64052249207003,
+        "VmRSS": 268912,
+        "VmSwap": 0
+      },
+      {
+        "round": 8,
+        "seconds": 1.8632998430002772,
+        "MiB_s": 137.39066257194008,
+        "VmRSS": 268920,
+        "VmSwap": 0
+      },
+      {
+        "round": 9,
+        "seconds": 2.0073668750010256,
+        "MiB_s": 127.5302502936187,
+        "VmRSS": 268924,
+        "VmSwap": 0
+      },
+      {
+        "round": 10,
+        "seconds": 2.0103552590007894,
+        "MiB_s": 127.34067715337048,
+        "VmRSS": 268924,
+        "VmSwap": 0
+      },
+      {
+        "round": 11,
+        "seconds": 2.02164197899765,
+        "MiB_s": 126.6297409034449,
+        "VmRSS": 268944,
+        "VmSwap": 0
+      },
+      {
+        "round": 12,
+        "seconds": 2.0483377589989686,
+        "MiB_s": 124.97938822604544,
+        "VmRSS": 268944,
+        "VmSwap": 0
+      },
+      {
+        "round": 13,
+        "seconds": 2.2339729679988523,
+        "MiB_s": 114.59404552657574,
+        "VmRSS": 268956,
+        "VmSwap": 0
+      },
+      {
+        "round": 14,
+        "seconds": 2.162356198001362,
+        "MiB_s": 118.38937555090023,
+        "VmRSS": 268956,
+        "VmSwap": 0
+      },
+      {
+        "round": 15,
+        "seconds": 2.088810156001273,
+        "MiB_s": 122.55781084963472,
+        "VmRSS": 268956,
+        "VmSwap": 0
+      }
+    ],
+    "total_MiB_s": 131.08675386657777,
+    "driver_cpu_s": 11.86,
+    "fsync_p50_s": 0.13201463550103654,
+    "fsync_p95_s": 0.18404734399882727,
+    "fsync_max_s": 0.21264906199940015,
+    "write_p95_s": 0.0040523429997847416,
+    "write_max_s": 0.26606828100193525,
+    "remount_sha256_ok": true,
+    "host_memory_pressure_before": "some avg10=2.50 avg60=2.54 avg300=2.30 total=258909846\nfull avg10=2.12 avg60=2.33 avg300=2.11 total=231106705\n",
+    "host_memory_pressure_after": "some avg10=1.18 avg60=2.50 avg300=2.34 total=260044440\nfull avg10=1.16 avg60=2.38 avg300=2.18 total=232215391\n"
+  },
+  {
+    "label": "perf4-persistent-2",
+    "memory_MiB": 256,
+    "file_MiB": 256,
+    "sync_MiB": 64,
+    "options": "",
+    "rounds": [
+      {
+        "round": 0,
+        "seconds": 1.283795311999711,
+        "MiB_s": 199.4087356505767,
+        "VmRSS": 268796,
+        "VmSwap": 0
+      },
+      {
+        "round": 1,
+        "seconds": 1.5765809370022907,
+        "MiB_s": 162.37669376287025,
+        "VmRSS": 268912,
+        "VmSwap": 0
+      },
+      {
+        "round": 2,
+        "seconds": 1.652376562000427,
+        "MiB_s": 154.9283655355636,
+        "VmRSS": 268912,
+        "VmSwap": 0
+      },
+      {
+        "round": 3,
+        "seconds": 1.7348639049996564,
+        "MiB_s": 147.56200717660946,
+        "VmRSS": 268920,
+        "VmSwap": 0
+      },
+      {
+        "round": 4,
+        "seconds": 1.7400933329990949,
+        "MiB_s": 147.11854539364134,
+        "VmRSS": 268928,
+        "VmSwap": 0
+      },
+      {
+        "round": 5,
+        "seconds": 1.8771407800013549,
+        "MiB_s": 136.37762427164105,
+        "VmRSS": 268200,
+        "VmSwap": 0
+      },
+      {
+        "round": 6,
+        "seconds": 1.819052915998327,
+        "MiB_s": 140.73257448890806,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 7,
+        "seconds": 1.929593279997789,
+        "MiB_s": 132.67044545278128,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 8,
+        "seconds": 1.9719240100021125,
+        "MiB_s": 129.82244685976806,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 9,
+        "seconds": 1.9514611449994845,
+        "MiB_s": 131.1837546220105,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 10,
+        "seconds": 1.97751093700208,
+        "MiB_s": 129.45566834037223,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 11,
+        "seconds": 1.955770415999723,
+        "MiB_s": 130.89470926941163,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 12,
+        "seconds": 2.00597046799885,
+        "MiB_s": 127.61902734060926,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 13,
+        "seconds": 1.9815790619977633,
+        "MiB_s": 129.1898995652029,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 14,
+        "seconds": 2.1391031769999245,
+        "MiB_s": 119.67632171863632,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      },
+      {
+        "round": 15,
+        "seconds": 2.1545274990021426,
+        "MiB_s": 118.81955561883753,
+        "VmRSS": 268212,
+        "VmSwap": 0
+      }
+    ],
+    "total_MiB_s": 137.3744139570905,
+    "driver_cpu_s": 11.9,
+    "fsync_p50_s": 0.12591505250020418,
+    "fsync_p95_s": 0.20377281200126163,
+    "fsync_max_s": 0.22421880200272426,
+    "write_p95_s": 0.004891093998594442,
+    "write_max_s": 0.21715390600002138,
+    "remount_sha256_ok": true,
+    "host_memory_pressure_before": "some avg10=1.18 avg60=2.50 avg300=2.34 total=260044535\nfull avg10=1.16 avg60=2.38 avg300=2.18 total=232215486\n",
+    "host_memory_pressure_after": "some avg10=0.44 avg60=1.93 avg300=2.23 total=260647195\nfull avg10=0.44 avg60=1.86 avg300=2.08 total=232805154\n"
+  },
+  {
+    "label": "perf5-persistent-3",
+    "memory_MiB": 256,
+    "file_MiB": 256,
+    "sync_MiB": 64,
+    "options": "",
+    "rounds": [
+      {
+        "round": 0,
+        "seconds": 1.2496428120030032,
+        "MiB_s": 204.85853840880154,
+        "VmRSS": 268436,
+        "VmSwap": 0
+      },
+      {
+        "round": 1,
+        "seconds": 1.2066196870000567,
+        "MiB_s": 212.16295636322397,
+        "VmRSS": 268552,
+        "VmSwap": 0
+      },
+      {
+        "round": 2,
+        "seconds": 1.3626619269998628,
+        "MiB_s": 187.86758103943546,
+        "VmRSS": 268556,
+        "VmSwap": 0
+      },
+      {
+        "round": 3,
+        "seconds": 1.2796516140006133,
+        "MiB_s": 200.054450132454,
+        "VmRSS": 268560,
+        "VmSwap": 0
+      },
+      {
+        "round": 4,
+        "seconds": 1.2556503119994886,
+        "MiB_s": 203.87841865968832,
+        "VmRSS": 268560,
+        "VmSwap": 0
+      },
+      {
+        "round": 5,
+        "seconds": 1.2625754170003347,
+        "MiB_s": 202.76016509826607,
+        "VmRSS": 268560,
+        "VmSwap": 0
+      },
+      {
+        "round": 6,
+        "seconds": 1.3343439060008677,
+        "MiB_s": 191.8545877481105,
+        "VmRSS": 268568,
+        "VmSwap": 0
+      },
+      {
+        "round": 7,
+        "seconds": 1.2897280209981545,
+        "MiB_s": 198.49146163535693,
+        "VmRSS": 268568,
+        "VmSwap": 0
+      },
+      {
+        "round": 8,
+        "seconds": 1.3384479680025834,
+        "MiB_s": 191.26630703622982,
+        "VmRSS": 268580,
+        "VmSwap": 0
+      },
+      {
+        "round": 9,
+        "seconds": 1.2737748960025783,
+        "MiB_s": 200.97742607692422,
+        "VmRSS": 268588,
+        "VmSwap": 0
+      },
+      {
+        "round": 10,
+        "seconds": 1.3407999990013195,
+        "MiB_s": 190.93078773171155,
+        "VmRSS": 268588,
+        "VmSwap": 0
+      },
+      {
+        "round": 11,
+        "seconds": 1.2303150000007008,
+        "MiB_s": 208.0767933414241,
+        "VmRSS": 268588,
+        "VmSwap": 0
+      },
+      {
+        "round": 12,
+        "seconds": 1.417027968000184,
+        "MiB_s": 180.65980755572974,
+        "VmRSS": 268624,
+        "VmSwap": 0
+      },
+      {
+        "round": 13,
+        "seconds": 1.3689480730026844,
+        "MiB_s": 187.0049018283676,
+        "VmRSS": 268624,
+        "VmSwap": 0
+      },
+      {
+        "round": 14,
+        "seconds": 1.3255655730026774,
+        "MiB_s": 193.12511218898632,
+        "VmRSS": 268624,
+        "VmSwap": 0
+      },
+      {
+        "round": 15,
+        "seconds": 1.294273957999394,
+        "MiB_s": 197.7942910909746,
+        "VmRSS": 268628,
+        "VmSwap": 0
+      }
+    ],
+    "total_MiB_s": 196.0337388407231,
+    "driver_cpu_s": 8.04,
+    "fsync_p50_s": 0.08077468749979744,
+    "fsync_p95_s": 0.13110265599971171,
+    "fsync_max_s": 0.15083921900077257,
+    "write_p95_s": 0.003011875000083819,
+    "write_max_s": 0.13627968799846712,
+    "remount_sha256_ok": true,
+    "host_memory_pressure_before": "some avg10=0.44 avg60=1.93 avg300=2.23 total=260648079\nfull avg10=0.44 avg60=1.86 avg300=2.08 total=232805983\n",
+    "host_memory_pressure_after": "some avg10=0.90 avg60=1.57 avg300=2.12 total=260943668\nfull avg10=0.90 avg60=1.52 avg300=1.98 total=233094538\n"
+  }
+]

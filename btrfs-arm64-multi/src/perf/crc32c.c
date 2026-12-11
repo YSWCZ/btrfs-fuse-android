@@ -10,10 +10,27 @@
 extern uint32_t __crc32c_le_base(uint32_t crc, const void *data, size_t len);
 static int have_crc32;
 
+#ifdef LKLFUSE_CRC_DRIVER_LABEL
+/* Added by build.sh only for the SHA-256-pinned SDK. This is the crypto
+ * algorithm's writable driver-name field, not executable kernel code.
+ * Btrfs 6.6 recognizes accelerated CRC by the absence of "generic" here. */
+extern char lklfuse_crc_driver_name[64];
+static void crc32c_label_driver(void)
+{
+    if (have_crc32 && !strcmp(lklfuse_crc_driver_name, "crc32c-generic"))
+        memcpy(lklfuse_crc_driver_name, "crc32c-lklhw", sizeof("crc32c-lklhw"));
+}
+#endif
+
 __attribute__((constructor))
 static void crc32c_init(void)
 {
     have_crc32 = !!(getauxval(AT_HWCAP) & HWCAP_CRC32);
+#ifdef LKLFUSE_CRC_DRIVER_LABEL
+    /* Constructors run before lkl_start_kernel registers the algorithm.
+     * Software-only hosts keep the generic name and scheduling policy. */
+    crc32c_label_driver();
+#endif
 }
 
 __attribute__((target("+crc")))

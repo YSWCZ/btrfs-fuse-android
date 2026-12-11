@@ -1,0 +1,26 @@
+[
+  {
+    "driver": "perf3",
+    "options": "",
+    "expected_failure": true,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/bench.py\", line 201, in <module>\n    assert cached.read_bytes() == b\"b\" * 8192\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "driver": "perf3",
+    "options": "noauto_cache,debug",
+    "expected_failure": false,
+    "returncode": 0,
+    "stdout": "{\"MiB\": 16, \"actual_readahead_KiB\": 2048, \"create_s\": 0.09294937500089873, \"directory_cookies_ok\": true, \"durable_MiB_s\": 360.6916523755804, \"entries\": 450, \"label\": \"perf3-regression\", \"list_5x_s\": 0.006710364999889862, \"management_reflink_cache_coherence_ok\": true, \"memory_MiB\": 256, \"open_read_close_3x_s\": 0.17909250000229804, \"open_read_close_driver_cpu_s\": 0.09, \"readahead_KiB\": null, \"remount_read_MiB_s\": 415.9862258538816, \"remount_sha256_ok\": true, \"reopen_cache_coherence_ok\": true, \"reopen_driver_cpu_s\": 0.03, \"reopen_read_MiB_s\": 626.3733398612475, \"stat_5x_s\": 0.021560155997576658, \"unsynced_metadata_survived_unmount\": true, \"warm_read_MiB_s\": 619.8134446855486, \"write_fsync_s\": 0.04435921900221729, \"write_s\": 0.02653677100170171}\n",
+    "stderr": ""
+  },
+  {
+    "driver": "perf4",
+    "options": "debug",
+    "expected_failure": false,
+    "returncode": 0,
+    "stdout": "{\"MiB\": 16, \"actual_readahead_KiB\": 2048, \"create_s\": 0.09406057299929671, \"directory_cookies_ok\": true, \"durable_MiB_s\": 349.35729718423295, \"entries\": 450, \"label\": \"perf4-regression\", \"list_5x_s\": 0.00754406199848745, \"management_reflink_cache_coherence_ok\": true, \"memory_MiB\": 256, \"open_read_close_3x_s\": 0.12326302099972963, \"open_read_close_driver_cpu_s\": 0.06999999999999998, \"readahead_KiB\": null, \"remount_read_MiB_s\": 417.3147652223911, \"remount_sha256_ok\": true, \"reopen_cache_coherence_ok\": true, \"reopen_driver_cpu_s\": 0.03, \"reopen_read_MiB_s\": 572.8418472991923, \"stat_5x_s\": 0.026584582999930717, \"unsynced_metadata_survived_unmount\": true, \"warm_read_MiB_s\": 456.92528238965343, \"write_fsync_s\": 0.04579838500285405, \"write_s\": 0.027469947999634314}\n",
+    "stderr": ""
+  }
+]

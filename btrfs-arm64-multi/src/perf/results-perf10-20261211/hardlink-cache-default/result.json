@@ -1,0 +1,19 @@
+{
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7",
+  "options": "",
+  "same_guest_inode": true,
+  "link_counts": [
+    2,
+    2
+  ],
+  "held_read_matches_write": true,
+  "held_mmap_matches_write": true,
+  "held_read_sha256": "b62fe49961def859a2ffd6c227d89267409abeab00179eecdef9711d5798bd5f",
+  "held_mmap_sha256": "b62fe49961def859a2ffd6c227d89267409abeab00179eecdef9711d5798bd5f",
+  "old_sha256": "dd4e6730520932767ec0a9e33fe19c4ce24399d6eba4ff62f13013c9ed30ef87",
+  "new_sha256": "b62fe49961def859a2ffd6c227d89267409abeab00179eecdef9711d5798bd5f",
+  "reopened_alias_matches_write": true,
+  "source_matches_write": true,
+  "remount_and_offline_checksums": true,
+  "status": "passed"
+}

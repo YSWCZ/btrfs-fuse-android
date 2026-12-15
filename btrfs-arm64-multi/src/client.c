@@ -21,6 +21,63 @@ static int identify(int fd, struct endpoint *ep)
     return syscall(SYS_ioctl, fd, GET_ENDPOINT, ep);
 }
 
+/* Only management commands preload this library. Their native Btrfs helpers
+ * identify subvolume roots by inode 256 and use guest inode numbers in ioctls.
+ * Ordinary applications must see the distinct FUSE identities instead. Fetch
+ * the guest pair from an open handle, never infer it from a pathname or from
+ * the synthetic host inode. Older drivers return ENOTTY and retain their view.
+ */
+static void guest_stat(int fd, struct stat *st)
+{
+    if (!S_ISREG(st->st_mode) && !S_ISDIR(st->st_mode)) return;
+    struct statfs fs;
+    if (syscall(SYS_fstatfs, fd, &fs) || fs.f_type != FUSE_SUPER_MAGIC) return;
+    struct stat opened;
+    if (syscall(SYS_fstat, fd, &opened) || opened.st_dev != st->st_dev ||
+        opened.st_ino != st->st_ino) return;
+    struct guest_identity id;
+    if (!syscall(SYS_ioctl, fd, GET_GUEST_IDENTITY, &id)) {
+        st->st_dev = id.dev;
+        st->st_ino = id.ino;
+    }
+}
+
+int fstat(int fd, struct stat *st)
+{
+    int ret = syscall(SYS_fstat, fd, st);
+    int saved = errno;
+    if (!ret) guest_stat(fd, st);
+    errno = saved;
+    return ret;
+}
+
+int fstatat(int fd, const char *path, struct stat *st, int flags)
+{
+    int ret = syscall(SYS_newfstatat, fd, path, st, flags);
+    int saved = errno;
+    if (!ret && (S_ISREG(st->st_mode) || S_ISDIR(st->st_mode))) {
+        if ((flags & AT_EMPTY_PATH) && !*path) {
+            guest_stat(fd, st);
+        } else {
+            int opened = openat(fd, path, O_RDONLY | O_NONBLOCK | O_CLOEXEC | O_NOCTTY |
+                                ((flags & AT_SYMLINK_NOFOLLOW) ? O_NOFOLLOW : 0));
+            if (opened >= 0) { guest_stat(opened, st); close(opened); }
+        }
+    }
+    errno = saved;
+    return ret;
+}
+
+int stat(const char *path, struct stat *st)
+{
+    return fstatat(AT_FDCWD, path, st, 0);
+}
+
+int lstat(const char *path, struct stat *st)
+{
+    return fstatat(AT_FDCWD, path, st, AT_SYMLINK_NOFOLLOW);
+}
+
 int lkl_btrfs_is_mount(int fd)
 {
     struct endpoint ep;
@@ -176,6 +233,11 @@ static int prepare(unsigned int cmd, enum layout k, unsigned long arg, void *wir
             tail += e->iov[i].iov_len;
         }
         e->iov = NULL;
+    } else if (k == DATA_CONTAINER) {
+        if (cmd == BTRFS_IOC_INO_PATHS)
+            ((struct btrfs_ioctl_ino_path_args *)wire)->fspath = 0;
+        else
+            ((struct btrfs_ioctl_logical_ino_args *)wire)->inodes = 0;
     }
     if ((k == SNAPSHOT || k == OLD_SNAPSHOT || k == CLONE_RANGE || k == CLONE) &&
         syncfs(h->fd[1]) < 0)
@@ -190,12 +252,34 @@ static long relay(int fd, unsigned int cmd, unsigned long arg, const struct endp
         return -ENOTTY;
     if (k != CLONE && k != SCALAR && _IOC_SIZE(cmd) && !arg)
         return -EFAULT;
+    union {
+        struct btrfs_ioctl_ino_path_args paths;
+        struct btrfs_ioctl_logical_ino_args logical;
+    } container;
+    if (k == DATA_CONTAINER) {
+        /* Snapshot the input with copy_from_user-like failure semantics too.
+         * This also ensures lengths and the output pointer come from the same
+         * fixed header, even if another client thread changes its memory. */
+        size_t size = _IOC_SIZE(cmd);
+        struct iovec local = {&container, size};
+        struct iovec remote = {(void *)arg, size};
+        long copied = syscall(SYS_process_vm_readv, getpid(), &local, 1, &remote, 1, 0);
+        if (copied < 0 || (size_t)copied != size)
+            return -EFAULT;
+        arg = (uintptr_t)&container;
+    }
     long extra = k == ENCODED_WRITE ? encoded_length((void *)arg) : 0;
     if (extra < 0)
         return extra;
     long bytes = wire_size(cmd, (void *)arg, extra);
     if (bytes < 0)
         return bytes;
+    uint64_t output = 0;
+    if (k == DATA_CONTAINER) {
+        output = cmd == BTRFS_IOC_INO_PATHS ?
+            ((const struct btrfs_ioctl_ino_path_args *)arg)->fspath :
+            ((const struct btrfs_ioctl_logical_ino_args *)arg)->inodes;
+    }
     void *wire = calloc(1, bytes ? (size_t)bytes : 1);
     if (!wire)
         return -ENOMEM;
@@ -221,8 +305,20 @@ static long relay(int fd, unsigned int cmd, unsigned long arg, const struct endp
         !(error = recv_all(sock, &reply, sizeof(reply))) &&
         !(error = recv_all(sock, wire, bytes))) {
         error = reply.result;
+        if (k == DATA_CONTAINER && error >= 0 && bytes > _IOC_SIZE(cmd)) {
+            /* Match copy_to_user semantics for an invalid output pointer,
+             * including partially writable buffers, without dereferencing it
+             * in the preload library. Fixed args (and its pointer) are input
+             * only for these ioctls; never copy the inline tail over them. */
+            size_t size = (size_t)bytes - _IOC_SIZE(cmd);
+            struct iovec local = {(unsigned char *)wire + _IOC_SIZE(cmd), size};
+            struct iovec remote = {(void *)(uintptr_t)output, size};
+            long copied = syscall(SYS_process_vm_writev, getpid(), &local, 1, &remote, 1, 0);
+            if (copied < 0 || (size_t)copied != size)
+                error = -EFAULT;
+        }
         if (bytes && (_IOC_DIR(cmd) & _IOC_READ) && k != SCALAR && k != CLONE &&
-            k != ENCODED_WRITE && k != STREAM)
+            k != ENCODED_WRITE && k != STREAM && k != DATA_CONTAINER)
             memcpy((void *)arg, wire, cmd == FS_IOC_GETFLAGS ? sizeof(int) : (size_t)bytes);
     }
     close(sock);

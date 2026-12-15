@@ -1,0 +1,11 @@
+{
+  "image": "/dev/.userspace-release-e8j31fzp/disk.img",
+  "mount": "/dev/userspace-release-mount-bnldn6ot/mount",
+  "size_MiB": 256,
+  "preallocated": false,
+  "host_reserve_MiB": 0,
+  "options": "cache_reads=1",
+  "memory_MiB": 256,
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7",
+  "bundle": "/dev/fusebtrfs-r10/bundle"
+}

@@ -1,0 +1,184 @@
+[    0.000000] Linux version 6.6.0 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1 Fri Nov 13 19:34:15 UTC 2026
+[    0.000000] memblock address range: 0x7490000000 - 0x74a0000000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000007490000000-0x000000749fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000007490000000-0x000000749fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000007490000000-0x000000749fffffff]
+[    0.000000] Kernel command line:  mem=256M virtio_mmio.device=352@0x1000000:1
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64640
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 258136K/262144K available (6898K kernel code, 1663K rwdata, 1204K rodata, 572K init, 337K bss, 4008K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] NR_IRQS: 4096
+[    0.000000] lkl: irqs initialized
+[    0.000000] clocksource: lkl: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000000] lkl: time and timers initialized (irq2)
+[    0.000034] pid_max: default: 4096 minimum: 301
+[    0.000123] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.000127] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.004971] printk: console [lkl_console0] enabled
+[    0.005027] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.005336] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.005472] lkl_pci: probe of lkl_pci failed with error -1
+[    0.027202] raid6: skipped pq benchmark and selected int64x8
+[    0.027211] raid6: using intx1 recovery algorithm
+[    0.027437] vgaarb: loaded
+[    0.027457] clocksource: Switched to clocksource lkl
+[    0.027709] NET: Registered PF_INET protocol family
+[    0.027783] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.027874] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.027882] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.027886] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.027897] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.027916] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.027958] UDP hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.027963] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.028005] PCI: CLS 0 bytes, default 32
+[    0.028025] virtio-mmio: Registering device virtio-mmio.0 at 0x1000000-0x100015f, IRQ 1.
+[    0.028717] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[    0.028829] SGI XFS with ACLs, security attributes, no debug enabled
+[    0.029383] xor: automatically using best checksumming function   8regs     
+[    0.029446] io scheduler mq-deadline registered
+[    0.029449] io scheduler kyber registered
+[    0.032308] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.032373] virtio_blk virtio0: [vda] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[    0.035177] NET: Registered PF_INET6 protocol family
+[    0.035737] Segment Routing with IPv6
+[    0.035748] In-situ OAM (IOAM) with IPv6
+[    0.035766] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.038394] Btrfs loaded, zoned=no, fsverity=no
+[    0.038645] Warning: unable to open an initial console.
+[    0.038652] This architecture does not have kernel memory protection.
+[    0.038656] Run /init as init process
+[    0.039454] BTRFS: device fsid e609174a-079a-4809-84f0-4acd6c15e100 devid 1 transid 8 /dev/0000fe00 scanned by host1 (26)
+[    0.039823] BTRFS info (device vda): using crc32c (crc32c-lklhw) checksum algorithm
+[    0.039836] BTRFS info (device vda): using free space tree
+[    0.043195] BTRFS info (device vda): checking UUID tree
+[    0.292350] reboot: Restarting system
+[    0.000000] Linux version 6.6.0 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1 Fri Nov 13 19:34:15 UTC 2026
+[    0.000000] memblock address range: 0x7b38000000 - 0x7b48000000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000007b38000000-0x0000007b47ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000007b38000000-0x0000007b47ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000007b38000000-0x0000007b47ffffff]
+[    0.000000] Kernel command line:  mem=256M virtio_mmio.device=352@0x1000000:1
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64640
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 258136K/262144K available (6898K kernel code, 1663K rwdata, 1204K rodata, 572K init, 337K bss, 4008K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] NR_IRQS: 4096
+[    0.000000] lkl: irqs initialized
+[    0.000000] clocksource: lkl: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000000] lkl: time and timers initialized (irq2)
+[    0.000029] pid_max: default: 4096 minimum: 301
+[    0.000099] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.000102] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.004495] printk: console [lkl_console0] enabled
+[    0.004555] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.004687] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.004750] lkl_pci: probe of lkl_pci failed with error -1
+[    0.027979] raid6: skipped pq benchmark and selected int64x8
+[    0.027990] raid6: using intx1 recovery algorithm
+[    0.028276] vgaarb: loaded
+[    0.028303] clocksource: Switched to clocksource lkl
+[    0.028509] NET: Registered PF_INET protocol family
+[    0.028575] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.028690] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.028697] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.028700] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.028713] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.028732] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.028777] UDP hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.028782] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.028810] PCI: CLS 0 bytes, default 32
+[    0.028834] virtio-mmio: Registering device virtio-mmio.0 at 0x1000000-0x100015f, IRQ 1.
+[    0.029408] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[    0.029528] SGI XFS with ACLs, security attributes, no debug enabled
+[    0.029820] xor: automatically using best checksumming function   8regs     
+[    0.029848] io scheduler mq-deadline registered
+[    0.029851] io scheduler kyber registered
+[    0.032751] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.032818] virtio_blk virtio0: [vda] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[    0.034019] NET: Registered PF_INET6 protocol family
+[    0.036405] Segment Routing with IPv6
+[    0.036417] In-situ OAM (IOAM) with IPv6
+[    0.036435] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.039057] Btrfs loaded, zoned=no, fsverity=no
+[    0.039444] Warning: unable to open an initial console.
+[    0.039450] This architecture does not have kernel memory protection.
+[    0.039458] Run /init as init process
+[    0.040278] BTRFS: device fsid e609174a-079a-4809-84f0-4acd6c15e100 devid 1 transid 9 /dev/0000fe00 scanned by host1 (26)
+[    0.040683] BTRFS info (device vda): using crc32c (crc32c-lklhw) checksum algorithm
+[    0.040691] BTRFS info (device vda): using free space tree
+[    1.044414] reboot: Restarting system
+[    0.000000] Linux version 6.6.0 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1 Fri Nov 13 19:34:15 UTC 2026
+[    0.000000] memblock address range: 0x7304000000 - 0x7314000000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000007304000000-0x0000007313ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000007304000000-0x0000007313ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000007304000000-0x0000007313ffffff]
+[    0.000000] Kernel command line:  mem=256M virtio_mmio.device=352@0x1000000:1
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64640
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 258136K/262144K available (6898K kernel code, 1663K rwdata, 1204K rodata, 572K init, 337K bss, 4008K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] NR_IRQS: 4096
+[    0.000000] lkl: irqs initialized
+[    0.000000] clocksource: lkl: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000000] lkl: time and timers initialized (irq2)
+[    0.000037] pid_max: default: 4096 minimum: 301
+[    0.000093] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.000099] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.004454] printk: console [lkl_console0] enabled
+[    0.004508] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.004633] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.004688] lkl_pci: probe of lkl_pci failed with error -1
+[    0.026675] raid6: skipped pq benchmark and selected int64x8
+[    0.026740] raid6: using intx1 recovery algorithm
+[    0.026986] vgaarb: loaded
+[    0.027018] clocksource: Switched to clocksource lkl
+[    0.027304] NET: Registered PF_INET protocol family
+[    0.027371] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.027489] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.027497] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.027501] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.027513] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.027554] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.027597] UDP hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.027603] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.027638] PCI: CLS 0 bytes, default 32
+[    0.027668] virtio-mmio: Registering device virtio-mmio.0 at 0x1000000-0x100015f, IRQ 1.
+[    0.028464] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[    0.028574] SGI XFS with ACLs, security attributes, no debug enabled
+[    0.029207] xor: automatically using best checksumming function   8regs     
+[    0.029232] io scheduler mq-deadline registered
+[    0.029235] io scheduler kyber registered
+[    0.032860] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.033748] virtio_blk virtio0: [vda] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[    0.038462] NET: Registered PF_INET6 protocol family
+[    0.039510] Segment Routing with IPv6
+[    0.039527] In-situ OAM (IOAM) with IPv6
+[    0.039546] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.043566] Btrfs loaded, zoned=no, fsverity=no
+[    0.045104] Warning: unable to open an initial console.
+[    0.045114] This architecture does not have kernel memory protection.
+[    0.045118] Run /init as init process
+[    0.046625] BTRFS: device fsid e609174a-079a-4809-84f0-4acd6c15e100 devid 1 transid 12 /dev/0000fe00 scanned by host1 (26)
+[    0.046972] BTRFS info (device vda): using crc32c (crc32c-lklhw) checksum algorithm
+[    0.046981] BTRFS info (device vda): using free space tree
+[    0.554634] reboot: Restarting system

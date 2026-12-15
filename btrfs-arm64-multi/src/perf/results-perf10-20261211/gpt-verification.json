@@ -1,0 +1,10 @@
+{
+  "both_GPT_header_and_table_CRCs_valid": true,
+  "original_entries_1_through_20_byte_identical": true,
+  "original_entries_23_through_128_byte_identical": true,
+  "only_new_entries": [
+    21,
+    22
+  ],
+  "newdata_filesystem_accessed": false
+}

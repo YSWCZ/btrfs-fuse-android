@@ -3,9 +3,12 @@
 #include "admin.h"
 #include "members.h"
 #include "control.h"
+#include "cache.h"
+#include "inode.h"
 #include "lkl-features.h"
 #include <errno.h>
 #include <fcntl.h>
+#include <linux/fiemap.h>
 #include <pthread.h>
 #include <signal.h>
 #include <stdbool.h>
@@ -45,6 +48,15 @@ int admin_identify(unsigned int cmd, void *data, int fd, unsigned int uid, int t
         struct backing_device *d = data;
         return members_primary_path(d->path, sizeof(d->path));
     }
+    if (cmd == GET_GUEST_IDENTITY) {
+        struct lkl_stat st;
+        int ret = lkl_sys_fstat(fd, &st);
+        if (ret) return ret;
+        struct guest_identity *id = data;
+        id->dev = st.st_dev;
+        id->ino = st.st_ino;
+        return 0;
+    }
     if (cmd != GET_INTERNAL)
         return -ENOTTY;
     /* A worker asks FUSE about a real, live fd received using SCM_RIGHTS.
@@ -57,11 +69,13 @@ int admin_identify(unsigned int cmd, void *data, int fd, unsigned int uid, int t
     return 0;
 }
 
-static int resolve_fd(int host_fd)
+static int resolve_fd(int host_fd, uint64_t *nodeid)
 {
     struct internal_handle h = {0};
     if (ioctl(host_fd, GET_INTERNAL, &h) < 0 || memcmp(h.verifier, &secret, sizeof(secret)))
         return -EXDEV;
+    if (!h.nodeid) return -ESTALE;
+    if (nodeid) *nodeid = h.nodeid;
     return h.fd;
 }
 
@@ -214,38 +228,17 @@ static int prepare_inherit(struct btrfs_ioctl_vol_args_v2 *v)
     return 0;
 }
 
-static long execute(const struct request *r, void *data, const struct handles *handles)
+static long execute_resolved(const struct request *r, void *data,
+                             const struct handles *handles, int fd, int src)
 {
     enum layout k = ioctl_layout(r->command);
-    const bool second =
-        k == CLONE || k == CLONE_RANGE || k == SNAPSHOT || k == OLD_SNAPSHOT || k == STREAM;
-    if (r->version != CONTROL_VERSION || r->reserved || handles->count != 1U + second)
-        return -EPROTO;
     size_t base = _IOC_SIZE(r->command);
-    if (k == UNSUPPORTED)
-        return -ENOTTY;
-    if (k != SCALAR && k != CLONE && r->bytes < base)
-        return -EINVAL;
-    long bytes = wire_size(r->command, data, k == ENCODED_WRITE ? r->bytes - base : 0);
-    if (bytes < 0)
-        return bytes;
-    if ((unsigned long)bytes != r->bytes)
-        return -EINVAL;
-    int fd = resolve_fd(handles->fd[0]);
-    if (fd < 0)
-        return fd;
     if (r->command == BTRFS_IOC_RM_DEV_V2)
         return members_remove(fd, data);
     if (r->command == GET_SEND_PROTOCOL)
         return get_send_protocol(data);
     if (r->command == GET_SCRUB_LIMIT || r->command == SET_SCRUB_LIMIT)
         return scrub_limit(fd, data, r->command == SET_SCRUB_LIMIT);
-    int src = -1;
-    if (second && k != STREAM) {
-        src = resolve_fd(handles->fd[1]);
-        if (src < 0)
-            return src;
-    }
     if (k == STREAM)
         return send_stream(fd, handles->fd[1], data);
     if (k == SCALAR || k == CLONE)
@@ -268,13 +261,107 @@ static long execute(const struct request *r, void *data, const struct handles *h
         ((struct btrfs_ioctl_vol_args *)data)->fd = src;
     if (k == CLONE_RANGE)
         ((struct btrfs_ioctl_clone_range_args *)data)->src_fd = src;
+    if (k == DATA_CONTAINER) {
+        uint64_t pointer = (uintptr_t)((unsigned char *)data + base);
+        if (r->command == BTRFS_IOC_INO_PATHS)
+            ((struct btrfs_ioctl_ino_path_args *)data)->fspath = pointer;
+        else
+            ((struct btrfs_ioctl_logical_ino_args *)data)->inodes = pointer;
+    }
+    uint64_t sequence = r->command == BTRFS_IOC_SYNC ? inode_batch_sequence() : 0;
     long result = inside_ioctl(fd, r->command, data);
+    if (!result && r->command == BTRFS_IOC_SYNC) inode_batch_synced(sequence);
+    if (k == DATA_CONTAINER) {
+        if (r->command == BTRFS_IOC_INO_PATHS)
+            ((struct btrfs_ioctl_ino_path_args *)data)->fspath = 0;
+        else
+            ((struct btrfs_ioctl_logical_ino_args *)data)->inodes = 0;
+    }
     if (k == ENCODED_WRITE)
         ((struct btrfs_ioctl_encoded_io_args *)data)->iov = NULL;
     if (k == MAKE_SUBVOL || k == SNAPSHOT)
         ((struct btrfs_ioctl_vol_args_v2 *)data)->qgroup_inherit = NULL;
     if (r->command == BTRFS_IOC_DEV_INFO && result == 0)
         members_device_path(data);
+    return result;
+}
+
+static int changes_cached_inode(unsigned int cmd)
+{
+    switch (cmd) {
+    case BTRFS_IOC_CLONE: case BTRFS_IOC_CLONE_RANGE: case BTRFS_IOC_ENCODED_WRITE:
+    case BTRFS_IOC_SUBVOL_CREATE: case BTRFS_IOC_SUBVOL_CREATE_V2:
+    case BTRFS_IOC_SNAP_CREATE: case BTRFS_IOC_SNAP_CREATE_V2:
+    case BTRFS_IOC_SNAP_DESTROY: case BTRFS_IOC_SNAP_DESTROY_V2:
+    case BTRFS_IOC_SUBVOL_SETFLAGS: case BTRFS_IOC_SET_RECEIVED_SUBVOL:
+    case FS_IOC_SETFLAGS:
+        return 1;
+    default: return 0;
+    }
+}
+
+static long execute(const struct request *r, void *data, const struct handles *handles)
+{
+    enum layout k = ioctl_layout(r->command);
+    const bool second =
+        k == CLONE || k == CLONE_RANGE || k == SNAPSHOT || k == OLD_SNAPSHOT || k == STREAM;
+    if (r->version != CONTROL_VERSION || r->reserved || handles->count != 1U + second)
+        return -EPROTO;
+    size_t base = _IOC_SIZE(r->command);
+    if (k == UNSUPPORTED) return -ENOTTY;
+    if (k != SCALAR && k != CLONE && r->bytes < base) return -EINVAL;
+    long bytes = wire_size(r->command, data, k == ENCODED_WRITE ? r->bytes - base : 0);
+    if (bytes < 0) return bytes;
+    if ((unsigned long)bytes != r->bytes) return -EINVAL;
+    /* Resolving the SCM_RIGHTS handles sends FUSE ioctls. Do this before
+     * taking the mutation guard that excludes foreground dispatches. */
+    uint64_t dst_id, src_id = 0;
+    int fd = resolve_fd(handles->fd[0], &dst_id);
+    if (fd < 0) return fd;
+    int src = -1;
+    if (second && k != STREAM) {
+        src = resolve_fd(handles->fd[1], &src_id);
+        if (src < 0) return src;
+    }
+    int modifies = changes_cached_inode(r->command);
+    /* SCM_RIGHTS pins the two handles through the last notification.
+     * Snapshot creation also needs a pre-flush of the source root. */
+    struct cache_mutation mutation = {0};
+    if (k == SNAPSHOT || k == OLD_SNAPSHOT) mutation.snapshot_source = src_id;
+    /* A new empty root changes its parent, with no existing file data
+     * to flush. Legacy SUBVOL_CREATE uses the generic FIXED layout. */
+    bool empty_root = k == MAKE_SUBVOL || r->command == BTRFS_IOC_SUBVOL_CREATE;
+    /* FS_IOC_SETFLAGS affects the pinned inode, including all hard links.
+     * Keep subvolume flag changes on the full flush path. */
+    if (k == CLONE || k == CLONE_RANGE || k == ENCODED_WRITE ||
+        r->command == FS_IOC_SETFLAGS || mutation.snapshot_source || empty_root) {
+        mutation.ids[mutation.count++] = dst_id;
+        if (src_id && src_id != dst_id) mutation.ids[mutation.count++] = src_id;
+    }
+    bool destroy = r->command == BTRFS_IOC_SNAP_DESTROY ||
+                   r->command == BTRFS_IOC_SNAP_DESTROY_V2;
+    bool v2 = r->command == BTRFS_IOC_SNAP_DESTROY_V2 || k == MAKE_SUBVOL || k == SNAPSHOT;
+    const struct btrfs_ioctl_vol_args_v2 *args = data;
+    bool by_id = destroy && v2 && (args->flags & BTRFS_SUBVOL_SPEC_BY_ID);
+    if ((destroy && !by_id) || ((empty_root || mutation.snapshot_source) && inode_caches_misses())) {
+        const struct btrfs_ioctl_vol_args *legacy = data;
+        mutation.parent = dst_id;
+        mutation.name = v2 ? args->name : legacy->name;
+        mutation.namelen = strnlen(mutation.name, v2 ? sizeof(args->name) : sizeof(legacy->name));
+    }
+    if (by_id) mutation.delete_tree = args->subvolid;
+    int error = modifies ? cache_admin_begin(&mutation) : 0;
+    if (error) return error;
+    long result = execute_resolved(r, data, handles, fd, src);
+    if (modifies) {
+        if (result < 0) mutation.name = NULL;
+        error = cache_admin_end(&mutation);
+        if (error) {
+            fprintf(stderr, "management cache invalidation failed after ioctl %#x: %s\n",
+                    r->command, strerror(-error));
+            if (result >= 0) result = error;
+        }
+    }
     return result;
 }
 
@@ -297,7 +384,7 @@ static void *serve(void *arg)
     if (r.command == ADD_MEMBER) {
         reply.result = -EPROTO;
         if (r.version == CONTROL_VERSION && !r.reserved && !r.bytes && r.scalar <= 1 && h.count == 2) {
-            int fd = resolve_fd(h.fd[0]);
+            int fd = resolve_fd(h.fd[0], NULL);
             reply.result = fd < 0 ? fd : members_add(w->sock, fd, h.fd[1], r.scalar);
         }
     } else {

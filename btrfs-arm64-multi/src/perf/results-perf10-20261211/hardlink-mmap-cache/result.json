@@ -1,0 +1,17 @@
+{
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7",
+  "options": "cache_reads=1",
+  "operations": [
+    "fault clean MAP_SHARED alias page containing A",
+    "pwrite source bytes [0,64) with B, fsync source",
+    "write mmap alias bytes [2048,2112) with C, msync and fsync alias"
+  ],
+  "remount_matches_expected": true,
+  "fsynced_prefix_preserved": true,
+  "mmap_range_preserved": true,
+  "actual_prefix_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+  "expected_sha256": "893b2084f6bbef195d5fea50b0022c7c839006dc488f819e66fd681a0a181dff",
+  "actual_sha256": "893b2084f6bbef195d5fea50b0022c7c839006dc488f819e66fd681a0a181dff",
+  "offline_data_checksums_passed": true,
+  "status": "passed"
+}

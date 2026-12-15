@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "scope": "Read-only remount after interrupted 36-minute run; not a completed one-hour soak",
+  "deterministic_immutable_files_verified": 2048,
+  "all_regular_files_read_twice": 2112,
+  "offline_data_checksums": true,
+  "original_interruption": "SIGTERM, sender unknown"
+}

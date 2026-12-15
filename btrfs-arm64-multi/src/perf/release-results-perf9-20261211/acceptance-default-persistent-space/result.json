@@ -1,0 +1,32 @@
+{
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "options": "",
+  "host_before": {
+    "loadavg": "15.68 10.91 8.86 1/10156 24467",
+    "memory_pressure": "some avg10=3.62 avg60=4.81 avg300=4.63 total=463908767\nfull avg10=3.19 avg60=3.79 avg300=3.81 total=410088561",
+    "battery_capacity": "39",
+    "battery_status": "Discharging",
+    "battery_temp": "345"
+  },
+  "status": "passed",
+  "phases": {
+    "space": {
+      "enospc_errno": 28,
+      "bytes_written_before_enospc": 181403648,
+      "checks": [
+        "guest_ENOSPC_at_128_MiB_LKL_memory",
+        "anchor_preserved",
+        "delete_sync_and_write_recovery",
+        "remount_and_offline_checksums"
+      ]
+    }
+  },
+  "host_after": {
+    "loadavg": "15.31 10.91 8.87 2/10153 26449",
+    "memory_pressure": "some avg10=3.32 avg60=4.72 avg300=4.62 total=463996289\nfull avg10=2.98 avg60=3.73 avg300=3.80 total=410175622",
+    "battery_capacity": "39",
+    "battery_status": "Discharging",
+    "battery_temp": "345"
+  },
+  "elapsed_s": 2.953559581997979
+}

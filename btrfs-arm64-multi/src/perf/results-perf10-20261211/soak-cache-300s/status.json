@@ -1,0 +1,24 @@
+{
+  "elapsed_s": 270.37237515800007,
+  "counts": [
+    1350,
+    1350,
+    10472,
+    10472
+  ],
+  "VmHWM_KiB": 66680,
+  "VmRSS_KiB": 66680,
+  "VmSwap_KiB": 112,
+  "image_allocated_MiB": 85.62890625,
+  "host_free_MiB": 6071.09375,
+  "host": {
+    "loadavg": "22.26 13.43 8.20 1/12015 21507",
+    "memory_pressure": "some avg10=2.21 avg60=2.35 avg300=2.39 total=29770247\nfull avg10=2.05 avg60=2.14 avg300=2.22 total=24830028",
+    "battery_capacity": "38",
+    "battery_status": "Discharging",
+    "battery_temp": "337"
+  },
+  "fsync_count": 38,
+  "fsync_p95_s": 0.005265155999950366,
+  "fsync_max_s": 0.01453281199974299
+}

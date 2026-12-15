@@ -1,0 +1,10 @@
+{
+  "sampling": "read-only /proc/PID/mem, approximate non-atomic snapshots",
+  "termination": "SIGTERM, exit 143, sender unknown; workload continued",
+  "samples": 67,
+  "first_utc": "2026-12-11T20:12:19Z",
+  "last_utc": "2026-12-11T20:45:20Z",
+  "node_count_min": 1999,
+  "node_count_max": 4145,
+  "poisoned_seen": false
+}

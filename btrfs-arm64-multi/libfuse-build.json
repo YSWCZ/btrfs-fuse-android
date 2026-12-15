@@ -1,0 +1,19 @@
+{
+  "component": "libfuse",
+  "version": "3.17.4",
+  "source_url": "https://github.com/libfuse/libfuse/archive/refs/tags/fuse-3.17.4.tar.gz",
+  "source_sha256": "dd21d1545c05e73ada594b93fe593351b7dbf10940fd93b934b9395513108b34",
+  "library_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+  "configure": [
+    "--buildtype=release",
+    "-Ddisable-mtab=true",
+    "-Dc_args=-DIGNORE_MTAB",
+    "-Dutils=false",
+    "-Dexamples=false",
+    "-Dtests=false",
+    "-Duseroot=false"
+  ],
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "scope": "root mounts directly through /dev/fuse; no mtab/utab or external mount bookkeeping helper",
+  "LKL_driver_rebuilt": false
+}

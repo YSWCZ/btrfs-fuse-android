@@ -1,0 +1,1199 @@
+{
+  "version": "0.3-perf14-20261213",
+  "status": "local_candidate_validated",
+  "ready_for_release": false,
+  "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+  "control_sha256": "6d10be1f67baf40a7d172b17c7f6026d09761917e4662d54dab0ab2007c36dbb",
+  "cli_sha256": "80b33c27d5cac63280dc0809c3b259c535bdaa2a3d64b3dad925f4f814b0138b",
+  "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+  "r13_driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+  "clone_8KiB_cache_reads_1": {
+    "0": {
+      "old": {
+        "runs_us": [
+          312.5785,
+          444.2705,
+          303.594,
+          264.557
+        ],
+        "median_us": 308.08625
+      },
+      "new": {
+        "runs_us": [
+          259.453,
+          322.1875,
+          238.151,
+          244.7655
+        ],
+        "median_us": 252.10924999999997
+      }
+    },
+    "1024": {
+      "old": {
+        "runs_us": [
+          3290.4685,
+          1829.7395,
+          1780.182,
+          1782.2655
+        ],
+        "median_us": 1806.0025
+      },
+      "new": {
+        "runs_us": [
+          674.531,
+          244.427,
+          353.958,
+          323.542
+        ],
+        "median_us": 338.75
+      }
+    },
+    "4096": {
+      "old": {
+        "runs_us": [
+          6766.901,
+          6938.802,
+          6344.7135,
+          6535.3905
+        ],
+        "median_us": 6651.14575
+      },
+      "new": {
+        "runs_us": [
+          250.1305,
+          261.7965,
+          243.4115,
+          267.2135
+        ],
+        "median_us": 255.9635
+      }
+    }
+  },
+  "tests_including_failed_r13_default": {
+    "acceptance-0": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=0",
+      "host_before": {
+        "loadavg": "6.45 7.35 7.62 5/10308 23861",
+        "memory_pressure": "some avg10=5.60 avg60=4.25 avg300=2.69 total=1766805011\nfull avg10=5.44 avg60=4.07 avg300=2.55 total=1533820514",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "status": "passed",
+      "phases": {
+        "crash": {
+          "cycles": [
+            {
+              "cycle": 0,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 5,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 1,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 8,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 2,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 11,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 3,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 14,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 4,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 17,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 5,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 20,
+              "recovery_and_offline_data_checksums": true
+            }
+          ],
+          "checks": [
+            "fsync_acknowledged_data_and_namespace_survived_SIGKILL",
+            "snapshot_anchor_unchanged",
+            "every_recovery_offline_checked"
+          ]
+        },
+        "space": {
+          "enospc_errno": 28,
+          "bytes_written_before_enospc": 181403648,
+          "checks": [
+            "guest_ENOSPC_at_128_MiB_LKL_memory",
+            "anchor_preserved",
+            "delete_sync_and_write_recovery",
+            "remount_and_offline_checksums"
+          ]
+        },
+        "backup": {
+          "full_stream_bytes": 8824617,
+          "incremental_stream_bytes": 136026,
+          "full_stream_sha256": "485c8fddc7d70954661a81139ed627696a08379d0c122e755e01dc819f76a4fc",
+          "incremental_stream_sha256": "47629156e3fc59527b0446e418f21edce9bb7ffa22ee3dfa01e7d3cccf120841",
+          "checks": [
+            "full_send_receive",
+            "incremental_send_receive",
+            "file_contents_modes_xattrs_symlinks_hardlinks",
+            "parent_snapshot_preserved",
+            "both_remounts_and_offline_checksums"
+          ]
+        },
+        "background": {
+          "checks": [
+            "failed_start_returns_error_without_mount",
+            "background_returns_only_after_ready",
+            "delivered_shell_wrappers",
+            "sync_unmount_daemon_exit_remount_and_offline_check"
+          ]
+        },
+        "device": {
+          "checks": [
+            "two_devices_online_add",
+            "272_MiB_data_and_snapshot",
+            "assemble_two_members_and_verify",
+            "online_remove",
+            "single_member_remount_and_offline_checksums"
+          ],
+          "data_sha256": "f9fe20c29ae05fe18f7ff3f7386047b568173cd93902d16a6313a3bdf3135b0d",
+          "before": "Label: none  uuid: dcccb08a-1f78-4db1-a2bc-a3f1cfb40215\n\tTotal devices 2 FS bytes used 272.50MiB\n\tdevid    1 size 512.00MiB used 200.00MiB path /dev/.userspace-release-6lncgkkv/loop-52-0\n\tdevid    2 size 512.00MiB used 224.00MiB path /dev/.userspace-release-6lncgkkv/loop-53-0\n",
+          "after": "Label: none  uuid: dcccb08a-1f78-4db1-a2bc-a3f1cfb40215\n\tTotal devices 1 FS bytes used 272.52MiB\n\tdevid    1 size 512.00MiB used 456.00MiB path /dev/.userspace-release-6lncgkkv/loop-52-0\n"
+        }
+      },
+      "host_after": {
+        "loadavg": "6.70 7.36 7.62 4/9640 29986",
+        "memory_pressure": "some avg10=9.83 avg60=5.29 avg300=2.97 total=1768005733\nfull avg10=9.34 avg60=5.05 avg300=2.82 total=1534977453",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "elapsed_s": 11.860299943997234
+    },
+    "stat-identity-0": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=0",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 2097179,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 2097179,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 2097179,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-13 17:34 a/\n-rw-r----- root/root      8192 2026-12-13 17:34 a/file\nhrw-r----- root/root         0 2026-12-13 17:34 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-13 17:34 b/\n-rw-r----- root/root      8192 2026-12-13 17:34 b/file\nhrw-r----- root/root         0 2026-12-13 17:34 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-13 17:34 snapshot/\n-rw-r--r-- root/root      8192 2026-12-13 17:34 snapshot/file\nhrw-r--r-- root/root         0 2026-12-13 17:34 snapshot/alias link to snapshot/file\n"
+    },
+    "inode-identity-0": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=0",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "data-container-0": {
+      "status": "passed",
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "control_sha256": "6d10be1f67baf40a7d172b17c7f6026d09761917e4662d54dab0ab2007c36dbb",
+      "options": "cache_reads=0",
+      "checks": [
+        "inode_resolve_cli_and_raw_hardlinks_across_subvolumes_and_snapshot",
+        "small_buffers_and_missing_inode_preserve_guards",
+        "ino_paths_size_cap_and_u32_semantics",
+        "wire_size_mismatch_rejected_and_wire_pointer_never_dereferenced",
+        "logical_ino_v1_v2_tuples_flags_small_buffers_and_errors",
+        "null_invalid_and_partial_output_pointers_return_EFAULT_and_retry",
+        "readonly_remount_all_contents_and_offline_checksums"
+      ],
+      "guest_inode": 258,
+      "logical_address": 13631488,
+      "tree_id": 256
+    },
+    "durable-old-0": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "cache_reads=0",
+      "debug": false,
+      "host": {
+        "loadavg": "8.26 7.67 7.69 4/9698 31804",
+        "memory_pressure": "some avg10=3.81 avg60=4.05 avg300=3.38 total=1774197267\nfull avg10=3.75 avg60=3.90 avg300=3.22 total=1540867516",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": {
+        "held_alias": false,
+        "faulted_mapping": false,
+        "source_after_remount": true,
+        "destination_after_remount": false,
+        "alias_after_remount": false,
+        "snapshot_after_remount": true
+      },
+      "prefix": "41414141",
+      "dirty_destination": "5a5a5a5a",
+      "later_write": "43434343",
+      "offline_checksums": true,
+      "status": "failed"
+    },
+    "durable-new-0": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=0",
+      "debug": false,
+      "host": {
+        "loadavg": "8.26 7.67 7.69 4/9697 32056",
+        "memory_pressure": "some avg10=3.81 avg60=4.05 avg300=3.38 total=1774197786\nfull avg10=3.75 avg60=3.90 avg300=3.22 total=1540868026",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": {
+        "held_alias": true,
+        "faulted_mapping": true,
+        "source_after_remount": true,
+        "destination_after_remount": true,
+        "alias_after_remount": true,
+        "snapshot_after_remount": true
+      },
+      "prefix": "44444444",
+      "dirty_destination": "42424242",
+      "later_write": "43434343",
+      "offline_checksums": true,
+      "status": "passed"
+    },
+    "fault-0": [
+      {
+        "mode": "pre",
+        "options": "cache_reads=0",
+        "ioctl_EIO": true,
+        "sentinel_consumed": true,
+        "pre_rejected_and_retry_ok": true,
+        "post_disconnected_before_reply": false,
+        "driver_status": 0
+      },
+      {
+        "mode": "post",
+        "options": "cache_reads=0",
+        "ioctl_EIO": true,
+        "sentinel_consumed": true,
+        "pre_rejected_and_retry_ok": false,
+        "post_disconnected_before_reply": true,
+        "driver_status": 1
+      }
+    ],
+    "acceptance-1": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=1",
+      "host_before": {
+        "loadavg": "6.70 7.36 7.62 1/9737 30925",
+        "memory_pressure": "some avg10=8.96 avg60=5.28 avg300=2.99 total=1768144086\nfull avg10=8.55 avg60=5.05 avg300=2.84 total=1535110365",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "status": "passed",
+      "phases": {
+        "crash": {
+          "cycles": [
+            {
+              "cycle": 0,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 5,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 1,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 8,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 2,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 11,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 3,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 14,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 4,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 17,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 5,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 20,
+              "recovery_and_offline_data_checksums": true
+            }
+          ],
+          "checks": [
+            "fsync_acknowledged_data_and_namespace_survived_SIGKILL",
+            "snapshot_anchor_unchanged",
+            "every_recovery_offline_checked"
+          ]
+        },
+        "space": {
+          "enospc_errno": 28,
+          "bytes_written_before_enospc": 181403648,
+          "checks": [
+            "guest_ENOSPC_at_128_MiB_LKL_memory",
+            "anchor_preserved",
+            "delete_sync_and_write_recovery",
+            "remount_and_offline_checksums"
+          ]
+        },
+        "backup": {
+          "full_stream_bytes": 8824617,
+          "incremental_stream_bytes": 136026,
+          "full_stream_sha256": "5c786224df76bfce0836506f10d53dda485df782a20664136e6a4474bc632337",
+          "incremental_stream_sha256": "e1d2d24521b8b63c16e3f9fe2eba00d8641ed7d6ea5055649b30754b4d252dd6",
+          "checks": [
+            "full_send_receive",
+            "incremental_send_receive",
+            "file_contents_modes_xattrs_symlinks_hardlinks",
+            "parent_snapshot_preserved",
+            "both_remounts_and_offline_checksums"
+          ]
+        },
+        "background": {
+          "checks": [
+            "failed_start_returns_error_without_mount",
+            "background_returns_only_after_ready",
+            "delivered_shell_wrappers",
+            "sync_unmount_daemon_exit_remount_and_offline_check"
+          ]
+        },
+        "device": {
+          "checks": [
+            "two_devices_online_add",
+            "272_MiB_data_and_snapshot",
+            "assemble_two_members_and_verify",
+            "online_remove",
+            "single_member_remount_and_offline_checksums"
+          ],
+          "data_sha256": "200e03874681fb8b0c6084de27ae862367db4dc112aa1021415a2179beb586aa",
+          "before": "Label: none  uuid: 6a65ba4f-4e8c-4f05-ac38-126ad24457dd\n\tTotal devices 2 FS bytes used 272.50MiB\n\tdevid    1 size 512.00MiB used 200.00MiB path /dev/.userspace-release-dmnkx4wc/loop-52-0\n\tdevid    2 size 512.00MiB used 224.00MiB path /dev/.userspace-release-dmnkx4wc/loop-53-0\n",
+          "after": "Label: none  uuid: 6a65ba4f-4e8c-4f05-ac38-126ad24457dd\n\tTotal devices 1 FS bytes used 272.52MiB\n\tdevid    1 size 512.00MiB used 456.00MiB path /dev/.userspace-release-dmnkx4wc/loop-52-0\n"
+        }
+      },
+      "host_after": {
+        "loadavg": "6.70 7.33 7.61 5/9693 4075",
+        "memory_pressure": "some avg10=10.90 avg60=6.21 avg300=3.28 total=1769424714\nfull avg10=9.52 avg60=5.77 avg300=3.08 total=1536224746",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "elapsed_s": 12.221475307997025
+    },
+    "stat-identity-1": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=1",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 1048605,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 1048605,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 1048605,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-13 17:34 a/\n-rw-r----- root/root      8192 2026-12-13 17:34 a/file\nhrw-r----- root/root         0 2026-12-13 17:34 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-13 17:34 b/\n-rw-r----- root/root      8192 2026-12-13 17:34 b/file\nhrw-r----- root/root         0 2026-12-13 17:34 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-13 17:34 snapshot/\n-rw-r--r-- root/root      8192 2026-12-13 17:34 snapshot/file\nhrw-r--r-- root/root         0 2026-12-13 17:34 snapshot/alias link to snapshot/file\n"
+    },
+    "inode-identity-1": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=1",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "data-container-1": {
+      "status": "passed",
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "control_sha256": "6d10be1f67baf40a7d172b17c7f6026d09761917e4662d54dab0ab2007c36dbb",
+      "options": "cache_reads=1",
+      "checks": [
+        "inode_resolve_cli_and_raw_hardlinks_across_subvolumes_and_snapshot",
+        "small_buffers_and_missing_inode_preserve_guards",
+        "ino_paths_size_cap_and_u32_semantics",
+        "wire_size_mismatch_rejected_and_wire_pointer_never_dereferenced",
+        "logical_ino_v1_v2_tuples_flags_small_buffers_and_errors",
+        "null_invalid_and_partial_output_pointers_return_EFAULT_and_retry",
+        "readonly_remount_all_contents_and_offline_checksums"
+      ],
+      "guest_inode": 258,
+      "logical_address": 13631488,
+      "tree_id": 256
+    },
+    "durable-old-1": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "cache_reads=1",
+      "debug": false,
+      "host": {
+        "loadavg": "8.26 7.67 7.69 2/9697 31934",
+        "memory_pressure": "some avg10=3.81 avg60=4.05 avg300=3.38 total=1774197427\nfull avg10=3.75 avg60=3.90 avg300=3.22 total=1540867674",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": {
+        "held_alias": true,
+        "faulted_mapping": true,
+        "source_after_remount": true,
+        "destination_after_remount": true,
+        "alias_after_remount": true,
+        "snapshot_after_remount": true
+      },
+      "prefix": "44444444",
+      "dirty_destination": "42424242",
+      "later_write": "43434343",
+      "offline_checksums": true,
+      "status": "passed"
+    },
+    "durable-new-1": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=1",
+      "debug": false,
+      "host": {
+        "loadavg": "8.26 7.67 7.69 2/9693 32197",
+        "memory_pressure": "some avg10=3.30 avg60=3.95 avg300=3.36 total=1774218985\nfull avg10=3.25 avg60=3.81 avg300=3.20 total=1540889224",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": {
+        "held_alias": true,
+        "faulted_mapping": true,
+        "source_after_remount": true,
+        "destination_after_remount": true,
+        "alias_after_remount": true,
+        "snapshot_after_remount": true
+      },
+      "prefix": "44444444",
+      "dirty_destination": "42424242",
+      "later_write": "43434343",
+      "offline_checksums": true,
+      "status": "passed"
+    },
+    "fault-1": [
+      {
+        "mode": "pre",
+        "options": "cache_reads=1",
+        "ioctl_EIO": true,
+        "sentinel_consumed": true,
+        "pre_rejected_and_retry_ok": true,
+        "post_disconnected_before_reply": false,
+        "driver_status": 0
+      },
+      {
+        "mode": "post",
+        "options": "cache_reads=1",
+        "ioctl_EIO": true,
+        "sentinel_consumed": true,
+        "pre_rejected_and_retry_ok": false,
+        "post_disconnected_before_reply": true,
+        "driver_status": 1
+      }
+    ],
+    "extended-0": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=0",
+      "checks": [
+        "same_size_mtime_held_fd_and_mmap",
+        "hardlink_management_and_fuse_write",
+        "rename_and_unlinked_open_handle",
+        "clone_range_updates_cached_prefix",
+        "encoded_write_refreshes_open_and_reopened_reads",
+        "truncate_and_rename_replacement",
+        "dirty_mmap_before_management_clone",
+        "concurrent_read_replies_and_24_clones",
+        "failed_ioctl_releases_guard",
+        "same_inode_dirty_nonoverlapping_clone_range",
+        "four_concurrent_workers_64_clones_with_alias_and_size_change",
+        "subvolume_snapshot_delete_and_sync",
+        "normal_unmount_remount"
+      ]
+    },
+    "extended-1": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=1",
+      "checks": [
+        "same_size_mtime_held_fd_and_mmap",
+        "hardlink_management_and_fuse_write",
+        "rename_and_unlinked_open_handle",
+        "clone_range_updates_cached_prefix",
+        "encoded_write_refreshes_open_and_reopened_reads",
+        "truncate_and_rename_replacement",
+        "dirty_mmap_before_management_clone",
+        "concurrent_read_replies_and_24_clones",
+        "failed_ioctl_releases_guard",
+        "same_inode_dirty_nonoverlapping_clone_range",
+        "four_concurrent_workers_64_clones_with_alias_and_size_change",
+        "subvolume_snapshot_delete_and_sync",
+        "normal_unmount_remount"
+      ]
+    },
+    "extended-1,entry_timeout=0,attr_timeout=0": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=1,entry_timeout=0,attr_timeout=0",
+      "checks": [
+        "same_size_mtime_held_fd_and_mmap",
+        "hardlink_management_and_fuse_write",
+        "rename_and_unlinked_open_handle",
+        "clone_range_updates_cached_prefix",
+        "encoded_write_refreshes_open_and_reopened_reads",
+        "truncate_and_rename_replacement",
+        "dirty_mmap_before_management_clone",
+        "concurrent_read_replies_and_24_clones",
+        "failed_ioctl_releases_guard",
+        "same_inode_dirty_nonoverlapping_clone_range",
+        "four_concurrent_workers_64_clones_with_alias_and_size_change",
+        "subvolume_snapshot_delete_and_sync",
+        "normal_unmount_remount"
+      ]
+    },
+    "runtime": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "private_mount_namespace": true,
+      "writable_mtab": true,
+      "utab_present": true,
+      "status": "passed",
+      "bookkeeping_files_unchanged": true,
+      "mount_unmount_remount_and_offline_checksums": true
+    },
+    "show": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "cli_sha256": "80b33c27d5cac63280dc0809c3b259c535bdaa2a3d64b3dad925f4f814b0138b",
+      "control_sha256": "6d10be1f67baf40a7d172b17c7f6026d09761917e4662d54dab0ab2007c36dbb",
+      "cases": [
+        {
+          "path_kind": "mount",
+          "options": [],
+          "status": "passed"
+        },
+        {
+          "path_kind": "mount",
+          "options": [
+            "--mounted"
+          ],
+          "status": "passed"
+        },
+        {
+          "path_kind": "mount",
+          "options": [
+            "--raw"
+          ],
+          "status": "passed"
+        },
+        {
+          "path_kind": "child",
+          "options": [],
+          "status": "passed"
+        },
+        {
+          "path_kind": "child",
+          "options": [
+            "--mounted"
+          ],
+          "status": "passed"
+        },
+        {
+          "path_kind": "child",
+          "options": [
+            "--raw"
+          ],
+          "status": "passed"
+        }
+      ],
+      "old_cli_baseline": {
+        "exit_code": 1,
+        "stderr": "TEST_MOUNT_TABLE scan\nTEST_MOUNT_TABLE scan\nERROR: cannot access '/dev/userspace-release-mount-as11hd2w/inaccessible': No such file or directory\n"
+      },
+      "status": "passed",
+      "explicit_managed_path_skips_mount_table": true,
+      "ordinary_path_keeps_upstream_scan": true,
+      "host_mount_table_modified": false
+    },
+    "lifetime": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 13.754354942000646,
+          "created": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:34:40Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 69148,
+            "VmSwap_KiB": 48
+          },
+          "scanned": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:34:44Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 69252,
+            "VmSwap_KiB": 44
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:34:46Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 69256,
+            "VmSwap_KiB": 44
+          },
+          "reclaimed": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:34:46Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 69256,
+            "VmSwap_KiB": 44
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 13.96162963000097,
+          "created": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:34:54Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 63072,
+            "VmSwap_KiB": 6340
+          },
+          "scanned": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:34:58Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 63068,
+            "VmSwap_KiB": 6340
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:35:00Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 63072,
+            "VmSwap_KiB": 6340
+          },
+          "reclaimed": {
+            "pid": 4100,
+            "utc": "2026-12-13T17:35:00Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 71996,
+            "VmRSS_KiB": 63072,
+            "VmSwap_KiB": 6340
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=1",
+      "global_cache_drop": false,
+      "hold_lookup_references": true,
+      "status": "passed",
+      "baseline": {
+        "pid": 4100,
+        "utc": "2026-12-13T17:34:33Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 20740,
+        "VmRSS_KiB": 20740,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "soak-default": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "",
+      "requested_seconds": 150.0,
+      "immutable_files": 1024,
+      "worker_period_s": 0.2,
+      "host_before": {
+        "loadavg": "6.69 7.38 7.59 8/9694 15238",
+        "memory_pressure": "some avg10=5.94 avg60=2.85 avg300=2.83 total=1779743585\nfull avg10=5.92 avg60=2.77 avg300=2.71 total=1546240627",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "started_utc": "2026-12-13T17:39:57Z",
+      "status": "passed",
+      "checks": [
+        "initial_tree_synced",
+        "mixed_workers_and_snapshot_contents",
+        "full_manifest_normal_unmount_readonly_remount",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "backend": "file image",
+      "workload_seconds": 150.0039579639997,
+      "memory_at_end": {
+        "VmHWM_KiB": 42424,
+        "VmRSS_KiB": 42424,
+        "VmSwap_KiB": 25616
+      },
+      "counts": [
+        750,
+        750,
+        5848,
+        5848
+      ],
+      "snapshots": [
+        {
+          "number": 0,
+          "seconds": 0.02406234400405083
+        },
+        {
+          "number": 1,
+          "seconds": 0.02228150999872014
+        }
+      ],
+      "samples": [
+        {
+          "elapsed_s": 0.00010083399683935568,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "VmHWM_KiB": 36188,
+          "VmRSS_KiB": 36188,
+          "VmSwap_KiB": 0,
+          "image_allocated_MiB": 15.56640625,
+          "host_free_MiB": 7388.546875,
+          "host": {
+            "loadavg": "6.69 7.38 7.59 4/9747 15416",
+            "memory_pressure": "some avg10=5.23 avg60=2.82 avg300=2.82 total=1779782408\nfull avg10=5.21 avg60=2.75 avg300=2.70 total=1546278960",
+            "battery_capacity": "80",
+            "battery_status": "Not charging",
+            "battery_temp": "360"
+          },
+          "fsync_count": 1,
+          "fsync_p95_s": 0.0004471360007300973,
+          "fsync_max_s": 0.0004471360007300973
+        },
+        {
+          "elapsed_s": 30.015989728999557,
+          "counts": [
+            150,
+            150,
+            1176,
+            1176
+          ],
+          "VmHWM_KiB": 38708,
+          "VmRSS_KiB": 23624,
+          "VmSwap_KiB": 16068,
+          "image_allocated_MiB": 36.4453125,
+          "host_free_MiB": 7367.67578125,
+          "host": {
+            "loadavg": "6.38 7.24 7.54 1/9742 25050",
+            "memory_pressure": "some avg10=6.69 avg60=4.70 avg300=3.31 total=1782224480\nfull avg10=6.54 avg60=4.56 avg300=3.18 total=1548692562",
+            "battery_capacity": "80",
+            "battery_status": "Not charging",
+            "battery_temp": "360"
+          },
+          "fsync_count": 37,
+          "fsync_p95_s": 0.0027779689989984035,
+          "fsync_max_s": 0.003417968997382559
+        },
+        {
+          "elapsed_s": 60.09776831099589,
+          "counts": [
+            301,
+            301,
+            2352,
+            2352
+          ],
+          "VmHWM_KiB": 38708,
+          "VmRSS_KiB": 24720,
+          "VmSwap_KiB": 24624,
+          "image_allocated_MiB": 55.16015625,
+          "host_free_MiB": 7348.9609375,
+          "host": {
+            "loadavg": "7.17 7.33 7.56 1/9731 1416",
+            "memory_pressure": "some avg10=4.17 avg60=4.67 avg300=3.45 total=1783818980\nfull avg10=4.14 avg60=4.57 avg300=3.33 total=1550257311",
+            "battery_capacity": "80",
+            "battery_status": "Not charging",
+            "battery_temp": "360"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.001967657000932377,
+          "fsync_max_s": 0.003977968997787684
+        },
+        {
+          "elapsed_s": 90.13163876799808,
+          "counts": [
+            451,
+            451,
+            3520,
+            3520
+          ],
+          "VmHWM_KiB": 38708,
+          "VmRSS_KiB": 28504,
+          "VmSwap_KiB": 29692,
+          "image_allocated_MiB": 73.88671875,
+          "host_free_MiB": 7330.23046875,
+          "host": {
+            "loadavg": "6.98 7.27 7.53 4/9773 12544",
+            "memory_pressure": "some avg10=2.32 avg60=3.77 avg300=3.35 total=1784759932\nfull avg10=2.20 avg60=3.67 avg300=3.23 total=1551164383",
+            "battery_capacity": "80",
+            "battery_status": "Not charging",
+            "battery_temp": "360"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.0019940630008932203,
+          "fsync_max_s": 0.0032075000053737313
+        },
+        {
+          "elapsed_s": 120.20273125699896,
+          "counts": [
+            601,
+            601,
+            4696,
+            4696
+          ],
+          "VmHWM_KiB": 38708,
+          "VmRSS_KiB": 31700,
+          "VmSwap_KiB": 29508,
+          "image_allocated_MiB": 78.41796875,
+          "host_free_MiB": 7325.69921875,
+          "host": {
+            "loadavg": "6.06 7.02 7.44 6/9775 22565",
+            "memory_pressure": "some avg10=0.97 avg60=2.81 avg300=3.16 total=1785272815\nfull avg10=0.97 avg60=2.75 avg300=3.05 total=1551665526",
+            "battery_capacity": "80",
+            "battery_status": "Not charging",
+            "battery_temp": "360"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.0040462499964633025,
+          "fsync_max_s": 0.005452500001410954
+        }
+      ],
+      "verified_manifest_files": 2112,
+      "fsync_count": 188,
+      "fsync_p50_s": 0.0007613280031364411,
+      "fsync_p95_s": 0.0034249480013386346,
+      "fsync_max_s": 0.005452500001410954,
+      "host_after": {
+        "loadavg": "6.76 7.09 7.45 2/9700 32228",
+        "memory_pressure": "some avg10=0.52 avg60=2.08 avg300=2.95 total=1785688351\nfull avg10=0.44 avg60=2.02 avg300=2.85 total=1552069515",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "elapsed_total_s": 151.36428322400025
+    },
+    "debug-old": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "cache_reads=1",
+      "debug": true,
+      "host": {
+        "loadavg": "8.49 7.86 7.76 12/9699 10310",
+        "memory_pressure": "some avg10=1.51 avg60=2.57 avg300=3.07 total=1775169124\nfull avg10=1.48 avg60=2.47 avg300=2.92 total=1541805004",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pins": 128,
+      "warmup": 2,
+      "ns": [
+        500625,
+        665313,
+        500625,
+        500469,
+        510104,
+        500989
+      ],
+      "median_us": 500.807,
+      "before": {
+        "VmHWM_KiB": 23716,
+        "VmRSS_KiB": 23716,
+        "VmSwap_KiB": 0
+      },
+      "after": {
+        "VmHWM_KiB": 23748,
+        "VmRSS_KiB": 23748,
+        "VmSwap_KiB": 0
+      },
+      "notifications": 2128,
+      "hot_reads": 9,
+      "offline_checksums": true,
+      "status": "passed"
+    },
+    "debug-new": {
+      "driver_sha256": "6be0198eab299f633e0009d84cdfa8c540d8b80ad85051b1058797781ff4b818",
+      "options": "cache_reads=1",
+      "debug": true,
+      "host": {
+        "loadavg": "8.49 7.86 7.76 9/9699 10501",
+        "memory_pressure": "some avg10=1.51 avg60=2.57 avg300=3.07 total=1775171298\nfull avg10=1.48 avg60=2.47 avg300=2.92 total=1541806833",
+        "battery_capacity": "80",
+        "battery_status": "Not charging",
+        "battery_temp": "360"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pins": 128,
+      "warmup": 2,
+      "ns": [
+        384532,
+        334271,
+        346562,
+        396875,
+        439532,
+        329531
+      ],
+      "median_us": 365.547,
+      "before": {
+        "VmHWM_KiB": 23212,
+        "VmRSS_KiB": 23212,
+        "VmSwap_KiB": 0
+      },
+      "after": {
+        "VmHWM_KiB": 23276,
+        "VmRSS_KiB": 23276,
+        "VmSwap_KiB": 0
+      },
+      "notifications": 32,
+      "hot_reads": 1,
+      "offline_checksums": true,
+      "status": "passed"
+    }
+  },
+  "scope": "userspace, /dev temporary images, no deployment or publication",
+  "limitations": [
+    "short tmpfs clone timing only",
+    "no physical power loss or multi-device-model validation",
+    "full invalidation still linear for snapshots",
+    "concurrent writers need coordination"
+  ]
+}

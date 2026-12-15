@@ -1,0 +1,47 @@
+{
+  "notes": "Early ongoing tests loaded these exact helper/workload versions before mountinfo cleanup, separate mount directory, and configurable image size were added. Workload unchanged. Versions reconstructed from the recorded sequential patches; live processes keep their loaded code. Unused control_clone helper was later removed from current release_common.py; saved common-separate-mount.py retains the version loaded by persistent tests.",
+  "versions": {
+    "soak-before-image-size-option.py": "ecacbf4226701d68f403f258f1122d7abef697c4f3146cc2135a53f15d0eae1a",
+    "common-mountinfo.py": "9320d7607ff543f24c9467da99279a640cbb65b7beb790aad47845af1c04c384",
+    "common-before-mountinfo.py": "5c3e712793c6f79589940def08ad3ca185683e707bacd9459813541a5d1b2fb3",
+    "common-separate-mount.py": "f541856a65b33a50683cd56c9de1c2571b22fa0406b1f93e5d30714937298c04"
+  },
+  "uses": {
+    "cache-tmpfs": [
+      "soak-before-image-size-option.py",
+      "common-before-mountinfo.py"
+    ],
+    "default-tmpfs": [
+      "soak-before-image-size-option.py",
+      "common-mountinfo.py"
+    ],
+    "default-real": [
+      "soak-before-image-size-option.py",
+      "common-before-mountinfo.py"
+    ],
+    "acceptance-default-mountinfo": [
+      "../../release-acceptance.py",
+      "common-mountinfo.py"
+    ],
+    "acceptance-cache": [
+      "../../release-acceptance.py",
+      "common-mountinfo.py"
+    ],
+    "default-persistent-r2-final": [
+      "../../release-soak.py",
+      "common-separate-mount.py"
+    ],
+    "persistent-r2-smoke": [
+      "../../release-soak.py",
+      "common-separate-mount.py"
+    ],
+    "acceptance-default-persistent-crash": [
+      "../../release-acceptance.py",
+      "common-separate-mount.py"
+    ],
+    "acceptance-default-persistent-space": [
+      "../../release-acceptance.py",
+      "common-separate-mount.py"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "image": "/dev/.userspace-release-49jx9fk7/disk.img",
+  "mount": "/dev/userspace-release-mount-bwtauwjk/mount",
+  "size_MiB": 256,
+  "preallocated": false,
+  "host_reserve_MiB": 0,
+  "options": "",
+  "memory_MiB": 256,
+  "driver_sha256": "fa0fc7680c30843430c03965ffb59b23a3131935d6e6d4e0ece2411e2a1c2183",
+  "bundle": "/dev/fusebtrfs-r10/old-identity-bundle"
+}

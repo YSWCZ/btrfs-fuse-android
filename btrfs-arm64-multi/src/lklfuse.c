@@ -19,10 +19,12 @@
 #include "admin.h"
 #include "members.h"
 #include "readahead.h"
+#include "cache.h"
+#include "inode.h"
 #include <mntent.h>
 
 #ifdef LKLFUSE_VIRTIO_FLUSH
-#define LKLFUSE_VERSION "0.3-perf8-20261211"
+#define LKLFUSE_VERSION "0.3-perf26-20261215"
 #else
 #define LKLFUSE_VERSION "0.3"
 #endif
@@ -47,13 +49,17 @@ struct lklfuse {
 	int ro;
 	int mb;
 	int readahead_kb;
+	int guest_readahead_kb;
+	uint64_t dir_sync_threshold;
 	int readahead_fd;
+	int cache_reads;
 	/* Accessed only by callbacks on the single fuse_loop thread. */
 	char *spare_dir_buf;
 	char guest_mount[32];
 } lklfuse = {
 	.mb = 64,
-	.readahead_kb = 2048,
+	.readahead_kb = -1,
+	.guest_readahead_kb = 1024,
 	.readahead_fd = -1,
 };
 
@@ -63,13 +69,17 @@ enum {
 	KEY_HELP,
 	KEY_VERSION,
 	KEY_DEVICE,
+	KEY_READAHEAD,
+	KEY_GUEST_READAHEAD,
 };
 
 static struct fuse_opt lklfuse_opts[] = {
 	LKLFUSE_OPT("log=%s", log, 0),
 	LKLFUSE_OPT("type=%s", type, 0),
 	LKLFUSE_OPT("mb=%d", mb, 0),
-	LKLFUSE_OPT("readahead_kb=%d", readahead_kb, 0),
+	FUSE_OPT_KEY("readahead_kb=", KEY_READAHEAD),
+	FUSE_OPT_KEY("guest_readahead_kb=", KEY_GUEST_READAHEAD),
+	LKLFUSE_OPT("cache_reads=%d", cache_reads, 0),
 	LKLFUSE_OPT("opts=%s", opts, 0),
 	LKLFUSE_OPT("part=%d", part, 0),
 	LKLFUSE_OPT("lock=%s", lock, 0),
@@ -98,7 +108,9 @@ static void usage(void)
 "    -o log=FILE            log file\n"
 "    -o type=fstype         filesystem type\n"
 "    -o mb=memory           amount of memory to allocate in MB (default: 64)\n"
-"    -o readahead_kb=N      host read-ahead in KiB (default: 2048, 0: unchanged)\n"
+"    -o readahead_kb=N      host read-ahead in KiB (Btrfs: 3072, others: 2048, 0: unchanged)\n"
+"    -o guest_readahead_kb=N  LKL Btrfs read-ahead (1024 KiB, 0: unchanged)\n"
+"    -o cache_reads=0|1     retain read data across opens (default: 0)\n"
 "    -o part=partition      partition number in a whole-disk image\n"
 "    -o ro                  open block-device read-only\n"
 "    -o lock=FILE           only mount after taking an exclusive lock on FILE\n"
@@ -110,6 +122,25 @@ static int lklfuse_opt_proc(void *data, const char *arg, int key,
 			  struct fuse_args *args)
 {
 	switch (key) {
+	case KEY_READAHEAD:
+	case KEY_GUEST_READAHEAD: {
+		bool guest = key == KEY_GUEST_READAHEAD;
+		const char *value = strchr(arg, '=') + 1;
+		char *end;
+		long kb = strtol(value, &end, 10);
+		if (guest && (!*value || value[strspn(value, "0123456789")] ||
+		              kb > 16384 || kb % 4)) {
+			fprintf(stderr, "guest_readahead_kb must be a multiple of 4 between 0 and 16384\n");
+			return -1;
+		}
+		if (end == value || *end || kb < 0 || kb > 16384) {
+			fprintf(stderr, "readahead_kb must be between 0 and 16384\n");
+			return -1;
+		}
+		if (guest) lklfuse.guest_readahead_kb = kb;
+		else lklfuse.readahead_kb = kb;
+		return 0;
+	}
 	case KEY_DEVICE: {
 		int ret = members_option(arg + strlen("--device="));
 		if (ret < 0)
@@ -282,7 +313,7 @@ static int lklfuse_truncate(const char *path, off_t off,
 	return ret;
 }
 
-static int lklfuse_open3(const char *path, bool create, mode_t mode,
+static int lklfuse_openat(int parent, const char *path, bool create, mode_t mode,
 	                 struct fuse_file_info *fi)
 {
 	long ret;
@@ -331,7 +362,7 @@ static int lklfuse_open3(const char *path, bool create, mode_t mode,
 	if (fi->flags & O_TMPFILE)
 		flags |= LKL_O_TMPFILE;
 
-	ret = lkl_sys_open(path, flags, mode);
+	ret = lkl_sys_openat(parent, path, flags, mode);
 	if (ret < 0)
 		return ret;
 
@@ -344,15 +375,15 @@ static int lklfuse_open3(const char *path, bool create, mode_t mode,
 	return 0;
 }
 
-static int lklfuse_create(const char *path, mode_t mode,
+int lklfuse_createat(int parent, const char *path, mode_t mode,
 	                  struct fuse_file_info *fi)
 {
-	return lklfuse_open3(path, true, mode, fi);
+	return lklfuse_openat(parent, path, true, mode, fi);
 }
 
 static int lklfuse_open(const char *path, struct fuse_file_info *fi)
 {
-	return lklfuse_open3(path, false, 0, fi);
+	return lklfuse_openat(LKL_AT_FDCWD, path, false, 0, fi);
 }
 
 static int lklfuse_read(const char *path, char *buf, size_t size, off_t offset,
@@ -549,10 +580,27 @@ static int lklfuse_fsyncdir(const char *path, int datasync,
 	struct lklfuse_dir *dir = (struct lklfuse_dir *)(uintptr_t)fi->fh;
 	int fd = dir->fd;
 
+	/* Each live node pins a guest inode. At one pin per 4 KiB of
+	 * configured memory, logging a large new directory tree can stall
+	 * reclaim. Commit the guest transaction before entering the tree
+	 * logger. Keep the per-directory sync and its error reporting. */
+	if (lklfuse.dir_sync_threshold && inode_large_batch() &&
+	    inode_live_count() >= lklfuse.dir_sync_threshold) {
+		uint64_t sequence = inode_batch_sequence();
+		int ret = lkl_sys_syncfs(fd);
+		if (ret < 0)
+			return ret;
+		inode_batch_synced(sequence);
+	}
 	if (datasync)
 		return lkl_sys_fdatasync(fd);
 	else
 		return lkl_sys_fsync(fd);
+}
+
+int lklfuse_guest_dir_fd(const struct fuse_file_info *fi)
+{
+	return ((const struct lklfuse_dir *)(uintptr_t)fi->fh)->fd;
 }
 
 static int lklfuse_access(const char *path, int mode)
@@ -603,6 +651,12 @@ static off_t lklfuse_lseek(const char *path, off_t off, int whence,
 
 static void *lklfuse_init(struct fuse_conn_info *conn, struct fuse_config *cfg)
 {
+	if (lklfuse.cache_reads) {
+		if (cfg->auto_cache || cfg->kernel_cache)
+			fprintf(stderr, "cache_reads uses explicit invalidation instead of legacy cache options\n");
+		cfg->auto_cache = 0;
+		cfg->kernel_cache = 0;
+	}
 	if (lklfuse.readahead_fd >= 0) {
 		char value[32];
 		int len = snprintf(value, sizeof(value), "%d\n", lklfuse.readahead_kb);
@@ -626,19 +680,6 @@ static void *lklfuse_init(struct fuse_conn_info *conn, struct fuse_config *cfg)
 	cfg->use_ino = 1;
 
 	return NULL;
-}
-
-static int lklfuse_admin(const char *path, unsigned int cmd, void *arg,
-			 struct fuse_file_info *fi, unsigned int flags, void *data)
-{
-	(void)path;
-	(void)arg;
-	if (!fi || (flags & FUSE_IOCTL_COMPAT))
-		return -ENOTTY;
-	int fd = (flags & FUSE_IOCTL_DIR)
-		? ((struct lklfuse_dir *)(uintptr_t)fi->fh)->fd : (int)fi->fh;
-	const struct fuse_context *ctx = fuse_get_context();
-	return admin_identify(cmd, data, fd, ctx->uid, ctx->pid);
 }
 
 const struct fuse_operations lklfuse_ops = {
@@ -674,11 +715,9 @@ const struct fuse_operations lklfuse_ops = {
 	.releasedir = lklfuse_releasedir,
 	.fsyncdir = lklfuse_fsyncdir,
 	.access = lklfuse_access,
-	.create = lklfuse_create,
 	/* .lock, */
 	.utimens = lklfuse_utimens,
 	/* .bmap, */
-	.ioctl = lklfuse_admin,
 	/* .poll, */
 	/* .write_buf, (SG io) */
 	/* .read_buf, (SG io) */
@@ -840,9 +879,11 @@ static int start_lkl(void)
 		ret = lkl_mount_dev(lklfuse.disk_id, lklfuse.part, lklfuse.type,
 				    mount_flags | LKL_MS_RDONLY,
 				    remaining_mopts, lklfuse.guest_mount, sizeof(lklfuse.guest_mount));
-		if (!ret)
+		if (!ret) {
+			mount_flags |= LKL_MS_RDONLY;
 			fprintf(stderr,
 				"device write-protected, mounted read-only\n");
+		}
 	}
 
 	if (ret) {
@@ -856,7 +897,22 @@ static int start_lkl(void)
 		struct mntent opts = { .mnt_opts = remaining_mopts };
 		ret = members_mounted(lklfuse.guest_mount, hasmntopt(&opts, "degraded") != NULL);
 		if (ret < 0) goto out_umount;
+		if (!(mount_flags & LKL_MS_RDONLY) && lklfuse.mb > 0)
+			lklfuse.dir_sync_threshold = (uint64_t)lklfuse.mb * 256;
 		admin_open_sysfs();
+		if (lklfuse.guest_readahead_kb) {
+			int kb = lklfuse.guest_readahead_kb;
+			int err = readahead_guest_btrfs(kb);
+			if (err)
+				fprintf(stderr, "cannot verify LKL Btrfs read-ahead: %s\n", lkl_strerror(err));
+			else
+				fprintf(stderr, "LKL Btrfs read-ahead: %d KiB\n", kb);
+		}
+	}
+	ret = inode_prepare();
+	if (ret < 0) {
+		fprintf(stderr, "cannot prepare guest inode handles: %s\n", lkl_strerror(ret));
+		goto out_umount;
 	}
 	ret = lkl_sys_chroot(lklfuse.guest_mount);
 	if (ret) {
@@ -865,9 +921,12 @@ static int start_lkl(void)
 		goto out_umount;
 	}
 
+	ret = inode_start();
+	if (ret < 0) goto out_umount;
 	return 0;
 
 out_umount:
+	inode_stop();
 	if (!strcmp(lklfuse.type, "btrfs"))
 		members_unmount(lklfuse.guest_mount);
 	else
@@ -883,6 +942,7 @@ out:
 static int stop_lkl(void)
 {
 	int ret;
+	inode_stop();
 
 	if (!strcmp(lklfuse.type, "btrfs")) {
 		ret = members_unmount(lklfuse.guest_mount);
@@ -948,7 +1008,7 @@ int main(int argc, char **argv)
 {
 	struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
 	struct fuse_cmdline_opts cli_opts;
-	struct fuse *fuse;
+	struct fuse_session *session;
 	struct stat st;
 	int ret, lockfd = -1, notify_fd = -1;
 
@@ -963,8 +1023,8 @@ int main(int argc, char **argv)
 	/* Keep libfuse's default open-time data invalidation. Administrative
 	 * same-size writes can preserve mtime within one guest clock tick, so
 	 * auto_cache cannot reliably detect them. */
-	if (lklfuse.readahead_kb < 0 || lklfuse.readahead_kb > 16384) {
-		fprintf(stderr, "readahead_kb must be between 0 and 16384\n");
+	if (lklfuse.cache_reads != 0 && lklfuse.cache_reads != 1) {
+		fprintf(stderr, "cache_reads must be 0 or 1\n");
 		return 1;
 	}
 
@@ -972,6 +1032,11 @@ int main(int argc, char **argv)
 		fprintf(stderr, "no file or filesystem type specified\n");
 		return 1;
 	}
+
+	/* Three 1 MiB requests keep sequential Btrfs reads in flight without
+	 * changing explicit windows, including the host-default opt-out. */
+	if (lklfuse.readahead_kb < 0)
+		lklfuse.readahead_kb = !strcmp(lklfuse.type, "btrfs") ? 3072 : 2048;
 
 	if (lklfuse.lock) {
 		lockfd = open(lklfuse.lock, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
@@ -1002,17 +1067,17 @@ int main(int argc, char **argv)
 	ret = members_open(lklfuse.file, lklfuse.part, lklfuse.ro, lklfuse.type);
 	if (ret < 0) goto out_members;
 
-	fuse = fuse_new(&args, &lklfuse_ops, sizeof(lklfuse_ops), NULL);
-	if (!fuse) {
+	session = inode_session_new(&args, &lklfuse_ops);
+	if (!session) {
 		ret = -1;
 		goto out_members;
 	}
 
-	ret = fuse_set_signal_handlers(fuse_get_session(fuse));
+	ret = fuse_set_signal_handlers(session);
 	if (ret < 0)
 		goto out_fuse_destroy;
 
-	ret = fuse_mount(fuse, cli_opts.mountpoint);
+	ret = fuse_session_mount(session, cli_opts.mountpoint);
 	if (ret < 0)
 		goto out_remove_signals;
 	if (lklfuse.readahead_kb) {
@@ -1025,6 +1090,9 @@ int main(int argc, char **argv)
 	fuse_opt_free_args(&args);
 
 	ret = background_start(cli_opts.foreground, &notify_fd);
+	if (ret < 0) goto out_fuse_unmount;
+	if (lklfuse.cache_reads || !strcmp(lklfuse.type, "btrfs"))
+		ret = cache_start(session, lklfuse.cache_reads);
 	if (ret < 0) goto out_fuse_unmount;
 	ret = lkl_init(&lkl_host_ops);
 	if (ret < 0) goto out_fuse_unmount;
@@ -1050,9 +1118,11 @@ int main(int argc, char **argv)
 	ret = background_ready(notify_fd);
 	if (!ret) {
 		if (notify_fd >= 0) { close(notify_fd); notify_fd = -1; }
-		ret = fuse_loop(fuse);
+		ret = fuse_session_loop(session);
 	}
-	fuse_unmount(fuse);
+	cache_loop_done();
+	fuse_session_unmount(session);
+	cache_unmounted();
 	admin_stop();
 	int unmount_result = stop_lkl();
 	if (!ret)
@@ -1065,12 +1135,13 @@ out_stop:
 out_lkl:
 	lkl_cleanup();
 out_fuse_unmount:
-	fuse_unmount(fuse);
+	fuse_session_unmount(session);
 out_remove_signals:
-	fuse_remove_signal_handlers(fuse_get_session(fuse));
+	fuse_remove_signal_handlers(session);
 
 out_fuse_destroy:
-	fuse_destroy(fuse);
+	fuse_session_destroy(session);
+	cache_stop();
 	free(lklfuse.spare_dir_buf);
 
 out_members:

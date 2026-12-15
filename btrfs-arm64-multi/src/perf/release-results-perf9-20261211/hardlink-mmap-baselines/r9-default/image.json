@@ -1,0 +1,11 @@
+{
+  "image": "/dev/.userspace-release-qd1snx0j/disk.img",
+  "mount": "/dev/userspace-release-mount-7wv4lpjx/mount",
+  "size_MiB": 256,
+  "preallocated": false,
+  "host_reserve_MiB": 0,
+  "options": "",
+  "memory_MiB": 256,
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "bundle": "/workspace/btrfs-fuse-android/dist/perf9/btrfs-arm64-perf"
+}

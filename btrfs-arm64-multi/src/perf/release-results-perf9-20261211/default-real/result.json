@@ -1,0 +1,28 @@
+{
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "options": "",
+  "requested_seconds": 3600.0,
+  "immutable_files": 1024,
+  "worker_period_s": 0.2,
+  "host_before": {
+    "loadavg": "6.78 8.53 8.26 3/11211 20109",
+    "memory_pressure": "some avg10=0.00 avg60=0.55 avg300=2.42 total=382883115\nfull avg10=0.00 avg60=0.48 avg300=2.13 total=339210357",
+    "battery_capacity": "54",
+    "battery_status": "Discharging",
+    "battery_temp": "338"
+  },
+  "started_utc": "2026-12-11T19:59:28Z",
+  "status": "failed",
+  "checks": [
+    "initial_tree_synced"
+  ],
+  "error": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-soak.py\", line 182, in main\n    disk.guard()\n    ~~~~~~~~~~^^\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release_common.py\", line 175, in guard\n    raise RuntimeError('host free-space reserve reached')\nRuntimeError: host free-space reserve reached\n",
+  "host_after": {
+    "loadavg": "5.67 7.80 8.03 3/11133 5933",
+    "memory_pressure": "some avg10=0.59 avg60=0.54 avg300=1.92 total=383446217\nfull avg10=0.49 avg60=0.45 avg300=1.69 total=339726071",
+    "battery_capacity": "54",
+    "battery_status": "Discharging",
+    "battery_temp": "336"
+  },
+  "elapsed_total_s": 83.13845403100277
+}

@@ -1,0 +1,41 @@
+{
+  "upstream_version": "6.14",
+  "source_url": "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v6.14.tar.xz",
+  "source_sha256": "df5ab804fcb36e291c42ad8361f801ad1e10241b43bd304fe50ce3df9e7e3da1",
+  "patch_sha256": "9ccef3926c93b6d831eabcdafa62fda6684dd679ca6aac38c5924bec75b692ae",
+  "feature_header_sha256": "0bc17f6e4ade373ba2443365b4ed72225ff7386bb484a76712c8173879a24d5b",
+  "binary_sha256": "80b33c27d5cac63280dc0809c3b259c535bdaa2a3d64b3dad925f4f814b0138b",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "configure": [
+    "--disable-documentation",
+    "--disable-python",
+    "--disable-convert"
+  ],
+  "features": [
+    "lzo",
+    "zstd",
+    "libudev",
+    "builtin crypto",
+    "fsverity",
+    "zoned"
+  ],
+  "make": [
+    "make",
+    "-j4",
+    "btrfs",
+    "EXTRA_CFLAGS=-I/dev/fusebtrfs-followup/deps/root/usr/include",
+    "LDFLAGS=-L/dev/fusebtrfs-followup/deps/root/usr/lib/aarch64-linux-gnu -L/dev/fusebtrfs-followup/bundle/lib -Wl,-rpath-link,/dev/fusebtrfs-followup/bundle/lib"
+  ],
+  "runtime_rpath": false,
+  "runtime_libraries": "existing matched bundle libraries",
+  "development_packages": {
+    "libudev-dev_257.13-1~deb13u1_arm64.deb": "4f63c79e9eec01eadf4a450d8ef12e327b82cf49f5106abc9ac39a3353f04314",
+    "liblzo2-dev_2.10-3+b1_arm64.deb": "d995ee17d113d2fb72c9039c9dfda250135ce58119c27a384295f1bf0623e0d1"
+  },
+  "patched_sources": {
+    "cmds/device.c": "aabfa3e1ef595ec389744d6ed82a85c8768ab3d14fbe049b57dfa40da5a2e36a",
+    "cmds/scrub.c": "06e34ceaf15f5067ae9d5a56074bfebf5067270ed939eb2ad88b34c794eec010",
+    "cmds/send.c": "e9b7ee6e17f06c670e49665609536c8437665fa769a69b40afbbb1307962ac00",
+    "cmds/filesystem.c": "9b31028025c348c8c8aebbbe068d154ae035c20eeac2c6c96d7002ecc89f1a4f"
+  }
+}

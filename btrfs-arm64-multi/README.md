@@ -2,6 +2,8 @@
 
 这个包让缺少 Btrfs 内核驱动的 Android 通过 FUSE 读写原始 Btrfs 分区。随包的 Linux 6.6 Btrfs 代码在用户态运行，文件、子卷、快照和成员关系都保存在标准 Btrfs 卷中。Android 挂载一个目录就能看到整个卷。
 
+当前实验发行版为 r26，包含累积一致性修复，并减少硬链接创建后的路径解析。下载与验证范围见 [r26 发行说明](PERF26-RELEASE.md)。r25 在成功管理同步后省去重复的额外同步，保留并发新增操作。详见 [管理同步](PERF25-MANAGEMENT-SYNC.md)。r24 缓解低内存下批量创建文件后的目录同步停滞。详见 [目录同步](PERF24-DIR-SYNC.md)。r23 将文件标志修改的刷新范围缩到目标 inode。详见 [文件标志](PERF23-FLAGS.md)。r22 减少按 ID 删除子卷时的无关缓存刷新。详见 [按 ID 删除](PERF22-ID.md)。r21 修复删除后仍可访问旧路径的问题，并减少按名称删除时的刷新。详见 [删除与同名重建](PERF21-DELETE.md)。r20 优化空子卷创建，修复开启 negative_timeout 后新名称不可见的问题。详见 [子卷与快照测试](PERF20-SUBVOL.md)。沿用 r18 的 1 MiB LKL Btrfs 预读，guest_readahead_kb=0 保留原策略。详见 [短读对照和限制](PERF18-GUEST-READ.md)。宿主 FUSE 默认预读沿用 3 MiB。实测与恢复旧窗口的方法见 [PERF16-READ.md](PERF16-READ.md)，构建与使用见 [PERFORMANCE.md](PERFORMANCE.md)。解压 `btrfs-arm64-perf-20261215-r26.tar.gz` 后，请使用 `btrfs-arm64-perf/` 中配套的驱动、管理库和 CLI。读缓存保留仍默认关闭。下面保留原始工具包的通用用法。
+
 ## 650 多 GB 主分区与若干 64 GB 小分区
 
 可以先让大分区独立运行 Btrfs。日后退役哪个小分区，就把那个分区单独加入，两者在分区表上无需相邻。数据配置用 `single` 可以利用大小不同的成员。每个数据块保存一份，大文件可以跨成员。任一成员丢失都可能影响整个卷。分区同处一颗 UFS 时，即使采用镜像，它们也共用同一硬件故障点。

@@ -1,0 +1,120 @@
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-vo5ovplv/disk.img
+UUID: 6947375a-0e76-4b0a-8a96-46739c6099d7
+found 2670592 bytes used, no error found
+total csum bytes: 2432
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 165118
+file data blocks allocated: 4587520
+ referenced 4587520
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-vo5ovplv/disk.img
+UUID: 6947375a-0e76-4b0a-8a96-46739c6099d7
+found 3325952 bytes used, no error found
+total csum bytes: 3072
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 161538
+file data blocks allocated: 5242880
+ referenced 5242880
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-vo5ovplv/disk.img
+UUID: 6947375a-0e76-4b0a-8a96-46739c6099d7
+found 3719168 bytes used, no error found
+total csum bytes: 3456
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 159266
+file data blocks allocated: 5636096
+ referenced 5636096
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-vo5ovplv/disk.img
+UUID: 6947375a-0e76-4b0a-8a96-46739c6099d7
+found 4374528 bytes used, no error found
+total csum bytes: 4096
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 155686
+file data blocks allocated: 6291456
+ referenced 6291456
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-vo5ovplv/disk.img
+UUID: 6947375a-0e76-4b0a-8a96-46739c6099d7
+found 4767744 bytes used, no error found
+total csum bytes: 4480
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 153414
+file data blocks allocated: 6684672
+ referenced 6684672
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-vo5ovplv/disk.img
+UUID: 6947375a-0e76-4b0a-8a96-46739c6099d7
+found 5439488 bytes used, no error found
+total csum bytes: 5120
+total tree bytes: 196608
+total fs tree bytes: 81920
+total extent tree bytes: 16384
+btree space waste bytes: 166012
+file data blocks allocated: 7340032
+ referenced 7340032
+

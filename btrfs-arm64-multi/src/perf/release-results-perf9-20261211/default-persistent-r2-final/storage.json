@@ -1,0 +1,9 @@
+{
+  "image": "/proc/22138/root/data/nd/.userspace-release-biuj4m1a/disk.img",
+  "backing_storage": "Existing userspace r2 /data/nd on /dev/block/sda20; disposable image only",
+  "parent_driver_pid": 22138,
+  "parent_driver_cmdline": "/data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/lib/ld-linux-aarch64.so.1 --inhibit-cache --library-path /data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/lib /data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/libexec/lklfuse /dev/block/sda20 /data/nd -s -o type=btrfs,mb=512 ",
+  "nested_FUSE": true,
+  "raw_partition_benchmark": false,
+  "parent_driver_changed": false
+}

@@ -1,0 +1,2684 @@
+{
+  "version": "0.3-perf25-20261215",
+  "ready_for_release": false,
+  "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+  "control_sha256": "6d10be1f67baf40a7d172b17c7f6026d09761917e4662d54dab0ab2007c36dbb",
+  "cli_sha256": "80b33c27d5cac63280dc0809c3b259c535bdaa2a3d64b3dad925f4f814b0138b",
+  "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+  "r24_driver_sha256": "4785f8504fb64ea2b4b08fa538199b9c1d1c397975b54a5c5501d5ef6ee37091",
+  "directory_sync_cost": {
+    "old": [
+      {
+        "driver_sha256": "4785f8504fb64ea2b4b08fa538199b9c1d1c397975b54a5c5501d5ef6ee37091",
+        "options": "cache_reads=1",
+        "host": {
+          "loadavg": "3.24 3.66 4.46 1/10349 17177",
+          "memory_pressure": "some avg10=0.36 avg60=0.63 avg300=0.93 total=177399529\nfull avg10=0.36 avg60=0.60 avg300=0.85 total=157905921",
+          "battery_capacity": "66",
+          "battery_status": "Discharging",
+          "battery_temp": "230"
+        },
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pins": 16384,
+        "memory_MiB": 64,
+        "status": "passed",
+        "remount_and_offline": true,
+        "samples": [
+          {
+            "management_sync_ns": 6261250,
+            "directory_sync_ns": 207500,
+            "total_ns": 6468750
+          },
+          {
+            "management_sync_ns": 22535938,
+            "directory_sync_ns": 649687,
+            "total_ns": 23185625
+          },
+          {
+            "management_sync_ns": 23362968,
+            "directory_sync_ns": 912969,
+            "total_ns": 24275937
+          },
+          {
+            "management_sync_ns": 6240313,
+            "directory_sync_ns": 233229,
+            "total_ns": 6473542
+          },
+          {
+            "management_sync_ns": 21498438,
+            "directory_sync_ns": 610312,
+            "total_ns": 22108750
+          }
+        ],
+        "directory_median_ms": 0.610312
+      },
+      {
+        "driver_sha256": "4785f8504fb64ea2b4b08fa538199b9c1d1c397975b54a5c5501d5ef6ee37091",
+        "options": "cache_reads=1",
+        "host": {
+          "loadavg": "3.30 3.65 4.44 1/10334 21754",
+          "memory_pressure": "some avg10=0.19 avg60=0.57 avg300=0.90 total=177572659\nfull avg10=0.19 avg60=0.55 avg300=0.82 total=158075405",
+          "battery_capacity": "66",
+          "battery_status": "Discharging",
+          "battery_temp": "231"
+        },
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pins": 16384,
+        "memory_MiB": 64,
+        "status": "passed",
+        "remount_and_offline": true,
+        "samples": [
+          {
+            "management_sync_ns": 8047656,
+            "directory_sync_ns": 184635,
+            "total_ns": 8232291
+          },
+          {
+            "management_sync_ns": 6900937,
+            "directory_sync_ns": 202865,
+            "total_ns": 7103802
+          },
+          {
+            "management_sync_ns": 7113958,
+            "directory_sync_ns": 257031,
+            "total_ns": 7370989
+          },
+          {
+            "management_sync_ns": 5833073,
+            "directory_sync_ns": 119271,
+            "total_ns": 5952344
+          },
+          {
+            "management_sync_ns": 26497500,
+            "directory_sync_ns": 907604,
+            "total_ns": 27405104
+          }
+        ],
+        "directory_median_ms": 0.202865
+      },
+      {
+        "driver_sha256": "4785f8504fb64ea2b4b08fa538199b9c1d1c397975b54a5c5501d5ef6ee37091",
+        "options": "cache_reads=1",
+        "host": {
+          "loadavg": "3.19 3.62 4.43 5/10326 23955",
+          "memory_pressure": "some avg10=0.08 avg60=0.50 avg300=0.87 total=177572830\nfull avg10=0.08 avg60=0.48 avg300=0.80 total=158075576",
+          "battery_capacity": "66",
+          "battery_status": "Discharging",
+          "battery_temp": "231"
+        },
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pins": 16384,
+        "memory_MiB": 64,
+        "status": "passed",
+        "remount_and_offline": true,
+        "samples": [
+          {
+            "management_sync_ns": 7196354,
+            "directory_sync_ns": 236458,
+            "total_ns": 7432812
+          },
+          {
+            "management_sync_ns": 20617500,
+            "directory_sync_ns": 491250,
+            "total_ns": 21108750
+          },
+          {
+            "management_sync_ns": 22696407,
+            "directory_sync_ns": 646197,
+            "total_ns": 23342604
+          },
+          {
+            "management_sync_ns": 15848594,
+            "directory_sync_ns": 533594,
+            "total_ns": 16382188
+          },
+          {
+            "management_sync_ns": 10196250,
+            "directory_sync_ns": 346093,
+            "total_ns": 10542343
+          }
+        ],
+        "directory_median_ms": 0.49125
+      }
+    ],
+    "new": [
+      {
+        "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+        "options": "cache_reads=1",
+        "host": {
+          "loadavg": "3.30 3.67 4.46 1/10347 18274",
+          "memory_pressure": "some avg10=0.80 avg60=0.72 avg300=0.94 total=177536758\nfull avg10=0.80 avg60=0.70 avg300=0.86 total=158040507",
+          "battery_capacity": "66",
+          "battery_status": "Discharging",
+          "battery_temp": "230"
+        },
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pins": 16384,
+        "memory_MiB": 64,
+        "status": "passed",
+        "remount_and_offline": true,
+        "samples": [
+          {
+            "management_sync_ns": 29053334,
+            "directory_sync_ns": 186718,
+            "total_ns": 29240052
+          },
+          {
+            "management_sync_ns": 7416458,
+            "directory_sync_ns": 209323,
+            "total_ns": 7625781
+          },
+          {
+            "management_sync_ns": 6042031,
+            "directory_sync_ns": 112552,
+            "total_ns": 6154583
+          },
+          {
+            "management_sync_ns": 6157084,
+            "directory_sync_ns": 151354,
+            "total_ns": 6308438
+          },
+          {
+            "management_sync_ns": 6644427,
+            "directory_sync_ns": 130156,
+            "total_ns": 6774583
+          }
+        ],
+        "directory_median_ms": 0.151354
+      },
+      {
+        "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+        "options": "cache_reads=1",
+        "host": {
+          "loadavg": "3.35 3.67 4.46 1/10331 20315",
+          "memory_pressure": "some avg10=0.36 avg60=0.63 avg300=0.91 total=177561657\nfull avg10=0.36 avg60=0.61 avg300=0.84 total=158065116",
+          "battery_capacity": "66",
+          "battery_status": "Discharging",
+          "battery_temp": "231"
+        },
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pins": 16384,
+        "memory_MiB": 64,
+        "status": "passed",
+        "remount_and_offline": true,
+        "samples": [
+          {
+            "management_sync_ns": 5785781,
+            "directory_sync_ns": 49583,
+            "total_ns": 5835364
+          },
+          {
+            "management_sync_ns": 6261875,
+            "directory_sync_ns": 143646,
+            "total_ns": 6405521
+          },
+          {
+            "management_sync_ns": 25182864,
+            "directory_sync_ns": 509531,
+            "total_ns": 25692395
+          },
+          {
+            "management_sync_ns": 27946667,
+            "directory_sync_ns": 419427,
+            "total_ns": 28366094
+          },
+          {
+            "management_sync_ns": 26616198,
+            "directory_sync_ns": 364375,
+            "total_ns": 26980573
+          }
+        ],
+        "directory_median_ms": 0.364375
+      },
+      {
+        "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+        "options": "cache_reads=1",
+        "host": {
+          "loadavg": "3.32 3.63 4.42 1/10331 26353",
+          "memory_pressure": "some avg10=0.03 avg60=0.43 avg300=0.85 total=177585138\nfull avg10=0.03 avg60=0.42 avg300=0.77 total=158087410",
+          "battery_capacity": "66",
+          "battery_status": "Discharging",
+          "battery_temp": "232"
+        },
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pins": 16384,
+        "memory_MiB": 64,
+        "status": "passed",
+        "remount_and_offline": true,
+        "samples": [
+          {
+            "management_sync_ns": 6738281,
+            "directory_sync_ns": 116355,
+            "total_ns": 6854636
+          },
+          {
+            "management_sync_ns": 12735416,
+            "directory_sync_ns": 696927,
+            "total_ns": 13432343
+          },
+          {
+            "management_sync_ns": 11168750,
+            "directory_sync_ns": 165885,
+            "total_ns": 11334635
+          },
+          {
+            "management_sync_ns": 27187239,
+            "directory_sync_ns": 525625,
+            "total_ns": 27712864
+          },
+          {
+            "management_sync_ns": 13937135,
+            "directory_sync_ns": 354532,
+            "total_ns": 14291667
+          }
+        ],
+        "directory_median_ms": 0.354532
+      }
+    ]
+  },
+  "probe": {
+    "status": "passed",
+    "driver_sha256": "498076c2be19a00aa73493c023f2db5304b9a4628a3cc40720c880c3f46d8265",
+    "production_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+    "cases": [
+      {
+        "case": "64-16383-ok",
+        "steps": [
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      },
+      {
+        "case": "64-16384-ok",
+        "steps": [
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      },
+      {
+        "case": "64-16385-ok",
+        "steps": [
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      },
+      {
+        "case": "128-16384-ok",
+        "steps": [
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      },
+      {
+        "case": "128-32768-ok",
+        "steps": [
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      },
+      {
+        "case": "64-16384-syncfs",
+        "steps": [
+          [
+            [
+              "syncfs",
+              "5",
+              "-5"
+            ]
+          ],
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      },
+      {
+        "case": "64-16384-fsync",
+        "steps": [
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fsync",
+              "5",
+              "-5"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      },
+      {
+        "case": "64-16384-fdatasync",
+        "steps": [
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fdatasync",
+              "5",
+              "-5"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fsync",
+              "7",
+              "0"
+            ]
+          ]
+        ],
+        "remount_and_offline": true
+      }
+    ]
+  },
+  "management_sync": {
+    "status": "passed",
+    "driver_sha256": "498076c2be19a00aa73493c023f2db5304b9a4628a3cc40720c880c3f46d8265",
+    "production_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+    "cases": [
+      {
+        "case": "success",
+        "steps": [
+          {
+            "result": 0,
+            "errno": 0
+          },
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ]
+        ],
+        "files": 1023,
+        "remount_and_offline": true
+      },
+      {
+        "case": "failure",
+        "steps": [
+          {
+            "result": -1,
+            "errno": 5
+          },
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ]
+        ],
+        "files": 1023,
+        "remount_and_offline": true
+      },
+      {
+        "case": "concurrent",
+        "steps": [
+          {
+            "result": 0,
+            "errno": 0
+          },
+          [
+            [
+              "syncfs",
+              "5",
+              "0"
+            ],
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ]
+        ],
+        "files": 2047,
+        "remount_and_offline": true
+      },
+      {
+        "case": "reverse",
+        "steps": [
+          {
+            "result": 0,
+            "errno": 0
+          },
+          {
+            "result": 0,
+            "errno": 0
+          },
+          [
+            [
+              "fsync",
+              "5",
+              "0"
+            ]
+          ],
+          [
+            [
+              "fdatasync",
+              "5",
+              "0"
+            ]
+          ]
+        ],
+        "files": 2047,
+        "remount_and_offline": true
+      }
+    ]
+  },
+  "traces": {
+    "flags-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0",
+      "pins": 128,
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 3/10498 9617",
+        "memory_pressure": "some avg10=1.71 avg60=1.85 avg300=1.49 total=182000195\nfull avg10=1.38 avg60=1.71 avg300=1.40 total=162305161",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 24,
+      "entry_notices": 0,
+      "hot_reads": 12,
+      "target_writes": 1,
+      "unrelated_writes": 0,
+      "renamed_during_flush": true,
+      "dirty_alias": true,
+      "directory_flags": 64,
+      "readonly_errno": 30,
+      "status": "passed",
+      "remount_and_offline": true,
+      "samples_ns": [
+        399740,
+        276928,
+        249948,
+        234323,
+        227604,
+        212344,
+        225469,
+        223073,
+        226511,
+        222396,
+        284375,
+        268073
+      ],
+      "median_ms": 0.2309635
+    },
+    "delete-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0",
+      "pins": 128,
+      "debug": true,
+      "by_id": false,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 3/10498 9879",
+        "memory_pressure": "some avg10=1.71 avg60=1.85 avg300=1.49 total=182010038\nfull avg10=1.38 avg60=1.71 avg300=1.40 total=162314425",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 48,
+      "entry_notices": 12,
+      "hot_reads": 12,
+      "concurrent_checks": 96,
+      "recreated": 24,
+      "status": "passed",
+      "stale": [],
+      "remount_and_offline": true,
+      "samples_ns": [
+        375156,
+        346771,
+        445938,
+        362136,
+        344687,
+        338437,
+        339011,
+        392188,
+        598646,
+        591198,
+        725469,
+        659531
+      ],
+      "median_ms": 0.383672
+    },
+    "concurrent-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0,negative_timeout=60",
+      "pins": 128,
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 1/10498 8952",
+        "memory_pressure": "some avg10=1.71 avg60=1.85 avg300=1.49 total=181992598\nfull avg10=1.38 avg60=1.71 avg300=1.40 total=162298286",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 24,
+      "entry_notices": 12,
+      "hot_reads": 12,
+      "concurrent_checks": 128,
+      "status": "passed",
+      "missing": [],
+      "remount_and_offline": true,
+      "samples_ns": [
+        699062,
+        527032,
+        542188,
+        413177,
+        428646,
+        395625,
+        530000,
+        469218,
+        593698,
+        571094,
+        458281,
+        524532
+      ],
+      "median_ms": 0.525782
+    },
+    "strict-negative-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0,negative_timeout=60,entry_timeout=0,attr_timeout=0",
+      "pins": 128,
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 1/10498 7781",
+        "memory_pressure": "some avg10=1.87 avg60=1.88 avg300=1.50 total=181986621\nfull avg10=1.46 avg60=1.73 avg300=1.40 total=162293304",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 24,
+      "entry_notices": 12,
+      "hot_reads": 12,
+      "status": "passed",
+      "missing": [],
+      "remount_and_offline": true,
+      "samples_ns": [
+        616146,
+        417708,
+        361459,
+        333489,
+        387344,
+        318907,
+        338281,
+        344010,
+        327500,
+        444063,
+        483334,
+        388281
+      ],
+      "median_ms": 0.3744015
+    },
+    "namespace-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0",
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 1/10497 7407",
+        "memory_pressure": "some avg10=1.87 avg60=1.88 avg300=1.50 total=181986373\nfull avg10=1.46 avg60=1.73 avg300=1.40 total=162293056",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "batch": 8,
+      "samples_ns": [
+        5245156,
+        8111615,
+        9188281
+      ],
+      "cycle_us": 1013.951875,
+      "hot_reads": 24,
+      "status": "passed",
+      "remount_and_offline": true,
+      "hot_bytes": 6291456
+    },
+    "flags-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1",
+      "pins": 128,
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 2/10498 10287",
+        "memory_pressure": "some avg10=1.71 avg60=1.85 avg300=1.49 total=182011055\nfull avg10=1.38 avg60=1.71 avg300=1.40 total=162315217",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 24,
+      "entry_notices": 0,
+      "hot_reads": 0,
+      "target_writes": 1,
+      "unrelated_writes": 0,
+      "renamed_during_flush": true,
+      "dirty_alias": true,
+      "directory_flags": 64,
+      "readonly_errno": 30,
+      "status": "passed",
+      "remount_and_offline": true,
+      "samples_ns": [
+        268750,
+        176250,
+        172188,
+        160416,
+        192813,
+        154531,
+        157813,
+        158906,
+        163593,
+        154323,
+        152917,
+        152917
+      ],
+      "median_ms": 0.159661
+    },
+    "delete-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1",
+      "pins": 128,
+      "debug": true,
+      "by_id": false,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 2/10498 10558",
+        "memory_pressure": "some avg10=1.71 avg60=1.85 avg300=1.49 total=182012016\nfull avg10=1.38 avg60=1.71 avg300=1.40 total=162316071",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 48,
+      "entry_notices": 12,
+      "hot_reads": 0,
+      "concurrent_checks": 96,
+      "recreated": 24,
+      "status": "passed",
+      "stale": [],
+      "remount_and_offline": true,
+      "samples_ns": [
+        231094,
+        229791,
+        218333,
+        214271,
+        229844,
+        206250,
+        211094,
+        234896,
+        213906,
+        214063,
+        221719,
+        210469
+      ],
+      "median_ms": 0.216302
+    },
+    "concurrent-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1,negative_timeout=60",
+      "pins": 128,
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 1/10497 9326",
+        "memory_pressure": "some avg10=1.71 avg60=1.85 avg300=1.49 total=181995497\nfull avg10=1.38 avg60=1.71 avg300=1.40 total=162300494",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 24,
+      "entry_notices": 12,
+      "hot_reads": 0,
+      "concurrent_checks": 128,
+      "status": "passed",
+      "missing": [],
+      "remount_and_offline": true,
+      "samples_ns": [
+        668750,
+        477500,
+        441770,
+        378907,
+        564063,
+        715052,
+        740156,
+        905989,
+        506979,
+        517813,
+        437083,
+        444011
+      ],
+      "median_ms": 0.512396
+    },
+    "strict-negative-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1,negative_timeout=60,entry_timeout=0,attr_timeout=0",
+      "pins": 128,
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 1/10497 8537",
+        "memory_pressure": "some avg10=1.87 avg60=1.88 avg300=1.50 total=181992569\nfull avg10=1.46 avg60=1.73 avg300=1.40 total=162298257",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "inode_notices": 24,
+      "entry_notices": 12,
+      "hot_reads": 0,
+      "status": "passed",
+      "missing": [],
+      "remount_and_offline": true,
+      "samples_ns": [
+        577760,
+        393021,
+        243854,
+        238385,
+        246719,
+        258125,
+        267552,
+        223803,
+        215781,
+        284115,
+        497552,
+        387812
+      ],
+      "median_ms": 0.2628385
+    },
+    "namespace-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1",
+      "debug": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "host": {
+        "loadavg": "6.52 4.75 4.72 1/10494 8204",
+        "memory_pressure": "some avg10=1.87 avg60=1.88 avg300=1.50 total=181989376\nfull avg10=1.46 avg60=1.73 avg300=1.40 total=162295304",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "batch": 8,
+      "samples_ns": [
+        3427292,
+        5615260,
+        3205261
+      ],
+      "cycle_us": 428.4115,
+      "hot_reads": 0,
+      "status": "passed",
+      "remount_and_offline": true,
+      "hot_bytes": 0
+    }
+  },
+  "bench": {
+    "MiB": 96,
+    "actual_readahead_KiB": 3072,
+    "create_s": 0.3010769789980259,
+    "directory_cookies_ok": true,
+    "duplicate_close_write_ok": true,
+    "durable_MiB_s": 456.7554306647687,
+    "entries": 1200,
+    "label": "perf25",
+    "list_5x_s": 0.02533802099787863,
+    "management_reflink_cache_coherence_ok": true,
+    "memory_MiB": 256,
+    "open_read_close_3x_s": 0.45077796899931855,
+    "open_read_close_driver_cpu_s": 0.21999999999999997,
+    "open_write_close_3x_s": 2.3312460410015774,
+    "open_write_close_driver_cpu_s": 0.8200000000000001,
+    "options": "",
+    "readahead_KiB": null,
+    "remount_read_MiB_s": 517.172441563672,
+    "remount_sha256_ok": true,
+    "reopen_cache_coherence_ok": true,
+    "reopen_driver_cpu_s": 0.13,
+    "reopen_read_MiB_s": 1118.0262153976812,
+    "small_writes_survived_unmount": true,
+    "stat_5x_s": 0.050938436997967074,
+    "unsynced_metadata_survived_unmount": true,
+    "warm_read_MiB_s": 1313.80587173894,
+    "write_fsync_s": 0.21017812499849242,
+    "write_s": 0.19675781199839548
+  },
+  "tests": {
+    "options": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "invalid": [
+        "",
+        "-1",
+        "16385",
+        "4096x",
+        "4294967296",
+        "9999999999999999999999"
+      ],
+      "guest_kib": {
+        "default": 1024,
+        "readahead_kb=0": 1024,
+        "readahead_kb=2048": 1024,
+        "readahead_kb=16384": 1024,
+        "readahead_kb=2048,readahead_kb=4096": 1024,
+        "guest_readahead_kb=0": 0,
+        "guest_readahead_kb=4": 4,
+        "guest_readahead_kb=4096,readahead_kb=2048": 4096,
+        "guest_readahead_kb=16384": 16384,
+        "guest_readahead_kb=4,guest_readahead_kb=512": 512
+      },
+      "invalid_guest": [
+        "",
+        "-1",
+        "16385",
+        "4096x",
+        "4294967296",
+        "9999999999999999999999",
+        "1",
+        "4095",
+        "+4",
+        "0x10",
+        "16388"
+      ],
+      "windows_kib": {
+        "default": 3072,
+        "readahead_kb=0": 128,
+        "readahead_kb=2048": 2048,
+        "readahead_kb=16384": 16384,
+        "readahead_kb=2048,readahead_kb=4096": 4096,
+        "guest_readahead_kb=0": 3072,
+        "guest_readahead_kb=4": 3072,
+        "guest_readahead_kb=4096,readahead_kb=2048": 2048,
+        "guest_readahead_kb=16384": 3072,
+        "guest_readahead_kb=4,guest_readahead_kb=512": 3072
+      },
+      "status": "passed"
+    },
+    "mount": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "private_mount_namespace": true,
+      "writable_mtab": true,
+      "utab_present": true,
+      "status": "passed",
+      "bookkeeping_files_unchanged": true,
+      "mount_unmount_remount_and_offline_checksums": true
+    },
+    "pressure-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 11.9383581209986,
+          "created": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:40Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 75596,
+            "VmRSS_KiB": 75596,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:43Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49357,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 75632,
+            "VmRSS_KiB": 75632,
+            "VmSwap_KiB": 0
+          },
+          "directory_sync_ns": 42895105,
+          "deleted_with_32_live_mmaps": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:45Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 295,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 18404,
+            "VmHWM_KiB": 75632,
+            "VmRSS_KiB": 75632,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:45Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 18404,
+            "VmHWM_KiB": 75632,
+            "VmRSS_KiB": 75632,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 11.988525307999225,
+          "created": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:51Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 34918,
+            "VmHWM_KiB": 75388,
+            "VmRSS_KiB": 73312,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:55Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49357,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 34918,
+            "VmHWM_KiB": 75388,
+            "VmRSS_KiB": 71592,
+            "VmSwap_KiB": 0
+          },
+          "directory_sync_ns": 27300156,
+          "deleted_with_32_live_mmaps": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:57Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 327,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 44091,
+            "VmHWM_KiB": 75388,
+            "VmRSS_KiB": 71592,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 10624,
+            "utc": "2026-12-15T10:13:57Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 44091,
+            "VmHWM_KiB": 75388,
+            "VmRSS_KiB": 71592,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=0",
+      "global_cache_drop": false,
+      "hold_lookup_references": true,
+      "status": "passed",
+      "baseline": {
+        "pid": 10624,
+        "utc": "2026-12-15T10:13:33Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 20776,
+        "VmRSS_KiB": 20776,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "pressure-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 12.745194162002008,
+          "created": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:04Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77564,
+            "VmRSS_KiB": 77564,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:08Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49357,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77472,
+            "VmRSS_KiB": 77472,
+            "VmSwap_KiB": 0
+          },
+          "directory_sync_ns": 31023438,
+          "deleted_with_32_live_mmaps": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:10Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 296,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77472,
+            "VmRSS_KiB": 77472,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:10Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77472,
+            "VmRSS_KiB": 77472,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 13.173463016002643,
+          "created": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:17Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 77536,
+            "VmRSS_KiB": 77536,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:22Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 77536,
+            "VmRSS_KiB": 77536,
+            "VmSwap_KiB": 0
+          },
+          "directory_sync_ns": 33586407,
+          "deleted_with_32_live_mmaps": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:23Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 77536,
+            "VmRSS_KiB": 77536,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 17058,
+            "utc": "2026-12-15T10:14:23Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 77536,
+            "VmRSS_KiB": 77536,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=1",
+      "global_cache_drop": false,
+      "hold_lookup_references": true,
+      "status": "passed",
+      "baseline": {
+        "pid": 17058,
+        "utc": "2026-12-15T10:13:57Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 22904,
+        "VmRSS_KiB": 22904,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "protocol": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "",
+      "memory_mib": 256,
+      "mib": 96,
+      "debug": true,
+      "host": {
+        "loadavg": "6.57 4.73 4.71 5/10493 6532",
+        "memory_pressure": "some avg10=1.18 avg60=1.77 avg300=1.47 total=181960157\nfull avg10=0.90 avg60=1.66 avg300=1.39 total=162268639",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fsync_mib_s": 321.2040750769606,
+      "sequential": {
+        "window_kib": 3072,
+        "remount_mib_s": 657.9078915443469,
+        "reopen_mib_s": 844.1979394925369,
+        "requested_bytes": 201326666,
+        "memory": {
+          "VmHWM_KiB": 124316,
+          "VmRSS_KiB": 124316,
+          "VmSwap_KiB": 0
+        },
+        "read_count": 194,
+        "returned_bytes": 201326666
+      },
+      "random": {
+        "window_kib": 3072,
+        "total_ms": 93.793448,
+        "median_us": 138.1775,
+        "p95_us": 348.177,
+        "requested_bytes": 2097152,
+        "memory": {
+          "VmHWM_KiB": 26932,
+          "VmRSS_KiB": 26932,
+          "VmSwap_KiB": 0
+        },
+        "read_count": 512,
+        "returned_bytes": 2109440
+      },
+      "prefix": {
+        "window_kib": 3072,
+        "total_ms": 5.227394,
+        "median_us": 11.0415,
+        "p95_us": 2508.75,
+        "requested_bytes": 1048576,
+        "memory": {
+          "VmHWM_KiB": 29404,
+          "VmRSS_KiB": 29404,
+          "VmSwap_KiB": 0
+        },
+        "read_count": 5,
+        "returned_bytes": 3932160
+      },
+      "strided": {
+        "window_kib": 3072,
+        "total_ms": 18.595049,
+        "median_us": 157.162,
+        "p95_us": 218.438,
+        "requested_bytes": 6291456,
+        "memory": {
+          "VmHWM_KiB": 32108,
+          "VmRSS_KiB": 32108,
+          "VmSwap_KiB": 0
+        },
+        "read_count": 96,
+        "returned_bytes": 6488064
+      },
+      "status": "passed"
+    },
+    "single": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "status": "passed",
+      "requested_kib": {
+        "4": {
+          "read_count": 1,
+          "returned_bytes": 16384
+        },
+        "64": {
+          "read_count": 1,
+          "returned_bytes": 262144
+        },
+        "128": {
+          "read_count": 1,
+          "returned_bytes": 262144
+        },
+        "256": {
+          "read_count": 1,
+          "returned_bytes": 524288
+        },
+        "512": {
+          "read_count": 1,
+          "returned_bytes": 1048576
+        },
+        "1024": {
+          "read_count": 3,
+          "returned_bytes": 3145728
+        },
+        "2048": {
+          "read_count": 3,
+          "returned_bytes": 3145728
+        }
+      }
+    },
+    "strict": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "harness_sha256": "a90bbed3081c84d8b2e49028045d697bbd8be3d4431a952c0eb360f5dbf3888c",
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "files": 512,
+      "scans": 3,
+      "debug": false,
+      "options": "cache_reads=1,entry_timeout=0,attr_timeout=0",
+      "before": {
+        "loadavg": "6.42 4.64 4.68 1/10472 1009",
+        "memory_pressure": "some avg10=0.39 avg60=1.80 avg300=1.47 total=181663024\nfull avg10=0.38 avg60=1.74 avg300=1.39 total=162013155",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "phases": {
+        "create": {
+          "seconds": 0.151760313,
+          "ops_s": 3373.741064964725,
+          "operations": 512,
+          "memory": {
+            "VmHWM_KiB": 30840,
+            "VmRSS_KiB": 30840,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 257.552,
+          "p95_us": 392.5,
+          "p99_us": 595.729
+        },
+        "cold_scan_stat": {
+          "seconds": 0.054351354,
+          "ops_s": 18.398805667288435,
+          "operations": 1,
+          "memory": {
+            "VmHWM_KiB": 27132,
+            "VmRSS_KiB": 27132,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 54343.594,
+          "p95_us": 54343.594,
+          "p99_us": 54343.594
+        },
+        "scan_stat": {
+          "seconds": 0.152598333,
+          "ops_s": 19.659454602298965,
+          "operations": 3,
+          "memory": {
+            "VmHWM_KiB": 27132,
+            "VmRSS_KiB": 27132,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 51441.562,
+          "p95_us": 52165.364,
+          "p99_us": 52165.364
+        },
+        "scan_names": {
+          "seconds": 0.002877083,
+          "ops_s": 1042.7227855435524,
+          "operations": 3,
+          "memory": {
+            "VmHWM_KiB": 27132,
+            "VmRSS_KiB": 27132,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 952.343,
+          "p95_us": 1012.864,
+          "p99_us": 1012.864
+        },
+        "read": {
+          "seconds": 0.182458386,
+          "ops_s": 2806.119308761177,
+          "operations": 512,
+          "memory": {
+            "VmHWM_KiB": 29976,
+            "VmRSS_KiB": 29976,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 315.573,
+          "p95_us": 525.885,
+          "p99_us": 1005.625
+        },
+        "reopen": {
+          "seconds": 0.177790261,
+          "ops_s": 2879.797785999088,
+          "operations": 512,
+          "memory": {
+            "VmHWM_KiB": 30008,
+            "VmRSS_KiB": 30008,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 308.646,
+          "p95_us": 646.406,
+          "p99_us": 790.781
+        },
+        "copy": {
+          "seconds": 0.417029843,
+          "ops_s": 1227.7298821513837,
+          "operations": 512,
+          "memory": {
+            "VmHWM_KiB": 34136,
+            "VmRSS_KiB": 34136,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 716.458,
+          "p95_us": 1219.323,
+          "p99_us": 1503.177
+        },
+        "mixed": {
+          "seconds": 0.13875625,
+          "ops_s": 3689.923877302824,
+          "operations": 512,
+          "memory": {
+            "VmHWM_KiB": 35048,
+            "VmRSS_KiB": 35048,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 237.188,
+          "p95_us": 539.792,
+          "p99_us": 782.656
+        },
+        "unlink": {
+          "seconds": 0.128960938,
+          "ops_s": 3970.1944475620985,
+          "operations": 512,
+          "memory": {
+            "VmHWM_KiB": 35368,
+            "VmRSS_KiB": 35368,
+            "VmSwap_KiB": 0
+          },
+          "p50_us": 206.928,
+          "p95_us": 455.677,
+          "p99_us": 769.74
+        }
+      },
+      "status": "passed",
+      "after": {
+        "loadavg": "6.42 4.64 4.68 3/10474 2026",
+        "memory_pressure": "some avg10=0.32 avg60=1.74 avg300=1.46 total=181666276\nfull avg10=0.31 avg60=1.68 avg300=1.38 total=162016397",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      }
+    },
+    "pins": {
+      "status": "passed",
+      "before": {
+        "pid": 4774,
+        "utc": "2026-12-15T10:14:47Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 3,
+        "lookups": 3,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 5,
+        "last_node_id": 3,
+        "VmHWM_KiB": 25568,
+        "VmRSS_KiB": 25568,
+        "VmSwap_KiB": 0
+      },
+      "after": {
+        "pid": 4774,
+        "utc": "2026-12-15T10:14:47Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1027,
+        "lookups": 1027,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 1030,
+        "last_node_id": 1027,
+        "VmHWM_KiB": 28792,
+        "VmRSS_KiB": 28792,
+        "VmSwap_KiB": 0
+      },
+      "entries": 1024,
+      "allocated": 1024,
+      "extra_ids": 0,
+      "options": "",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "baseline": false
+    },
+    "pins-strict": {
+      "status": "passed",
+      "before": {
+        "pid": 5262,
+        "utc": "2026-12-15T10:14:48Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 3,
+        "lookups": 3,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 5,
+        "last_node_id": 3,
+        "VmHWM_KiB": 25472,
+        "VmRSS_KiB": 25472,
+        "VmSwap_KiB": 0
+      },
+      "after": {
+        "pid": 5262,
+        "utc": "2026-12-15T10:14:48Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1027,
+        "lookups": 3489,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 1030,
+        "last_node_id": 1027,
+        "VmHWM_KiB": 28716,
+        "VmRSS_KiB": 28716,
+        "VmSwap_KiB": 0
+      },
+      "entries": 1024,
+      "allocated": 1024,
+      "extra_ids": 0,
+      "options": "cache_reads=1,entry_timeout=0,attr_timeout=0",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "baseline": false
+    },
+    "unchanged": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "guest_readahead_kb=0",
+      "memory_mib": 64,
+      "mib": 96,
+      "debug": false,
+      "host": {
+        "loadavg": "6.57 4.73 4.71 8/10541 5692",
+        "memory_pressure": "some avg10=1.22 avg60=1.80 avg300=1.48 total=181864254\nfull avg10=0.88 avg60=1.68 avg300=1.39 total=162175441",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "243"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fsync_mib_s": 416.73436551256685,
+      "sequential": {
+        "window_kib": 3072,
+        "remount_mib_s": 713.2144199239414,
+        "reopen_mib_s": 626.8036245529787,
+        "requested_bytes": 201326666,
+        "memory": {
+          "VmHWM_KiB": 74416,
+          "VmRSS_KiB": 74416,
+          "VmSwap_KiB": 0
+        }
+      },
+      "random": {
+        "window_kib": 3072,
+        "total_ms": 82.720056,
+        "median_us": 122.0315,
+        "p95_us": 295.521,
+        "requested_bytes": 2097152,
+        "memory": {
+          "VmHWM_KiB": 23780,
+          "VmRSS_KiB": 23780,
+          "VmSwap_KiB": 0
+        }
+      },
+      "prefix": {
+        "window_kib": 3072,
+        "total_ms": 10.165,
+        "median_us": 9.74,
+        "p95_us": 3877.968,
+        "requested_bytes": 1048576,
+        "memory": {
+          "VmHWM_KiB": 30044,
+          "VmRSS_KiB": 30044,
+          "VmSwap_KiB": 0
+        }
+      },
+      "strided": {
+        "window_kib": 3072,
+        "total_ms": 58.742343,
+        "median_us": 169.3755,
+        "p95_us": 2378.75,
+        "requested_bytes": 6291456,
+        "memory": {
+          "VmHWM_KiB": 28476,
+          "VmRSS_KiB": 28476,
+          "VmSwap_KiB": 0
+        }
+      },
+      "status": "passed"
+    },
+    "backup-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0",
+      "host_before": {
+        "loadavg": "6.50 4.59 4.67 3/10476 26353",
+        "memory_pressure": "some avg10=0.31 avg60=2.09 avg300=1.51 total=181555952\nfull avg10=0.28 avg60=2.02 avg300=1.43 total=161911054",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "status": "passed",
+      "phases": {
+        "backup": {
+          "full_stream_bytes": 8824617,
+          "incremental_stream_bytes": 136026,
+          "full_stream_sha256": "516e7110e946b8ff344c352e9b713a25237c83d1172c3d7d0b0d5cc0bef3f6a0",
+          "incremental_stream_sha256": "796b9c6728ac1ff4b57dd1f8171b2a0f6106ff6dfc38ecb8687d1d0ab2113fd2",
+          "checks": [
+            "full_send_receive",
+            "incremental_send_receive",
+            "file_contents_modes_xattrs_symlinks_hardlinks",
+            "parent_snapshot_preserved",
+            "both_remounts_and_offline_checksums"
+          ]
+        }
+      },
+      "host_after": {
+        "loadavg": "6.50 4.59 4.67 2/10478 26980",
+        "memory_pressure": "some avg10=0.31 avg60=2.09 avg300=1.51 total=181559379\nfull avg10=0.28 avg60=2.02 avg300=1.43 total=161914313",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "elapsed_s": 1.3520599479998054
+    },
+    "stat-identity-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=0",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 1048798,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 1048798,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 1048798,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-15 10:14 a/\n-rw-r----- root/root      8192 2026-12-15 10:14 a/file\nhrw-r----- root/root         0 2026-12-15 10:14 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-15 10:14 b/\n-rw-r----- root/root      8192 2026-12-15 10:14 b/file\nhrw-r----- root/root         0 2026-12-15 10:14 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-15 10:14 snapshot/\n-rw-r--r-- root/root      8192 2026-12-15 10:14 snapshot/file\nhrw-r--r-- root/root         0 2026-12-15 10:14 snapshot/alias link to snapshot/file\n"
+    },
+    "inode-identity-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "data-container-0": {
+      "status": "passed",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "control_sha256": "6d10be1f67baf40a7d172b17c7f6026d09761917e4662d54dab0ab2007c36dbb",
+      "options": "cache_reads=0",
+      "checks": [
+        "inode_resolve_cli_and_raw_hardlinks_across_subvolumes_and_snapshot",
+        "small_buffers_and_missing_inode_preserve_guards",
+        "ino_paths_size_cap_and_u32_semantics",
+        "wire_size_mismatch_rejected_and_wire_pointer_never_dereferenced",
+        "logical_ino_v1_v2_tuples_flags_small_buffers_and_errors",
+        "null_invalid_and_partial_output_pointers_return_EFAULT_and_retry",
+        "readonly_remount_all_contents_and_offline_checksums"
+      ],
+      "guest_inode": 258,
+      "logical_address": 13631488,
+      "tree_id": 256
+    },
+    "clone-cache-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0",
+      "debug": false,
+      "host": {
+        "loadavg": "6.54 4.57 4.66 2/10464 25463",
+        "memory_pressure": "some avg10=0.47 avg60=2.24 avg300=1.53 total=181553570\nfull avg10=0.42 avg60=2.16 avg300=1.45 total=161908771",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": {
+        "held_alias": true,
+        "faulted_mapping": true,
+        "source_after_remount": true,
+        "destination_after_remount": true,
+        "alias_after_remount": true,
+        "snapshot_after_remount": true
+      },
+      "prefix": "44444444",
+      "dirty_destination": "42424242",
+      "later_write": "43434343",
+      "offline_checksums": true,
+      "status": "passed"
+    },
+    "edges-0": {
+      "status": "passed",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "remount_and_offline": true,
+      "options": "cache_reads=0",
+      "snapshots": 5,
+      "boundary_reads": true
+    },
+    "snap-0": {
+      "pins": 4096,
+      "iterations": 9,
+      "snapshots": 8,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "options": "cache_reads=0",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "host": {
+        "loadavg": "6.46 4.61 4.67 6/10522 28961",
+        "memory_pressure": "some avg10=0.71 avg60=1.99 avg300=1.50 total=181645125\nfull avg10=0.70 avg60=1.92 avg300=1.42 total=161997034",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "debug": false,
+      "before": {
+        "VmHWM_KiB": 30360,
+        "VmRSS_KiB": 30360,
+        "VmSwap_KiB": 0
+      },
+      "batch": 256,
+      "mixed_ns": [
+        68053646,
+        66309375,
+        60959739,
+        64916458,
+        96817188,
+        62151979,
+        105911510,
+        121089791,
+        83543437
+      ],
+      "pair_us": 265.8345546875,
+      "snapshot_ns": [
+        1137187,
+        1228958,
+        1171146,
+        1259531,
+        1232031,
+        1831406,
+        2020157,
+        2058750
+      ],
+      "snapshot_ms": 1.245781,
+      "after": {
+        "VmHWM_KiB": 32164,
+        "VmRSS_KiB": 32164,
+        "VmSwap_KiB": 0
+      },
+      "status": "passed",
+      "remount_and_offline": true
+    },
+    "backup-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1",
+      "host_before": {
+        "loadavg": "6.50 4.59 4.67 6/10480 27994",
+        "memory_pressure": "some avg10=0.21 avg60=1.96 avg300=1.49 total=181599139\nfull avg10=0.19 avg60=1.89 avg300=1.41 total=161953404",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "status": "passed",
+      "phases": {
+        "backup": {
+          "full_stream_bytes": 8824617,
+          "incremental_stream_bytes": 136026,
+          "full_stream_sha256": "ffcc07a3a37dbe2720b88a58250b8d5e87f9ce076fd87dadc66a5dad4f837130",
+          "incremental_stream_sha256": "43393c1df7fca05b49fdcc14fd2bff80cbaec311c070fd1102bf727892481788",
+          "checks": [
+            "full_send_receive",
+            "incremental_send_receive",
+            "file_contents_modes_xattrs_symlinks_hardlinks",
+            "parent_snapshot_preserved",
+            "both_remounts_and_offline_checksums"
+          ]
+        }
+      },
+      "host_after": {
+        "loadavg": "6.46 4.61 4.67 2/10478 28771",
+        "memory_pressure": "some avg10=0.21 avg60=1.96 avg300=1.49 total=181643518\nfull avg10=0.19 avg60=1.89 avg300=1.41 total=161996299",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "elapsed_s": 1.3520826559979469
+    },
+    "stat-identity-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=1",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 1048798,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 1048798,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 1048798,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-15 10:14 a/\n-rw-r----- root/root      8192 2026-12-15 10:14 a/file\nhrw-r----- root/root         0 2026-12-15 10:14 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-15 10:14 b/\n-rw-r----- root/root      8192 2026-12-15 10:14 b/file\nhrw-r----- root/root         0 2026-12-15 10:14 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-15 10:14 snapshot/\n-rw-r--r-- root/root      8192 2026-12-15 10:14 snapshot/file\nhrw-r--r-- root/root         0 2026-12-15 10:14 snapshot/alias link to snapshot/file\n"
+    },
+    "inode-identity-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "data-container-1": {
+      "status": "passed",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "control_sha256": "6d10be1f67baf40a7d172b17c7f6026d09761917e4662d54dab0ab2007c36dbb",
+      "options": "cache_reads=1",
+      "checks": [
+        "inode_resolve_cli_and_raw_hardlinks_across_subvolumes_and_snapshot",
+        "small_buffers_and_missing_inode_preserve_guards",
+        "ino_paths_size_cap_and_u32_semantics",
+        "wire_size_mismatch_rejected_and_wire_pointer_never_dereferenced",
+        "logical_ino_v1_v2_tuples_flags_small_buffers_and_errors",
+        "null_invalid_and_partial_output_pointers_return_EFAULT_and_retry",
+        "readonly_remount_all_contents_and_offline_checksums"
+      ],
+      "guest_inode": 258,
+      "logical_address": 13631488,
+      "tree_id": 256
+    },
+    "clone-cache-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1",
+      "debug": false,
+      "host": {
+        "loadavg": "6.50 4.59 4.67 4/10478 26981",
+        "memory_pressure": "some avg10=0.31 avg60=2.09 avg300=1.51 total=181559379\nfull avg10=0.28 avg60=2.02 avg300=1.43 total=161914313",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checks": {
+        "held_alias": true,
+        "faulted_mapping": true,
+        "source_after_remount": true,
+        "destination_after_remount": true,
+        "alias_after_remount": true,
+        "snapshot_after_remount": true
+      },
+      "prefix": "44444444",
+      "dirty_destination": "42424242",
+      "later_write": "43434343",
+      "offline_checksums": true,
+      "status": "passed"
+    },
+    "edges-1": {
+      "status": "passed",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "remount_and_offline": true,
+      "options": "cache_reads=1",
+      "snapshots": 5,
+      "boundary_reads": true
+    },
+    "snap-1": {
+      "pins": 4096,
+      "iterations": 9,
+      "snapshots": 8,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "options": "cache_reads=1",
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "host": {
+        "loadavg": "6.46 4.61 4.67 1/10522 31719",
+        "memory_pressure": "some avg10=0.58 avg60=1.93 avg300=1.49 total=181655390\nfull avg10=0.57 avg60=1.86 avg300=1.41 total=162005534",
+        "battery_capacity": "65",
+        "battery_status": "Discharging",
+        "battery_temp": "242"
+      },
+      "debug": false,
+      "before": {
+        "VmHWM_KiB": 30704,
+        "VmRSS_KiB": 30704,
+        "VmSwap_KiB": 0
+      },
+      "batch": 256,
+      "mixed_ns": [
+        38099948,
+        37919375,
+        40562239,
+        69516093,
+        63485729,
+        96360312,
+        80943073,
+        86436355,
+        68313750
+      ],
+      "pair_us": 266.8505859375,
+      "snapshot_ns": [
+        1969375,
+        1704791,
+        1669219,
+        1574636,
+        1706198,
+        1719948,
+        1857500,
+        1803698
+      ],
+      "snapshot_ms": 1.713073,
+      "after": {
+        "VmHWM_KiB": 32164,
+        "VmRSS_KiB": 32164,
+        "VmSwap_KiB": 0
+      },
+      "status": "passed",
+      "remount_and_offline": true
+    },
+    "cache-0": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=0",
+      "checks": [
+        "same_size_mtime_held_fd_and_mmap",
+        "hardlink_management_and_fuse_write",
+        "rename_and_unlinked_open_handle",
+        "clone_range_updates_cached_prefix",
+        "encoded_write_refreshes_open_and_reopened_reads",
+        "truncate_and_rename_replacement",
+        "dirty_mmap_before_management_clone",
+        "concurrent_read_replies_and_24_clones",
+        "failed_ioctl_releases_guard",
+        "same_inode_dirty_nonoverlapping_clone_range",
+        "four_concurrent_workers_64_clones_with_alias_and_size_change",
+        "subvolume_snapshot_delete_and_sync",
+        "normal_unmount_remount"
+      ]
+    },
+    "cache-1": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1",
+      "checks": [
+        "same_size_mtime_held_fd_and_mmap",
+        "hardlink_management_and_fuse_write",
+        "rename_and_unlinked_open_handle",
+        "clone_range_updates_cached_prefix",
+        "encoded_write_refreshes_open_and_reopened_reads",
+        "truncate_and_rename_replacement",
+        "dirty_mmap_before_management_clone",
+        "concurrent_read_replies_and_24_clones",
+        "failed_ioctl_releases_guard",
+        "same_inode_dirty_nonoverlapping_clone_range",
+        "four_concurrent_workers_64_clones_with_alias_and_size_change",
+        "subvolume_snapshot_delete_and_sync",
+        "normal_unmount_remount"
+      ]
+    },
+    "cache-zero": {
+      "driver_sha256": "df8732e3c62915b5331ba605c490a6d34ec1e1ee4af6a72bbd5aaf6988b68934",
+      "options": "cache_reads=1,entry_timeout=0,attr_timeout=0",
+      "checks": [
+        "same_size_mtime_held_fd_and_mmap",
+        "hardlink_management_and_fuse_write",
+        "rename_and_unlinked_open_handle",
+        "clone_range_updates_cached_prefix",
+        "encoded_write_refreshes_open_and_reopened_reads",
+        "truncate_and_rename_replacement",
+        "dirty_mmap_before_management_clone",
+        "concurrent_read_replies_and_24_clones",
+        "failed_ioctl_releases_guard",
+        "same_inode_dirty_nonoverlapping_clone_range",
+        "four_concurrent_workers_64_clones_with_alias_and_size_change",
+        "subvolume_snapshot_delete_and_sync",
+        "normal_unmount_remount"
+      ]
+    }
+  },
+  "scope": "ARM64 Android tmpfs, normal unmount only",
+  "limitations": [
+    "one host",
+    "three short runs per version with scheduling variation, no stable throughput claim",
+    "heuristic thresholds, no guarantee against guest memory exhaustion",
+    "no intentional interruption or power loss tests",
+    "no deployment or publication"
+  ]
+}

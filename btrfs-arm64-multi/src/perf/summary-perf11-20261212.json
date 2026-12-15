@@ -1,0 +1,415 @@
+{
+  "version": "0.3-perf11-20261212",
+  "runtime": {
+    "bundle": "/dev/fusebtrfs-r11-final/bundle",
+    "driver_sha256": "c1c45e68c058aecb8e5d82429fde5f6517d40098d4b2db7a821645c7909dff09",
+    "control_sha256": "3b6b5cafe6886b3436e91767824e14cfd02c1f9c7b97ed40285aaa1dc4b84b7a",
+    "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878"
+  },
+  "ready_for_release": false,
+  "stable_version_speedup_demonstrated": false,
+  "soaks": {
+    "cache-3600s": {
+      "backend": "file image",
+      "options": "cache_reads=1",
+      "seconds": 3600.009372689001,
+      "counts": [
+        17982,
+        17981,
+        136080,
+        136080
+      ],
+      "snapshots": 59,
+      "manifest_files": 8256,
+      "fsync_p95_ms": 3.1651560002501355,
+      "fsync_max_ms": 67.2798440009501,
+      "sampled_RSS_max_MiB": 93.90234375,
+      "sampled_Swap_max_MiB": 22.921875,
+      "last_half_RSS_plus_Swap_range_MiB": [
+        95.67578125,
+        98.33984375
+      ],
+      "memory_after_manifest": {
+        "VmHWM_KiB": 111092,
+        "VmRSS_KiB": 111072,
+        "VmSwap_KiB": 9780
+      },
+      "partial_observer_samples": 82,
+      "consistent_observer_samples": 63,
+      "observed_node_range": [
+        1259,
+        4787
+      ],
+      "observer_note": "Partial, approximate read-only coverage; concurrent table changes invalidate samples."
+    },
+    "default-3600s": {
+      "backend": "file image",
+      "options": "",
+      "seconds": 3600.0033800329984,
+      "counts": [
+        17982,
+        17982,
+        138976,
+        139040
+      ],
+      "snapshots": 59,
+      "manifest_files": 4160,
+      "fsync_p95_ms": 3.0896870011929423,
+      "fsync_max_ms": 30.8878640007606,
+      "sampled_RSS_max_MiB": 72.5625,
+      "sampled_Swap_max_MiB": 29.44140625,
+      "last_half_RSS_plus_Swap_range_MiB": [
+        82.87109375,
+        86.18359375
+      ],
+      "memory_after_manifest": {
+        "VmHWM_KiB": 85904,
+        "VmRSS_KiB": 85904,
+        "VmSwap_KiB": 11132
+      },
+      "partial_observer_samples": 90,
+      "consistent_observer_samples": 83,
+      "observed_node_range": [
+        161,
+        2710
+      ],
+      "observer_note": "Partial, approximate read-only coverage; concurrent table changes invalidate samples."
+    },
+    "raw-default-300s": {
+      "backend": "/dev/block/sda21",
+      "options": "",
+      "seconds": 300.0050225940013,
+      "counts": [
+        1499,
+        1499,
+        11552,
+        11552
+      ],
+      "snapshots": 4,
+      "manifest_files": 4160,
+      "fsync_p95_ms": 8.344219000719022,
+      "fsync_max_ms": 17.401093999069417,
+      "sampled_RSS_max_MiB": 120.078125,
+      "sampled_Swap_max_MiB": 0.03125,
+      "last_half_RSS_plus_Swap_range_MiB": [
+        86.1796875,
+        120.109375
+      ],
+      "memory_after_manifest": {
+        "VmHWM_KiB": 144708,
+        "VmRSS_KiB": 144708,
+        "VmSwap_KiB": 32
+      },
+      "partial_observer_samples": 0,
+      "consistent_observer_samples": 0,
+      "observed_node_range": null,
+      "observer_note": "Partial, approximate read-only coverage; concurrent table changes invalidate samples."
+    }
+  },
+  "acceptance": {
+    "acceptance-default": {
+      "crash": {
+        "cycles": [
+          {
+            "cycle": 0,
+            "dirty_writer": false,
+            "acknowledged_files_verified": 5,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 1,
+            "dirty_writer": true,
+            "acknowledged_files_verified": 8,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 2,
+            "dirty_writer": false,
+            "acknowledged_files_verified": 11,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 3,
+            "dirty_writer": true,
+            "acknowledged_files_verified": 14,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 4,
+            "dirty_writer": false,
+            "acknowledged_files_verified": 17,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 5,
+            "dirty_writer": true,
+            "acknowledged_files_verified": 20,
+            "recovery_and_offline_data_checksums": true
+          }
+        ],
+        "checks": [
+          "fsync_acknowledged_data_and_namespace_survived_SIGKILL",
+          "snapshot_anchor_unchanged",
+          "every_recovery_offline_checked"
+        ]
+      },
+      "space": {
+        "enospc_errno": 28,
+        "bytes_written_before_enospc": 181403648,
+        "checks": [
+          "guest_ENOSPC_at_128_MiB_LKL_memory",
+          "anchor_preserved",
+          "delete_sync_and_write_recovery",
+          "remount_and_offline_checksums"
+        ]
+      },
+      "backup": {
+        "full_stream_bytes": 8824617,
+        "incremental_stream_bytes": 136026,
+        "full_stream_sha256": "c57cf933d6f54e17b2d9f2a8459ba33ed4c78e01a53e135a0987b56c7f3eb15a",
+        "incremental_stream_sha256": "8e0e426d365dbf702a0d6b9c77b0337618303ea9f16c9f676063a14b00265558",
+        "checks": [
+          "full_send_receive",
+          "incremental_send_receive",
+          "file_contents_modes_xattrs_symlinks_hardlinks",
+          "parent_snapshot_preserved",
+          "both_remounts_and_offline_checksums"
+        ]
+      },
+      "background": {
+        "checks": [
+          "failed_start_returns_error_without_mount",
+          "background_returns_only_after_ready",
+          "delivered_shell_wrappers",
+          "sync_unmount_daemon_exit_remount_and_offline_check"
+        ]
+      },
+      "device": {
+        "checks": [
+          "two_devices_online_add",
+          "272_MiB_data_and_snapshot",
+          "assemble_two_members_and_verify",
+          "online_remove",
+          "single_member_remount_and_offline_checksums"
+        ],
+        "data_sha256": "c42c207f427064b00cb2eb9d3dcd634eceb29336f159ccc167b50f20397873ae",
+        "before": "Label: none  uuid: be7f2ab8-7d32-46ce-ae6f-4cc7d876fac4\n\tTotal devices 2 FS bytes used 272.50MiB\n\tdevid    1 size 512.00MiB used 200.00MiB path /dev/block/loop50\n\tdevid    2 size 512.00MiB used 224.00MiB path /dev/block/loop51\n",
+        "after": "Label: none  uuid: be7f2ab8-7d32-46ce-ae6f-4cc7d876fac4\n\tTotal devices 1 FS bytes used 272.52MiB\n\tdevid    1 size 512.00MiB used 456.00MiB path /dev/block/loop50\n"
+      }
+    },
+    "acceptance-cache": {
+      "crash": {
+        "cycles": [
+          {
+            "cycle": 0,
+            "dirty_writer": false,
+            "acknowledged_files_verified": 5,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 1,
+            "dirty_writer": true,
+            "acknowledged_files_verified": 8,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 2,
+            "dirty_writer": false,
+            "acknowledged_files_verified": 11,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 3,
+            "dirty_writer": true,
+            "acknowledged_files_verified": 14,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 4,
+            "dirty_writer": false,
+            "acknowledged_files_verified": 17,
+            "recovery_and_offline_data_checksums": true
+          },
+          {
+            "cycle": 5,
+            "dirty_writer": true,
+            "acknowledged_files_verified": 20,
+            "recovery_and_offline_data_checksums": true
+          }
+        ],
+        "checks": [
+          "fsync_acknowledged_data_and_namespace_survived_SIGKILL",
+          "snapshot_anchor_unchanged",
+          "every_recovery_offline_checked"
+        ]
+      },
+      "space": {
+        "enospc_errno": 28,
+        "bytes_written_before_enospc": 181403648,
+        "checks": [
+          "guest_ENOSPC_at_128_MiB_LKL_memory",
+          "anchor_preserved",
+          "delete_sync_and_write_recovery",
+          "remount_and_offline_checksums"
+        ]
+      },
+      "backup": {
+        "full_stream_bytes": 8824617,
+        "incremental_stream_bytes": 136026,
+        "full_stream_sha256": "6b19bf2c3b373c2a78ddce8920b3f32eafe149b29903a27dc023dc4cb6cc1274",
+        "incremental_stream_sha256": "bbef9dd83384d61a2eda3d36d9a622aa34acdaed3b953f04beef5a952342299e",
+        "checks": [
+          "full_send_receive",
+          "incremental_send_receive",
+          "file_contents_modes_xattrs_symlinks_hardlinks",
+          "parent_snapshot_preserved",
+          "both_remounts_and_offline_checksums"
+        ]
+      },
+      "background": {
+        "checks": [
+          "failed_start_returns_error_without_mount",
+          "background_returns_only_after_ready",
+          "delivered_shell_wrappers",
+          "sync_unmount_daemon_exit_remount_and_offline_check"
+        ]
+      },
+      "device": {
+        "checks": [
+          "two_devices_online_add",
+          "272_MiB_data_and_snapshot",
+          "assemble_two_members_and_verify",
+          "online_remove",
+          "single_member_remount_and_offline_checksums"
+        ],
+        "data_sha256": "b362d5e078656fe265c76d2932386c173b847fe16e7ec5d73b0ca1f78ce7f8ef",
+        "before": "Label: none  uuid: a9dd1aed-f18d-4d30-90f6-01f4925ce51e\n\tTotal devices 2 FS bytes used 272.50MiB\n\tdevid    1 size 512.00MiB used 200.00MiB path /dev/block/loop50\n\tdevid    2 size 512.00MiB used 224.00MiB path /dev/block/loop51\n",
+        "after": "Label: none  uuid: a9dd1aed-f18d-4d30-90f6-01f4925ce51e\n\tTotal devices 1 FS bytes used 272.52MiB\n\tdevid    1 size 512.00MiB used 456.00MiB path /dev/block/loop50\n"
+      }
+    }
+  },
+  "lifetime": {
+    "lifetime-64-8192": {
+      "memory_MiB": 64,
+      "files_per_round": 8192,
+      "reclaimed_nodes": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "lifetime-128-16384": {
+      "memory_MiB": 128,
+      "files_per_round": 16384,
+      "reclaimed_nodes": [
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "raw_saturated": {
+    "workload_seconds": 600.3197666979995,
+    "rounds": 1643,
+    "total_MiB": 210304,
+    "total_MiB_s": 350.31996556894455,
+    "fsync_p95_s": 0.03860765600074956,
+    "fsync_max_s": 0.11948432299868728,
+    "intervals": [
+      {
+        "begin_s": 0,
+        "rounds": 168,
+        "MiB_s": 362.82535329574193,
+        "RSS_KiB_max": 272852,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 60,
+        "rounds": 163,
+        "MiB_s": 350.9604867570674,
+        "RSS_KiB_max": 272980,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 120,
+        "rounds": 167,
+        "MiB_s": 360.8061008659867,
+        "RSS_KiB_max": 271196,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 180,
+        "rounds": 165,
+        "MiB_s": 355.5310259557137,
+        "RSS_KiB_max": 271196,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 240,
+        "rounds": 163,
+        "MiB_s": 352.5277255298344,
+        "RSS_KiB_max": 271148,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 300,
+        "rounds": 165,
+        "MiB_s": 354.53312734760067,
+        "RSS_KiB_max": 271180,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 360,
+        "rounds": 167,
+        "MiB_s": 361.2299923121583,
+        "RSS_KiB_max": 271180,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 420,
+        "rounds": 164,
+        "MiB_s": 353.6293466627203,
+        "RSS_KiB_max": 271180,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 480,
+        "rounds": 161,
+        "MiB_s": 346.30540674344974,
+        "RSS_KiB_max": 271340,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 540,
+        "rounds": 159,
+        "MiB_s": 342.4984984971157,
+        "RSS_KiB_max": 271332,
+        "Swap_KiB_max": 0
+      },
+      {
+        "begin_s": 600,
+        "rounds": 1,
+        "MiB_s": 359.9603837724283,
+        "RSS_KiB_max": 271332,
+        "Swap_KiB_max": 0
+      }
+    ]
+  },
+  "low_memory_limitation": {
+    "original_test_status": "failed",
+    "cause": "guest ENOMEM during first scan, 64 MiB and 16384 files",
+    "status": "recovered_all_16384_files",
+    "readonly_remount_with_128_MiB": true,
+    "offline_readonly_metadata_and_data_checksums": true
+  },
+  "status": "bounded_checks_passed_with_documented_memory_limit",
+  "limitations": [
+    "64 MiB guest/16384 files returned ENOMEM; recovered data at 128 MiB, not a passed 64 MiB test",
+    "No controlled version speed comparison; paced mixed tests are reliability evidence",
+    "One device, process-crash recovery only; real power-loss and more Android devices remain",
+    "Host inode IDs are mount-local and may change after lookup references are reclaimed or remount",
+    "cache_reads remains opt-in; no production deployment or remote publication"
+  ]
+}

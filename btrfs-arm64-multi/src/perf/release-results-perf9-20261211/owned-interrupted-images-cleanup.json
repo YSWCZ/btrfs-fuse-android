@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/dev/userspace-release-real-space-stop.img",
+    "image_bytes": 268435456,
+    "allocated_bytes": 45875200,
+    "reason": "Owned disposable image; logs and offline check already archived; release RAM for remaining tests"
+  },
+  {
+    "path": "/dev/.userspace-release-_i8jmje0",
+    "image_bytes": 268435456,
+    "allocated_bytes": 8065024,
+    "reason": "Owned disposable image; logs and offline check already archived; release RAM for remaining tests"
+  }
+]

@@ -21,9 +21,15 @@ struct backing_device {
 struct internal_handle {
     unsigned char verifier[16];
     int32_t fd;
+    uint32_t reserved;
+    uint64_t nodeid; /* Private GET_INTERNAL only, pinned by the host fd. */
+};
+struct guest_identity {
+    uint64_t dev, ino;
 };
 #define GET_ENDPOINT _IOR(0xb7, 0xe0, struct endpoint)
 #define GET_INTERNAL _IOR(0xb7, 0xe1, struct internal_handle)
+#define GET_GUEST_IDENTITY _IOR(0xb7, 0xe3, struct guest_identity)
 #define GET_BACKING_DEVICE _IOR(0xb7, 0xe4, struct backing_device)
 
 struct request {
@@ -55,6 +61,7 @@ enum layout {
     EXTENT_MAP,
     STREAM,
     ENCODED_WRITE,
+    DATA_CONTAINER,
 };
 enum layout ioctl_layout(unsigned int cmd);
 int make_endpoint(const struct endpoint *id, int server);

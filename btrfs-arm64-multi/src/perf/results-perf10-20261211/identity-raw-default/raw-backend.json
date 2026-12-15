@@ -1,0 +1,18 @@
+{
+  "partition": "/dev/block/sda21",
+  "start_bytes": 1015204020224,
+  "size_bytes": 4294967296,
+  "manifest": {
+    "device": "/dev/block/sda",
+    "sector_size": 4096,
+    "partition": 21,
+    "name": "fusebtrfs-test",
+    "start_lba": 247852544,
+    "end_lba": 248901119,
+    "size_bytes": 4294967296,
+    "primary_before_sha256": "a606babf6f35315ce35bcd85793a4b272a557df014788b403c94b89f264ce0df",
+    "backup_before_sha256": "3090cb099487af61cfcbe595e0ba19648416e4272bbc02ec38b036d57b7c0920",
+    "existing_entries_unchanged": true
+  },
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7"
+}

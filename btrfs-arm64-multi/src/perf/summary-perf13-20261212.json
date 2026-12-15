@@ -1,0 +1,1303 @@
+{
+  "version": "0.3-perf13-20261212",
+  "status": "local_candidate_validated",
+  "ready_for_release": false,
+  "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+  "control_sha256": "a9c24dda00e1248b428983f8a08d9f54ff85e2718f8d88e1ccb2ebb5928c367a",
+  "cli_sha256": "80b33c27d5cac63280dc0809c3b259c535bdaa2a3d64b3dad925f4f814b0138b",
+  "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+  "final_tests": {
+    "acceptance-default-reviewed": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "",
+      "host_before": {
+        "loadavg": "7.60 7.50 7.07 24/9945 13460",
+        "memory_pressure": "some avg10=2.57 avg60=10.28 avg300=7.75 total=142987044\nfull avg10=2.05 avg60=8.27 avg300=6.54 total=127374344",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "326"
+      },
+      "status": "passed",
+      "phases": {
+        "crash": {
+          "cycles": [
+            {
+              "cycle": 0,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 5,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 1,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 8,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 2,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 11,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 3,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 14,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 4,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 17,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 5,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 20,
+              "recovery_and_offline_data_checksums": true
+            }
+          ],
+          "checks": [
+            "fsync_acknowledged_data_and_namespace_survived_SIGKILL",
+            "snapshot_anchor_unchanged",
+            "every_recovery_offline_checked"
+          ]
+        },
+        "space": {
+          "enospc_errno": 28,
+          "bytes_written_before_enospc": 181403648,
+          "checks": [
+            "guest_ENOSPC_at_128_MiB_LKL_memory",
+            "anchor_preserved",
+            "delete_sync_and_write_recovery",
+            "remount_and_offline_checksums"
+          ]
+        },
+        "backup": {
+          "full_stream_bytes": 8824617,
+          "incremental_stream_bytes": 136026,
+          "full_stream_sha256": "fbf5cb43079c61422edc8030c774a0edebd90598d96b8fcf3f76dc3145de2d7a",
+          "incremental_stream_sha256": "4605cf9d17100f585771e3cfe4501ca8bf50c2e4ce3e1507ae23b95092930876",
+          "checks": [
+            "full_send_receive",
+            "incremental_send_receive",
+            "file_contents_modes_xattrs_symlinks_hardlinks",
+            "parent_snapshot_preserved",
+            "both_remounts_and_offline_checksums"
+          ]
+        },
+        "background": {
+          "checks": [
+            "failed_start_returns_error_without_mount",
+            "background_returns_only_after_ready",
+            "delivered_shell_wrappers",
+            "sync_unmount_daemon_exit_remount_and_offline_check"
+          ]
+        },
+        "device": {
+          "checks": [
+            "two_devices_online_add",
+            "272_MiB_data_and_snapshot",
+            "assemble_two_members_and_verify",
+            "online_remove",
+            "single_member_remount_and_offline_checksums"
+          ],
+          "data_sha256": "5c4005868c6496f444fcfd5defb1911cb2468d42461df9e11a6393320410511b",
+          "before": "Label: none  uuid: 66050917-31d8-49bf-9e41-895f7242aff8\n\tTotal devices 2 FS bytes used 272.52MiB\n\tdevid    1 size 512.00MiB used 200.00MiB path /dev/.userspace-release-_ybhl15a/loop-51-1\n\tdevid    2 size 512.00MiB used 224.00MiB path /dev/.userspace-release-_ybhl15a/loop-53-1\n",
+          "after": "Label: none  uuid: 66050917-31d8-49bf-9e41-895f7242aff8\n\tTotal devices 1 FS bytes used 272.52MiB\n\tdevid    1 size 512.00MiB used 456.00MiB path /dev/.userspace-release-_ybhl15a/loop-51-1\n"
+        }
+      },
+      "host_after": {
+        "loadavg": "7.97 7.59 7.12 1/9230 25616",
+        "memory_pressure": "some avg10=32.79 avg60=17.20 avg300=9.54 total=150252654\nfull avg10=25.24 avg60=13.77 avg300=7.95 total=133263513",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "313"
+      },
+      "elapsed_s": 23.30014540799948
+    },
+    "acceptance-cache-reviewed": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "cache_reads=1",
+      "host_before": {
+        "loadavg": "7.60 7.50 7.07 21/9943 13458",
+        "memory_pressure": "some avg10=2.57 avg60=10.28 avg300=7.75 total=142987044\nfull avg10=2.05 avg60=8.27 avg300=6.54 total=127374344",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "326"
+      },
+      "status": "passed",
+      "phases": {
+        "crash": {
+          "cycles": [
+            {
+              "cycle": 0,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 5,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 1,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 8,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 2,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 11,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 3,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 14,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 4,
+              "dirty_writer": false,
+              "acknowledged_files_verified": 17,
+              "recovery_and_offline_data_checksums": true
+            },
+            {
+              "cycle": 5,
+              "dirty_writer": true,
+              "acknowledged_files_verified": 20,
+              "recovery_and_offline_data_checksums": true
+            }
+          ],
+          "checks": [
+            "fsync_acknowledged_data_and_namespace_survived_SIGKILL",
+            "snapshot_anchor_unchanged",
+            "every_recovery_offline_checked"
+          ]
+        },
+        "space": {
+          "enospc_errno": 28,
+          "bytes_written_before_enospc": 181403648,
+          "checks": [
+            "guest_ENOSPC_at_128_MiB_LKL_memory",
+            "anchor_preserved",
+            "delete_sync_and_write_recovery",
+            "remount_and_offline_checksums"
+          ]
+        },
+        "backup": {
+          "full_stream_bytes": 8824617,
+          "incremental_stream_bytes": 136026,
+          "full_stream_sha256": "e954f578bbd0277da20ca2504cb02cd75c2356a47efc4e1be7c277696db1de7d",
+          "incremental_stream_sha256": "e920e02f79edff791a267f53463e51d6cffe6fc18dc161a4f81a2e5534f99203",
+          "checks": [
+            "full_send_receive",
+            "incremental_send_receive",
+            "file_contents_modes_xattrs_symlinks_hardlinks",
+            "parent_snapshot_preserved",
+            "both_remounts_and_offline_checksums"
+          ]
+        },
+        "background": {
+          "checks": [
+            "failed_start_returns_error_without_mount",
+            "background_returns_only_after_ready",
+            "delivered_shell_wrappers",
+            "sync_unmount_daemon_exit_remount_and_offline_check"
+          ]
+        },
+        "device": {
+          "checks": [
+            "two_devices_online_add",
+            "272_MiB_data_and_snapshot",
+            "assemble_two_members_and_verify",
+            "online_remove",
+            "single_member_remount_and_offline_checksums"
+          ],
+          "data_sha256": "1697f3279080d43c52fbbe5c3cbe441e692c8f4aff500c3be6721e4a4ff263dc",
+          "before": "Label: none  uuid: 647f47ed-07ed-4b91-a3af-54a055e9a1e9\n\tTotal devices 2 FS bytes used 272.50MiB\n\tdevid    1 size 512.00MiB used 200.00MiB path /dev/.userspace-release-7wg68q01/loop-50-0\n\tdevid    2 size 512.00MiB used 224.00MiB path /dev/.userspace-release-7wg68q01/loop-52-1\n",
+          "after": "Label: none  uuid: 647f47ed-07ed-4b91-a3af-54a055e9a1e9\n\tTotal devices 1 FS bytes used 272.50MiB\n\tdevid    1 size 512.00MiB used 456.00MiB path /dev/.userspace-release-7wg68q01/loop-50-0\n"
+        }
+      },
+      "host_after": {
+        "loadavg": "7.97 7.59 7.12 13/9226 25616",
+        "memory_pressure": "some avg10=32.79 avg60=17.20 avg300=9.54 total=150254601\nfull avg10=25.24 avg60=13.77 avg300=7.95 total=133265013",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "313"
+      },
+      "elapsed_s": 23.497421084000052
+    },
+    "low-memory-cache": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 13.195692495000003,
+          "created": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:25Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 76680,
+            "VmRSS_KiB": 76680,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:29Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 76712,
+            "VmRSS_KiB": 76712,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:30Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 29830,
+            "VmHWM_KiB": 76712,
+            "VmRSS_KiB": 76712,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:30Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 29830,
+            "VmHWM_KiB": 76712,
+            "VmRSS_KiB": 76712,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 12.257882182999765,
+          "created": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:37Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 46344,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:41Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49357,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 46344,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:43Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 296,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 59614,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:43Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 59614,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "seconds": 11.882648745000097,
+          "created": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:49Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 76128,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:53Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49357,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 76128,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:55Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 295,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 91564,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:01:55Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 91564,
+            "VmHWM_KiB": 76744,
+            "VmRSS_KiB": 76744,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "seconds": 13.026059682000323,
+          "created": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:02:02Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 108078,
+            "VmHWM_KiB": 75940,
+            "VmRSS_KiB": 74220,
+            "VmSwap_KiB": 16
+          },
+          "scanned": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:02:06Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 108078,
+            "VmHWM_KiB": 75940,
+            "VmRSS_KiB": 74220,
+            "VmSwap_KiB": 16
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:02:08Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 328,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 123242,
+            "VmHWM_KiB": 75940,
+            "VmRSS_KiB": 74220,
+            "VmSwap_KiB": 16
+          },
+          "reclaimed": {
+            "pid": 18218,
+            "utc": "2026-12-12T06:02:08Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 123242,
+            "VmHWM_KiB": 75940,
+            "VmRSS_KiB": 74220,
+            "VmSwap_KiB": 16
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=1",
+      "global_cache_drop": false,
+      "hold_lookup_references": true,
+      "status": "passed",
+      "baseline": {
+        "pid": 18218,
+        "utc": "2026-12-12T06:01:17Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 21644,
+        "VmRSS_KiB": 21644,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "data-container-final-cli": {
+      "status": "passed",
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "control_sha256": "a9c24dda00e1248b428983f8a08d9f54ff85e2718f8d88e1ccb2ebb5928c367a",
+      "options": "",
+      "checks": [
+        "inode_resolve_cli_and_raw_hardlinks_across_subvolumes_and_snapshot",
+        "small_buffers_and_missing_inode_preserve_guards",
+        "ino_paths_size_cap_and_u32_semantics",
+        "wire_size_mismatch_rejected_and_wire_pointer_never_dereferenced",
+        "logical_ino_v1_v2_tuples_flags_small_buffers_and_errors",
+        "null_invalid_and_partial_output_pointers_return_EFAULT_and_retry",
+        "readonly_remount_all_contents_and_offline_checksums"
+      ],
+      "guest_inode": 258,
+      "logical_address": 13631488,
+      "tree_id": 256
+    },
+    "data-container-cache": {
+      "status": "passed",
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "control_sha256": "a9c24dda00e1248b428983f8a08d9f54ff85e2718f8d88e1ccb2ebb5928c367a",
+      "options": "cache_reads=1",
+      "checks": [
+        "inode_resolve_cli_and_raw_hardlinks_across_subvolumes_and_snapshot",
+        "small_buffers_and_missing_inode_preserve_guards",
+        "ino_paths_size_cap_and_u32_semantics",
+        "wire_size_mismatch_rejected_and_wire_pointer_never_dereferenced",
+        "logical_ino_v1_v2_tuples_flags_small_buffers_and_errors",
+        "null_invalid_and_partial_output_pointers_return_EFAULT_and_retry",
+        "readonly_remount_all_contents_and_offline_checksums"
+      ],
+      "guest_inode": 258,
+      "logical_address": 13631488,
+      "tree_id": 256
+    },
+    "final-cli/data-container-strict": {
+      "status": "passed",
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "control_sha256": "a9c24dda00e1248b428983f8a08d9f54ff85e2718f8d88e1ccb2ebb5928c367a",
+      "options": "cache_reads=1,attr_timeout=0,entry_timeout=0",
+      "checks": [
+        "inode_resolve_cli_and_raw_hardlinks_across_subvolumes_and_snapshot",
+        "small_buffers_and_missing_inode_preserve_guards",
+        "ino_paths_size_cap_and_u32_semantics",
+        "wire_size_mismatch_rejected_and_wire_pointer_never_dereferenced",
+        "logical_ino_v1_v2_tuples_flags_small_buffers_and_errors",
+        "null_invalid_and_partial_output_pointers_return_EFAULT_and_retry",
+        "readonly_remount_all_contents_and_offline_checksums"
+      ],
+      "guest_inode": 258,
+      "logical_address": 13631488,
+      "tree_id": 256
+    },
+    "managed-show": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "cli_sha256": "80b33c27d5cac63280dc0809c3b259c535bdaa2a3d64b3dad925f4f814b0138b",
+      "control_sha256": "a9c24dda00e1248b428983f8a08d9f54ff85e2718f8d88e1ccb2ebb5928c367a",
+      "cases": [
+        {
+          "path_kind": "mount",
+          "options": [],
+          "status": "passed"
+        },
+        {
+          "path_kind": "mount",
+          "options": [
+            "--mounted"
+          ],
+          "status": "passed"
+        },
+        {
+          "path_kind": "mount",
+          "options": [
+            "--raw"
+          ],
+          "status": "passed"
+        },
+        {
+          "path_kind": "child",
+          "options": [],
+          "status": "passed"
+        },
+        {
+          "path_kind": "child",
+          "options": [
+            "--mounted"
+          ],
+          "status": "passed"
+        },
+        {
+          "path_kind": "child",
+          "options": [
+            "--raw"
+          ],
+          "status": "passed"
+        }
+      ],
+      "old_cli_baseline": {
+        "exit_code": 1,
+        "stderr": "TEST_MOUNT_TABLE scan\nTEST_MOUNT_TABLE scan\nERROR: cannot access '/dev/userspace-release-mount-gloo_ae6/inaccessible': No such file or directory\n"
+      },
+      "status": "passed",
+      "explicit_managed_path_skips_mount_table": true,
+      "ordinary_path_keeps_upstream_scan": true,
+      "host_mount_table_modified": false
+    },
+    "runtime-final": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "private_mount_namespace": true,
+      "writable_mtab": true,
+      "utab_present": true,
+      "status": "passed",
+      "bookkeeping_files_unchanged": true,
+      "mount_unmount_remount_and_offline_checksums": true
+    },
+    "final-cli/stat-default": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 1048764,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 1048764,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 1048764,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-12 06:16 a/\n-rw-r----- root/root      8192 2026-12-12 06:16 a/file\nhrw-r----- root/root         0 2026-12-12 06:16 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-12 06:16 b/\n-rw-r----- root/root      8192 2026-12-12 06:16 b/file\nhrw-r----- root/root         0 2026-12-12 06:16 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-12 06:16 snapshot/\n-rw-r--r-- root/root      8192 2026-12-12 06:16 snapshot/file\nhrw-r--r-- root/root         0 2026-12-12 06:16 snapshot/alias link to snapshot/file\n"
+    },
+    "final-cli/stat-cache": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=1",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 1048764,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 1048764,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 1048764,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-12 06:16 a/\n-rw-r----- root/root      8192 2026-12-12 06:16 a/file\nhrw-r----- root/root         0 2026-12-12 06:16 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-12 06:16 b/\n-rw-r----- root/root      8192 2026-12-12 06:16 b/file\nhrw-r----- root/root         0 2026-12-12 06:16 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-12 06:16 snapshot/\n-rw-r--r-- root/root      8192 2026-12-12 06:16 snapshot/file\nhrw-r--r-- root/root         0 2026-12-12 06:16 snapshot/alias link to snapshot/file\n"
+    },
+    "final-cli/stat-strict": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=1,attr_timeout=0,entry_timeout=0",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 1048764,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 1048764,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 1048764,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-12 06:16 a/\n-rw-r----- root/root      8192 2026-12-12 06:16 a/file\nhrw-r----- root/root         0 2026-12-12 06:16 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-12 06:16 b/\n-rw-r----- root/root      8192 2026-12-12 06:16 b/file\nhrw-r----- root/root         0 2026-12-12 06:16 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-12 06:16 snapshot/\n-rw-r--r-- root/root      8192 2026-12-12 06:16 snapshot/file\nhrw-r--r-- root/root         0 2026-12-12 06:16 snapshot/alias link to snapshot/file\n"
+    },
+    "final-cli/inode-default": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "final-cli/inode-cache": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "cache_reads=1",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "soak-cache-300s": {
+      "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+      "options": "cache_reads=1",
+      "requested_seconds": 300.0,
+      "immutable_files": 1024,
+      "worker_period_s": 0.2,
+      "host_before": {
+        "loadavg": "5.61 6.01 6.28 4/9882 19980",
+        "memory_pressure": "some avg10=2.79 avg60=2.87 avg300=2.08 total=75546826\nfull avg10=2.60 avg60=2.77 avg300=1.97 total=67598387",
+        "battery_capacity": "38",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "started_utc": "2026-12-12T06:01:19Z",
+      "status": "passed",
+      "checks": [
+        "initial_tree_synced",
+        "mixed_workers_and_snapshot_contents",
+        "full_manifest_normal_unmount_readonly_remount",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "backend": "file image",
+      "workload_seconds": 300.0010419170003,
+      "memory_at_end": {
+        "VmHWM_KiB": 62428,
+        "VmRSS_KiB": 62428,
+        "VmSwap_KiB": 57952
+      },
+      "counts": [
+        1499,
+        1499,
+        11704,
+        11704
+      ],
+      "snapshots": [
+        {
+          "number": 0,
+          "seconds": 0.008774686999913683
+        },
+        {
+          "number": 1,
+          "seconds": 0.013048801999957504
+        },
+        {
+          "number": 2,
+          "seconds": 0.014523437999741873
+        },
+        {
+          "number": 3,
+          "seconds": 0.011484634999760601
+        }
+      ],
+      "samples": [
+        {
+          "elapsed_s": 8.218799985115766e-05,
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "VmHWM_KiB": 34356,
+          "VmRSS_KiB": 34356,
+          "VmSwap_KiB": 0,
+          "image_allocated_MiB": 10.1328125,
+          "host_free_MiB": 7222.5078125,
+          "host": {
+            "loadavg": "5.61 6.01 6.28 6/9904 20282",
+            "memory_pressure": "some avg10=2.79 avg60=2.87 avg300=2.08 total=75554688\nfull avg10=2.60 avg60=2.77 avg300=1.97 total=67605772",
+            "battery_capacity": "38",
+            "battery_status": "Discharging",
+            "battery_temp": "320"
+          },
+          "fsync_count": 0,
+          "fsync_p95_s": null,
+          "fsync_max_s": null
+        },
+        {
+          "elapsed_s": 30.011803894999957,
+          "counts": [
+            150,
+            150,
+            1176,
+            1176
+          ],
+          "VmHWM_KiB": 43144,
+          "VmRSS_KiB": 43144,
+          "VmSwap_KiB": 0,
+          "image_allocated_MiB": 30.1640625,
+          "host_free_MiB": 7014.11328125,
+          "host": {
+            "loadavg": "7.15 6.41 6.40 4/9899 31816",
+            "memory_pressure": "some avg10=4.19 avg60=3.50 avg300=2.32 total=77078507\nfull avg10=4.05 avg60=3.39 avg300=2.21 total=69096534",
+            "battery_capacity": "37",
+            "battery_status": "Discharging",
+            "battery_temp": "322"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.0017490109999016568,
+          "fsync_max_s": 0.006034738999915135
+        },
+        {
+          "elapsed_s": 60.02489779000007,
+          "counts": [
+            300,
+            300,
+            2352,
+            2352
+          ],
+          "VmHWM_KiB": 48096,
+          "VmRSS_KiB": 42792,
+          "VmSwap_KiB": 6560,
+          "image_allocated_MiB": 49.77734375,
+          "host_free_MiB": 7228.63671875,
+          "host": {
+            "loadavg": "7.03 6.45 6.42 16/9852 17091",
+            "memory_pressure": "some avg10=5.05 avg60=4.31 avg300=2.65 total=78920526\nfull avg10=4.76 avg60=4.14 avg300=2.52 total=70893989",
+            "battery_capacity": "37",
+            "battery_status": "Discharging",
+            "battery_temp": "324"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.001862500000243017,
+          "fsync_max_s": 0.02193921899970519
+        },
+        {
+          "elapsed_s": 90.06409996599996,
+          "counts": [
+            450,
+            450,
+            3528,
+            3528
+          ],
+          "VmHWM_KiB": 48096,
+          "VmRSS_KiB": 42896,
+          "VmSwap_KiB": 12464,
+          "image_allocated_MiB": 66.328125,
+          "host_free_MiB": 7212.0859375,
+          "host": {
+            "loadavg": "6.62 6.39 6.40 4/9867 26289",
+            "memory_pressure": "some avg10=1.95 avg60=3.53 avg300=2.63 total=79774017\nfull avg10=1.94 avg60=3.42 avg300=2.51 total=71734570",
+            "battery_capacity": "37",
+            "battery_status": "Discharging",
+            "battery_temp": "327"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.0024669790000189096,
+          "fsync_max_s": 0.003683073000047443
+        },
+        {
+          "elapsed_s": 120.0946113609998,
+          "counts": [
+            600,
+            600,
+            4688,
+            4688
+          ],
+          "VmHWM_KiB": 50980,
+          "VmRSS_KiB": 50664,
+          "VmSwap_KiB": 12744,
+          "image_allocated_MiB": 84.31640625,
+          "host_free_MiB": 7194.09765625,
+          "host": {
+            "loadavg": "6.62 6.40 6.40 3/9859 591",
+            "memory_pressure": "some avg10=0.76 avg60=2.61 avg300=2.49 total=80297813\nfull avg10=0.74 avg60=2.52 avg300=2.38 total=72250809",
+            "battery_capacity": "36",
+            "battery_status": "Discharging",
+            "battery_temp": "329"
+          },
+          "fsync_count": 36,
+          "fsync_p95_s": 0.004020312000193371,
+          "fsync_max_s": 0.004363124999599677
+        },
+        {
+          "elapsed_s": 150.1532168179997,
+          "counts": [
+            751,
+            751,
+            5864,
+            5864
+          ],
+          "VmHWM_KiB": 51772,
+          "VmRSS_KiB": 42944,
+          "VmSwap_KiB": 28852,
+          "image_allocated_MiB": 100.40234375,
+          "host_free_MiB": 7178.01171875,
+          "host": {
+            "loadavg": "6.69 6.41 6.40 4/9887 11652",
+            "memory_pressure": "some avg10=1.94 avg60=2.25 avg300=2.41 total=80906257\nfull avg10=1.88 avg60=2.13 avg300=2.29 total=72802611",
+            "battery_capacity": "35",
+            "battery_status": "Discharging",
+            "battery_temp": "330"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.0021964070001558866,
+          "fsync_max_s": 0.0026332810002713813
+        },
+        {
+          "elapsed_s": 180.17000352600007,
+          "counts": [
+            901,
+            901,
+            7032,
+            7032
+          ],
+          "VmHWM_KiB": 51772,
+          "VmRSS_KiB": 40840,
+          "VmSwap_KiB": 39528,
+          "image_allocated_MiB": 120.07421875,
+          "host_free_MiB": 7158.33984375,
+          "host": {
+            "loadavg": "6.46 6.40 6.40 3/9880 20998",
+            "memory_pressure": "some avg10=3.20 avg60=3.00 avg300=2.60 total=82385479\nfull avg10=3.02 avg60=2.85 avg300=2.47 total=74243194",
+            "battery_capacity": "35",
+            "battery_status": "Discharging",
+            "battery_temp": "331"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.002314166999894951,
+          "fsync_max_s": 0.005274323000321601
+        },
+        {
+          "elapsed_s": 210.2179674199997,
+          "counts": [
+            1051,
+            1051,
+            8200,
+            8200
+          ],
+          "VmHWM_KiB": 51772,
+          "VmRSS_KiB": 43032,
+          "VmSwap_KiB": 45576,
+          "image_allocated_MiB": 135.9453125,
+          "host_free_MiB": 7142.46875,
+          "host": {
+            "loadavg": "6.16 6.33 6.37 4/9886 29640",
+            "memory_pressure": "some avg10=3.42 avg60=3.58 avg300=2.81 total=83972561\nfull avg10=3.42 avg60=3.49 avg300=2.69 total=75808954",
+            "battery_capacity": "35",
+            "battery_status": "Discharging",
+            "battery_temp": "334"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.004643072999897413,
+          "fsync_max_s": 0.03820812499998283
+        },
+        {
+          "elapsed_s": 240.23528881499988,
+          "counts": [
+            1201,
+            1201,
+            9368,
+            9368
+          ],
+          "VmHWM_KiB": 51772,
+          "VmRSS_KiB": 41856,
+          "VmSwap_KiB": 55460,
+          "image_allocated_MiB": 155.6953125,
+          "host_free_MiB": 7122.71875,
+          "host": {
+            "loadavg": "6.43 6.38 6.39 4/9881 4965",
+            "memory_pressure": "some avg10=5.19 avg60=3.95 avg300=2.97 total=85473860\nfull avg10=5.00 avg60=3.82 avg300=2.84 total=77267152",
+            "battery_capacity": "34",
+            "battery_status": "Discharging",
+            "battery_temp": "337"
+          },
+          "fsync_count": 38,
+          "fsync_p95_s": 0.013677343999916047,
+          "fsync_max_s": 0.023687812999924063
+        },
+        {
+          "elapsed_s": 270.28902520999964,
+          "counts": [
+            1351,
+            1351,
+            10544,
+            10544
+          ],
+          "VmHWM_KiB": 51772,
+          "VmRSS_KiB": 50740,
+          "VmSwap_KiB": 55040,
+          "image_allocated_MiB": 170.8828125,
+          "host_free_MiB": 7107.53125,
+          "host": {
+            "loadavg": "6.21 6.34 6.37 3/9871 15853",
+            "memory_pressure": "some avg10=4.32 avg60=4.27 avg300=3.14 total=87057301\nfull avg10=4.31 avg60=4.19 avg300=3.03 total=78831849",
+            "battery_capacity": "34",
+            "battery_status": "Discharging",
+            "battery_temp": "338"
+          },
+          "fsync_count": 36,
+          "fsync_p95_s": 0.007098801999745774,
+          "fsync_max_s": 0.00872208300006605
+        }
+      ],
+      "verified_manifest_files": 2112,
+      "fsync_count": 376,
+      "fsync_p50_s": 0.0006683075000637473,
+      "fsync_p95_s": 0.002384584000083123,
+      "fsync_max_s": 0.03820812499998283,
+      "host_after": {
+        "loadavg": "6.37 6.36 6.38 2/9807 25634",
+        "memory_pressure": "some avg10=2.94 avg60=3.81 avg300=3.14 total=88164297\nfull avg10=2.94 avg60=3.76 avg300=3.04 total=79928554",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "339"
+      },
+      "elapsed_total_s": 301.3209631669997
+    }
+  },
+  "startup_faults": {
+    "status": "passed",
+    "test_driver_sha256": "d6ef7ab6c32819d9d638fd31fec9047583eb1c9465d0e7fd3db211fdad60da49",
+    "production_driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+    "production_binary_modified": false,
+    "modes": [
+      {
+        "mode": "none",
+        "status": "passed",
+        "startup_exit_code": 0,
+        "attempts": [
+          [
+            32767,
+            32767
+          ]
+        ],
+        "duplicate_closed": true,
+        "readonly_recovery_and_offline_checksums": true
+      },
+      {
+        "mode": "once",
+        "status": "passed",
+        "startup_exit_code": 0,
+        "attempts": [
+          [
+            32767,
+            -12
+          ],
+          [
+            16383,
+            16383
+          ]
+        ],
+        "duplicate_closed": true,
+        "readonly_recovery_and_offline_checksums": true
+      },
+      {
+        "mode": "twice",
+        "status": "passed",
+        "startup_exit_code": 0,
+        "attempts": [
+          [
+            32767,
+            -12
+          ],
+          [
+            16383,
+            -12
+          ],
+          [
+            8191,
+            8191
+          ]
+        ],
+        "duplicate_closed": true,
+        "readonly_recovery_and_offline_checksums": true
+      },
+      {
+        "mode": "all",
+        "status": "passed",
+        "startup_exit_code": 0,
+        "attempts": [
+          [
+            32767,
+            -12
+          ],
+          [
+            16383,
+            -12
+          ],
+          [
+            8191,
+            -12
+          ],
+          [
+            4095,
+            -12
+          ],
+          [
+            2047,
+            -12
+          ],
+          [
+            1023,
+            -12
+          ]
+        ],
+        "duplicate_closed": true,
+        "readonly_recovery_and_offline_checksums": true
+      },
+      {
+        "mode": "fatal",
+        "status": "passed",
+        "startup_exit_code": 1,
+        "attempts": [
+          [
+            32767,
+            -5
+          ]
+        ],
+        "duplicate_closed": true,
+        "readonly_recovery_and_offline_checksums": true
+      },
+      {
+        "mode": "sysinfo",
+        "status": "passed",
+        "startup_exit_code": 1,
+        "attempts": [],
+        "duplicate_closed": true,
+        "readonly_recovery_and_offline_checksums": true
+      }
+    ],
+    "test_only_syscall_wrapper": true
+  },
+  "management_cache": {
+    "driver_sha256": "9c4c3bd29e76086df35442389c0a7b454c2c2165225f0d7777f5bf9ff5c04551",
+    "options": "cache_reads=1",
+    "checks": [
+      "same_size_mtime_held_fd_and_mmap",
+      "hardlink_management_and_fuse_write",
+      "rename_and_unlinked_open_handle",
+      "clone_range_updates_cached_prefix",
+      "encoded_write_refreshes_open_and_reopened_reads",
+      "truncate_and_rename_replacement",
+      "dirty_mmap_before_management_clone",
+      "concurrent_read_replies_and_24_clones",
+      "failed_ioctl_releases_guard",
+      "subvolume_snapshot_delete_and_sync",
+      "normal_unmount_remount"
+    ]
+  },
+  "cache_notification_faults": [
+    {
+      "mode": "pre",
+      "ioctl_EIO": true,
+      "sentinel_consumed": true,
+      "pre_rejected_and_retry_ok": true,
+      "post_disconnected_before_reply": false,
+      "driver_status": 0,
+      "log": "[    0.000000] Linux version 6.6.0 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1 Fri Nov 13 19:34:15 UTC 2026\n[    0.000000] memblock address range: 0x7674000000 - 0x7684000000\n[    0.000000] Zone ranges:\n[    0.000000]   Normal   [mem 0x0000007674000000-0x0000007683ffffff]\n[    0.000000] Movable zone start for each node\n[    0.000000] Early memory node ranges\n[    0.000000]   node   0: [mem 0x0000007674000000-0x0000007683ffffff]\n[    0.000000] Initmem setup node 0 [mem 0x0000007674000000-0x0000007683ffffff]\n[    0.000000] Kernel command line:  mem=256M virtio_mmio.device=352@0x1000000:1\n[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)\n[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)\n[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64640\n[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off\n[    0.000000] Memory: 258136K/262144K available (6898K kernel code, 1663K rwdata, 1205K rodata, 573K init, 337K bss, 4008K reserved, 0K cma-reserved)\n[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1\n[    0.000000] trace event string verifier disabled\n[    0.000000] NR_IRQS: 4096\n[    0.000000] lkl: irqs initialized\n[    0.000000] clocksource: lkl: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns\n[    0.000000] lkl: time and timers initialized (irq2)\n[    0.000014] pid_max: default: 4096 minimum: 301\n[    0.000068] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)\n[    0.000070] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)\n[    0.007686] printk: console [lkl_console0] enabled\n[    0.007753] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns\n[    0.007912] NET: Registered PF_NETLINK/PF_ROUTE protocol family\n[    0.007975] lkl_pci: probe of lkl_pci failed with error -1\n[    0.045251] raid6: skipped pq benchmark and selected int64x8\n[    0.045264] raid6: using intx1 recovery algorithm\n[    0.047061] vgaarb: loaded\n[    0.047089] clocksource: Switched to clocksource lkl\n[    0.047585] NET: Registered PF_INET protocol family\n[    0.047672] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)\n[    0.047784] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)\n[    0.047792] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)\n[    0.047795] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)\n[    0.047817] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)\n[    0.047845] TCP: Hash tables configured (established 2048 bind 2048)\n[    0.047904] UDP hash table entries: 128 (order: 0, 4096 bytes, linear)\n[    0.047910] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes, linear)\n[    0.047942] PCI: CLS 0 bytes, default 32\n[    0.047968] virtio-mmio: Registering device virtio-mmio.0 at 0x1000000-0x100015f, IRQ 1.\n[    0.048199] workingset: timestamp_bits=62 max_order=16 bucket_order=0\n[    0.048338] SGI XFS with ACLs, security attributes, no debug enabled\n[    0.049692] xor: automatically using best checksumming function   8regs     \n[    0.049725] io scheduler mq-deadline registered\n[    0.049728] io scheduler kyber registered\n[    0.068074] virtio_blk virtio0: 1/0/0 default/read/poll queues\n[    0.078150] virtio_blk virtio0: [vda] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)\n[    0.087623] NET: Registered PF_INET6 protocol family\n[    0.094811] Segment Routing with IPv6\n[    0.094825] In-situ OAM (IOAM) with IPv6\n[    0.094848] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver\n[    0.097665] Btrfs loaded, zoned=no, fsverity=no\n[    0.099464] Warning: unable to open an initial console.\n[    0.099477] This architecture does not have kernel memory protection.\n[    0.099483] Run /init as init process\n[    0.102298] BTRFS: device fsid 3682be8d-26f8-40b0-b853-06fb9e8078de devid 1 transid 8 /dev/0000fe00 scanned by host1 (26)\n[    0.102714] BTRFS info (device vda): using crc32c (crc32c-lklhw) checksum algorithm\n[    0.102729] BTRFS info (device vda): using free space tree\n[    0.139267] BTRFS info (device vda): checking UUID tree\nguest fd table reserved for 131072 descriptors\nfuse: writing device: Input/output error\n[    0.174840] reboot: Restarting system\n"
+    },
+    {
+      "mode": "post",
+      "ioctl_EIO": true,
+      "sentinel_consumed": true,
+      "pre_rejected_and_retry_ok": false,
+      "post_disconnected_before_reply": true,
+      "driver_status": 1,
+      "log": "[    0.000000] Linux version 6.6.0 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1 Fri Nov 13 19:34:15 UTC 2026\n[    0.000000] memblock address range: 0x7cc4000000 - 0x7cd4000000\n[    0.000000] Zone ranges:\n[    0.000000]   Normal   [mem 0x0000007cc4000000-0x0000007cd3ffffff]\n[    0.000000] Movable zone start for each node\n[    0.000000] Early memory node ranges\n[    0.000000]   node   0: [mem 0x0000007cc4000000-0x0000007cd3ffffff]\n[    0.000000] Initmem setup node 0 [mem 0x0000007cc4000000-0x0000007cd3ffffff]\n[    0.000000] Kernel command line:  mem=256M virtio_mmio.device=352@0x1000000:1\n[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)\n[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)\n[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64640\n[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off\n[    0.000000] Memory: 258136K/262144K available (6898K kernel code, 1663K rwdata, 1205K rodata, 573K init, 337K bss, 4008K reserved, 0K cma-reserved)\n[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1\n[    0.000000] trace event string verifier disabled\n[    0.000000] NR_IRQS: 4096\n[    0.000000] lkl: irqs initialized\n[    0.000000] clocksource: lkl: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns\n[    0.000000] lkl: time and timers initialized (irq2)\n[    0.000021] pid_max: default: 4096 minimum: 301\n[    0.000088] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)\n[    0.000092] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)\n[    0.009352] printk: console [lkl_console0] enabled\n[    0.009426] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns\n[    0.009648] NET: Registered PF_NETLINK/PF_ROUTE protocol family\n[    0.009722] lkl_pci: probe of lkl_pci failed with error -1\n[    0.051124] raid6: skipped pq benchmark and selected int64x8\n[    0.051141] raid6: using intx1 recovery algorithm\n[    0.051467] vgaarb: loaded\n[    0.051495] clocksource: Switched to clocksource lkl\n[    0.051694] NET: Registered PF_INET protocol family\n[    0.051761] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)\n[    0.051872] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)\n[    0.051878] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)\n[    0.051881] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)\n[    0.051896] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)\n[    0.051911] TCP: Hash tables configured (established 2048 bind 2048)\n[    0.051950] UDP hash table entries: 128 (order: 0, 4096 bytes, linear)\n[    0.051953] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes, linear)\n[    0.051981] PCI: CLS 0 bytes, default 32\n[    0.052004] virtio-mmio: Registering device virtio-mmio.0 at 0x1000000-0x100015f, IRQ 1.\n[    0.055461] workingset: timestamp_bits=62 max_order=16 bucket_order=0\n[    0.055612] SGI XFS with ACLs, security attributes, no debug enabled\n[    0.059819] xor: automatically using best checksumming function   8regs     \n[    0.059866] io scheduler mq-deadline registered\n[    0.059871] io scheduler kyber registered\n[    0.063966] virtio_blk virtio0: 1/0/0 default/read/poll queues\n[    0.065208] virtio_blk virtio0: [vda] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)\n[    0.073463] NET: Registered PF_INET6 protocol family\n[    0.077865] Segment Routing with IPv6\n[    0.077883] In-situ OAM (IOAM) with IPv6\n[    0.077900] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver\n[    0.081699] Btrfs loaded, zoned=no, fsverity=no\n[    0.082000] Warning: unable to open an initial console.\n[    0.082009] This architecture does not have kernel memory protection.\n[    0.082014] Run /init as init process\n[    0.087933] BTRFS: device fsid 1b52f403-677b-4453-af28-8c960c7a1db8 devid 1 transid 8 /dev/0000fe00 scanned by host1 (26)\n[    0.091689] BTRFS info (device vda): using crc32c (crc32c-lklhw) checksum algorithm\n[    0.091716] BTRFS info (device vda): using free space tree\n[    0.100860] BTRFS info (device vda): checking UUID tree\nguest fd table reserved for 131072 descriptors\nfuse: writing device: Input/output error\nmanagement cache invalidation failed after ioctl 0x40049409: Input/output error\nfailed to umount disk: 0: Device or resource busy\n[    1.165157] reboot: Restarting system\n"
+    }
+  ],
+  "ordinary_stat": {
+    "status": "passed",
+    "output": "ordinary stat/lstat/fstat/fstatat and errno match raw syscalls\n"
+  },
+  "preserved_failed_or_interrupted_results": {
+    "device-default-final/result.json": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 402, in main\n    result['phases'][name] = run(b, a.image_dir, a.output/name, a.options, *args)\n                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 335, in device_test\n    assert Path(backing.read_text().strip()).resolve() == image.resolve()\n                ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/eta/python/cpython-3.14.7-linux-aarch64-gnu/lib/python3.14/pathlib/__init__.py\", line 787, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/eta/python/cpython-3.14.7-linux-aarch64-gnu/lib/python3.14/pathlib/__init__.py\", line 771, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/sys/class/block/loop-50-0/loop/backing_file'\n",
+    "acceptance-cache-final/result.json": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 402, in main\n    result['phases'][name] = run(b, a.image_dir, a.output/name, a.options, *args)\n                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 335, in device_test\n    assert Path(backing.read_text().strip()).resolve() == image.resolve()\n                ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/eta/python/cpython-3.14.7-linux-aarch64-gnu/lib/python3.14/pathlib/__init__.py\", line 787, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/eta/python/cpython-3.14.7-linux-aarch64-gnu/lib/python3.14/pathlib/__init__.py\", line 771, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/sys/class/block/loop-50-0/loop/backing_file'\n",
+    "acceptance-default/result.json": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 385, in main\n    result['phases'][name] = run(b, a.image_dir, a.output/name, a.options, *args)\n                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 273, in background_test\n    shown = subprocess.run([shutil.which('sh'), str(b.path/'btrfs'),\n                            'filesystem', 'show', str(m)], check=True, timeout=45,\n                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)\n  File \"/opt/eta/python/cpython-3.14.7-linux-aarch64-gnu/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/usr/bin/sh', '/dev/fusebtrfs-followup/bundle/btrfs', 'filesystem', 'show', '/dev/userspace-release-mount-jdfir3l8/mount']' returned non-zero exit status 1.\n",
+    "data-container-default/result.json": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/test-data-container.py\", line 121, in main\n    assert set(cli.splitlines()) == {'nested/file', 'alias'}, cli\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: /dev/userspace-release-mount-0pdg9vsn/mount/a/alias\n/dev/userspace-release-mount-0pdg9vsn/mount/a/nested/file\n\n",
+    "data-container-default-v2/result.json": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/test-data-container.py\", line 127, in main\n    found, info = paths(ctl, fd, 2**63)\n                  ~~~~~^^^^^^^^^^^^^^^^\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/test-data-container.py\", line 57, in paths\n    control.call(fd, INO_PATHS, args, expected)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/test-data-container.py\", line 39, in call\n    assert (ret, error if ret < 0 else 0) == ((-1, expected) if expected else (0, 0)), (hex(cmd), ret, error, expected)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('0xc0389423', -1, 2, 0)\n",
+    "final-cli/acceptance-default/result.json": "Traceback (most recent call last):\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 385, in main\n    result['phases'][name] = run(b, a.image_dir, a.output/name, a.options, *args)\n                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/release-acceptance.py\", line 310, in device_test\n    name = subprocess.check_output(['losetup', '--find', '--show', str(image)],\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                   text=True, timeout=15).strip()\n                                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/eta/python/cpython-3.14.7-linux-aarch64-gnu/lib/python3.14/subprocess.py\", line 473, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"/opt/eta/python/cpython-3.14.7-linux-aarch64-gnu/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['losetup', '--find', '--show', '/dev/.userspace-release-zcldv5gd/disk.img']' returned non-zero exit status 1.\n"
+  },
+  "soak_cli_variant": "r13 driver and control with pre-r13 CLI; final rebuilt CLI separately validated",
+  "r12_long_tests_inherited": false,
+  "remaining": [
+    "longer sustained tests on the final delivered bundle",
+    "real power-loss and additional Android devices",
+    "larger low-memory working sets can still return ENOMEM",
+    "no controlled throughput or RSS speedup demonstrated"
+  ],
+  "scope": {
+    "userspace_only": true,
+    "test_images_directory": "/dev",
+    "test_partition_sda21_used": false,
+    "native_project_modified": false,
+    "old_cli_automatically_probed_unrelated_host_mount_and_device_metadata": true,
+    "actual_data_volume_written": false,
+    "deployed": false,
+    "pushed": false
+  }
+}

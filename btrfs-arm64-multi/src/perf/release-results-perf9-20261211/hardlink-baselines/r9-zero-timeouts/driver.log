@@ -1,0 +1,314 @@
+FUSE library version: 3.17.4
+nullpath_ok: 0
+[    0.000000] Linux version 6.6.0 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1 Fri Nov 13 19:34:15 UTC 2026
+[    0.000000] memblock address range: 0x7c48000000 - 0x7c58000000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000007c48000000-0x0000007c57ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000007c48000000-0x0000007c57ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000007c48000000-0x0000007c57ffffff]
+[    0.000000] Kernel command line:  mem=256M virtio_mmio.device=352@0x1000000:1
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64640
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 258136K/262144K available (6898K kernel code, 1663K rwdata, 1204K rodata, 572K init, 337K bss, 4008K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] NR_IRQS: 4096
+[    0.000000] lkl: irqs initialized
+[    0.000000] clocksource: lkl: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000000] lkl: time and timers initialized (irq2)
+[    0.000029] pid_max: default: 4096 minimum: 301
+[    0.000099] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.000103] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.006059] printk: console [lkl_console0] enabled
+[    0.006187] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.006411] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.006483] lkl_pci: probe of lkl_pci failed with error -1
+[    0.033029] raid6: skipped pq benchmark and selected int64x8
+[    0.033051] raid6: using intx1 recovery algorithm
+[    0.033297] vgaarb: loaded
+[    0.033327] clocksource: Switched to clocksource lkl
+[    0.033892] NET: Registered PF_INET protocol family
+[    0.033974] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.034081] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.034089] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.034093] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.034108] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.034160] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.034264] UDP hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.034271] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.034307] PCI: CLS 0 bytes, default 32
+[    0.034334] virtio-mmio: Registering device virtio-mmio.0 at 0x1000000-0x100015f, IRQ 1.
+[    0.034786] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[    0.034917] SGI XFS with ACLs, security attributes, no debug enabled
+[    0.035560] xor: automatically using best checksumming function   8regs     
+[    0.035591] io scheduler mq-deadline registered
+[    0.035595] io scheduler kyber registered
+[    0.039677] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.040320] virtio_blk virtio0: [vda] 524288 512-byte logical blocks (268 MB/256 MiB)
+[    0.044365] NET: Registered PF_INET6 protocol family
+[    0.047392] Segment Routing with IPv6
+[    0.047414] In-situ OAM (IOAM) with IPv6
+[    0.047439] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.050836] Btrfs loaded, zoned=no, fsverity=no
+[    0.051131] Warning: unable to open an initial console.
+[    0.051143] This architecture does not have kernel memory protection.
+[    0.051148] Run /init as init process
+[    0.051696] BTRFS: device fsid f3cca4cd-c920-4738-94c3-4973ceefba0d devid 1 transid 8 /dev/0000fe00 scanned by host1 (26)
+[    0.051930] BTRFS info (device vda): using crc32c (crc32c-lklhw) checksum algorithm
+[    0.051938] BTRFS info (device vda): using free space tree
+[    0.054625] BTRFS info (device vda): checking UUID tree
+unique: 2, opcode: INIT (26), nodeid: 0, insize: 104, pid: 0
+INIT: 7.39
+flags=0x73fffffb
+max_readahead=0x00020000
+   INIT: 7.40
+   flags=0x4040f039
+   max_readahead=0x00200000
+   max_write=0x00100000
+   max_background=0
+   congestion_threshold=0
+   time_gran=1
+   unique: 2, success, outsize: 80
+unique: 4, opcode: GETATTR (3), nodeid: 1, insize: 56, pid: 30673
+getattr[NULL] /
+   unique: 4, success, outsize: 120
+unique: 6, opcode: LOOKUP (1), nodeid: 1, insize: 47, pid: 30673
+LOOKUP /source
+getattr[NULL] /source
+   unique: 6, error: -2 (No such file or directory), outsize: 16
+unique: 8, opcode: CREATE (35), nodeid: 1, insize: 63, pid: 30673
+create flags: 0x20241 /source 0100644 umask=0022
+   create[2] flags: 0x20241 /source
+getattr[2] /source
+   NODEID: 2
+   unique: 8, success, outsize: 160
+unique: 10, opcode: ??? (2016), nodeid: 2, insize: 40, pid: 30673
+   unique: 10, error: -38 (Function not implemented), outsize: 16
+unique: 12, opcode: GETATTR (3), nodeid: 2, insize: 56, pid: 30673
+getattr[NULL] /source
+   unique: 12, success, outsize: 120
+unique: 14, opcode: GETXATTR (22), nodeid: 2, insize: 68, pid: 30673
+getxattr /source security.capability 0
+   unique: 14, error: -61 (No data available), outsize: 16
+unique: 16, opcode: WRITE (16), nodeid: 2, insize: 8272, pid: 30673
+write[2] 8192 bytes to 0 flags: 0x20001
+   write[2] 8192 bytes to 0
+   unique: 16, success, outsize: 24
+unique: 18, opcode: FLUSH (25), nodeid: 2, insize: 64, pid: 30673
+   unique: 18, error: -38 (Function not implemented), outsize: 16
+unique: 20, opcode: RELEASE (18), nodeid: 2, insize: 64, pid: 0
+release[2] flags: 0x20001
+   unique: 20, success, outsize: 16
+unique: 22, opcode: LOOKUP (1), nodeid: 1, insize: 47, pid: 30673
+LOOKUP /source
+getattr[NULL] /source
+   NODEID: 2
+   unique: 22, success, outsize: 144
+unique: 24, opcode: LOOKUP (1), nodeid: 1, insize: 46, pid: 30673
+LOOKUP /alias
+getattr[NULL] /alias
+   unique: 24, error: -2 (No such file or directory), outsize: 16
+unique: 26, opcode: LINK (13), nodeid: 1, insize: 54, pid: 30673
+link /source /alias
+getattr[NULL] /alias
+   NODEID: 3
+   unique: 26, success, outsize: 144
+unique: 28, opcode: LOOKUP (1), nodeid: 1, insize: 47, pid: 30673
+LOOKUP /source
+getattr[NULL] /source
+   NODEID: 2
+   unique: 28, success, outsize: 144
+unique: 30, opcode: GETATTR (3), nodeid: 2, insize: 56, pid: 30673
+getattr[NULL] /source
+   unique: 30, success, outsize: 120
+unique: 32, opcode: LOOKUP (1), nodeid: 1, insize: 46, pid: 30673
+LOOKUP /alias
+getattr[NULL] /alias
+   NODEID: 3
+   unique: 32, success, outsize: 144
+unique: 34, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[NULL] /alias
+   unique: 34, success, outsize: 120
+unique: 36, opcode: LOOKUP (1), nodeid: 1, insize: 46, pid: 30673
+LOOKUP /alias
+getattr[NULL] /alias
+   NODEID: 3
+   unique: 36, success, outsize: 144
+unique: 38, opcode: OPEN (14), nodeid: 3, insize: 48, pid: 30673
+open flags: 0x20000 /alias
+   open[2] flags: 0x20000 /alias
+   unique: 38, success, outsize: 32
+unique: 40, opcode: ??? (2016), nodeid: 3, insize: 40, pid: 30673
+   unique: 40, error: -38 (Function not implemented), outsize: 16
+unique: 42, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[NULL] /alias
+   unique: 42, success, outsize: 120
+unique: 44, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[NULL] /alias
+   unique: 44, success, outsize: 120
+unique: 46, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[2] (null)
+   unique: 46, success, outsize: 120
+unique: 48, opcode: READ (15), nodeid: 3, insize: 80, pid: 30673
+read[2] 8192 bytes from 0 flags: 0x20000
+   read[2] 8192 bytes from 0
+   unique: 48, success, outsize: 8208
+unique: 50, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[2] (null)
+   unique: 50, success, outsize: 120
+unique: 52, opcode: LOOKUP (1), nodeid: 1, insize: 47, pid: 30673
+LOOKUP /source
+getattr[NULL] /source
+   NODEID: 2
+   unique: 52, success, outsize: 144
+unique: 54, opcode: OPEN (14), nodeid: 2, insize: 48, pid: 30673
+open flags: 0x20002 /source
+   open[3] flags: 0x20002 /source
+   unique: 54, success, outsize: 32
+unique: 56, opcode: ??? (2016), nodeid: 2, insize: 40, pid: 30673
+   unique: 56, error: -38 (Function not implemented), outsize: 16
+unique: 58, opcode: GETATTR (3), nodeid: 2, insize: 56, pid: 30673
+getattr[NULL] /source
+   unique: 58, success, outsize: 120
+unique: 60, opcode: GETXATTR (22), nodeid: 2, insize: 68, pid: 30673
+getxattr /source security.capability 0
+   unique: 60, error: -61 (No data available), outsize: 16
+unique: 62, opcode: WRITE (16), nodeid: 2, insize: 8272, pid: 30673
+write[3] 8192 bytes to 0 flags: 0x20002
+   write[3] 8192 bytes to 0
+   unique: 62, success, outsize: 24
+unique: 64, opcode: FSYNC (20), nodeid: 2, insize: 56, pid: 30673
+fsync[3] datasync: 0
+   unique: 64, success, outsize: 16
+unique: 66, opcode: RELEASE (18), nodeid: 2, insize: 64, pid: 0
+release[3] flags: 0x20002
+   unique: 66, success, outsize: 16
+unique: 68, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[2] (null)
+   unique: 68, success, outsize: 120
+unique: 70, opcode: LOOKUP (1), nodeid: 1, insize: 46, pid: 30673
+LOOKUP /alias
+getattr[NULL] /alias
+   NODEID: 3
+   unique: 70, success, outsize: 144
+unique: 72, opcode: OPEN (14), nodeid: 3, insize: 48, pid: 30673
+open flags: 0x20000 /alias
+   open[3] flags: 0x20000 /alias
+   unique: 72, success, outsize: 32
+unique: 74, opcode: ??? (2016), nodeid: 3, insize: 40, pid: 30673
+   unique: 74, error: -38 (Function not implemented), outsize: 16
+unique: 76, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[NULL] /alias
+   unique: 76, success, outsize: 120
+unique: 78, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[3] (null)
+   unique: 78, success, outsize: 120
+unique: 80, opcode: READ (15), nodeid: 3, insize: 80, pid: 30673
+read[3] 8192 bytes from 0 flags: 0x20000
+   read[3] 8192 bytes from 0
+   unique: 80, success, outsize: 8208
+unique: 82, opcode: GETATTR (3), nodeid: 3, insize: 56, pid: 30673
+getattr[3] (null)
+   unique: 82, success, outsize: 120
+unique: 84, opcode: RELEASE (18), nodeid: 3, insize: 64, pid: 0
+release[3] flags: 0x20000
+   unique: 84, success, outsize: 16
+unique: 86, opcode: LOOKUP (1), nodeid: 1, insize: 47, pid: 30673
+LOOKUP /source
+getattr[NULL] /source
+   NODEID: 2
+   unique: 86, success, outsize: 144
+unique: 88, opcode: OPEN (14), nodeid: 2, insize: 48, pid: 30673
+open flags: 0x20000 /source
+   open[3] flags: 0x20000 /source
+   unique: 88, success, outsize: 32
+unique: 90, opcode: ??? (2016), nodeid: 2, insize: 40, pid: 30673
+   unique: 90, error: -38 (Function not implemented), outsize: 16
+unique: 92, opcode: GETATTR (3), nodeid: 2, insize: 56, pid: 30673
+getattr[NULL] /source
+   unique: 92, success, outsize: 120
+unique: 94, opcode: GETATTR (3), nodeid: 2, insize: 56, pid: 30673
+getattr[3] (null)
+   unique: 94, success, outsize: 120
+unique: 96, opcode: READ (15), nodeid: 2, insize: 80, pid: 30673
+read[3] 8192 bytes from 0 flags: 0x20000
+   read[3] 8192 bytes from 0
+   unique: 96, success, outsize: 8208
+unique: 98, opcode: GETATTR (3), nodeid: 2, insize: 56, pid: 30673
+getattr[3] (null)
+   unique: 98, success, outsize: 120
+unique: 100, opcode: RELEASE (18), nodeid: 2, insize: 64, pid: 0
+release[3] flags: 0x20000
+   unique: 100, success, outsize: 16
+unique: 102, opcode: RELEASE (18), nodeid: 3, insize: 64, pid: 0
+release[2] flags: 0x20000
+   unique: 102, success, outsize: 16
+unique: 104, opcode: STATFS (17), nodeid: 1, insize: 40, pid: 30842
+statfs /
+   unique: 104, success, outsize: 96
+[    0.066581] reboot: Restarting system
+[    0.000000] Linux version 6.6.0 (nixbld@localhost) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.46) #1 Fri Nov 13 19:34:15 UTC 2026
+[    0.000000] memblock address range: 0x7238000000 - 0x7248000000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000007238000000-0x0000007247ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000007238000000-0x0000007247ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000007238000000-0x0000007247ffffff]
+[    0.000000] Kernel command line:  mem=256M virtio_mmio.device=352@0x1000000:1
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64640
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 258136K/262144K available (6898K kernel code, 1663K rwdata, 1204K rodata, 572K init, 337K bss, 4008K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] NR_IRQS: 4096
+[    0.000000] lkl: irqs initialized
+[    0.000000] clocksource: lkl: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000000] lkl: time and timers initialized (irq2)
+[    0.000029] pid_max: default: 4096 minimum: 301
+[    0.000092] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.000096] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.005957] printk: console [lkl_console0] enabled
+[    0.006059] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.006246] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.006383] lkl_pci: probe of lkl_pci failed with error -1
+[    0.034276] raid6: skipped pq benchmark and selected int64x8
+[    0.034296] raid6: using intx1 recovery algorithm
+[    0.034701] vgaarb: loaded
+[    0.034731] clocksource: Switched to clocksource lkl
+[    0.034968] NET: Registered PF_INET protocol family
+[    0.035046] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.035150] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.035159] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.035162] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.035177] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.035203] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.035254] UDP hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.035262] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes, linear)
+[    0.035295] PCI: CLS 0 bytes, default 32
+[    0.035317] virtio-mmio: Registering device virtio-mmio.0 at 0x1000000-0x100015f, IRQ 1.
+[    0.036093] workingset: timestamp_bits=62 max_order=16 bucket_order=0
+[    0.036216] SGI XFS with ACLs, security attributes, no debug enabled
+[    0.036694] xor: automatically using best checksumming function   8regs     
+[    0.036727] io scheduler mq-deadline registered
+[    0.036731] io scheduler kyber registered
+[    0.043200] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.043294] virtio_blk virtio0: [vda] 524288 512-byte logical blocks (268 MB/256 MiB)
+[    0.057293] NET: Registered PF_INET6 protocol family
+[    0.057867] Segment Routing with IPv6
+[    0.057883] In-situ OAM (IOAM) with IPv6
+[    0.057905] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.060912] Btrfs loaded, zoned=no, fsverity=no
+[    0.061247] Warning: unable to open an initial console.
+[    0.061255] This architecture does not have kernel memory protection.
+[    0.061260] Run /init as init process
+[    0.061946] BTRFS: device fsid f3cca4cd-c920-4738-94c3-4973ceefba0d devid 1 transid 9 /dev/0000fe00 scanned by host1 (26)
+[    0.062170] BTRFS info (device vda): using crc32c (crc32c-lklhw) checksum algorithm
+[    0.062180] BTRFS info (device vda): using free space tree
+[    0.075251] reboot: Restarting system

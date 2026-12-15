@@ -1,0 +1,1911 @@
+{
+  "version": "0.3-perf12-20261212",
+  "status": "local_candidate_validated",
+  "ready_for_release": false,
+  "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+  "control_sha256": "3b6b5cafe6886b3436e91767824e14cfd02c1f9c7b97ed40285aaa1dc4b84b7a",
+  "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+  "low_memory_matrix": [
+    {
+      "name": "final-64-default",
+      "memory_MiB": 64,
+      "files_per_round": 16384,
+      "rounds": 4,
+      "hold_all_lookup_references": false,
+      "options": "",
+      "reserved_slots": 32768,
+      "maximum_observed_nodes": 16515,
+      "maximum_observed_guest_fd": 16518,
+      "reclaimed_nodes": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "final-64-cache",
+      "memory_MiB": 64,
+      "files_per_round": 16384,
+      "rounds": 4,
+      "hold_all_lookup_references": false,
+      "options": "cache_reads=1",
+      "reserved_slots": 32768,
+      "maximum_observed_nodes": 16515,
+      "maximum_observed_guest_fd": 16518,
+      "reclaimed_nodes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "final-64-cache-held",
+      "memory_MiB": 64,
+      "files_per_round": 16384,
+      "rounds": 4,
+      "hold_all_lookup_references": true,
+      "options": "cache_reads=1",
+      "reserved_slots": 32768,
+      "maximum_observed_nodes": 16515,
+      "maximum_observed_guest_fd": 16518,
+      "reclaimed_nodes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "final-128-default-held",
+      "memory_MiB": 128,
+      "files_per_round": 16384,
+      "rounds": 2,
+      "hold_all_lookup_references": true,
+      "options": "",
+      "reserved_slots": 65536,
+      "maximum_observed_nodes": 16515,
+      "maximum_observed_guest_fd": 16518,
+      "reclaimed_nodes": [
+        2,
+        2
+      ],
+      "status": "passed"
+    }
+  ],
+  "final_runtime_tests": {
+    "final-64-default": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 16.505029109001043,
+          "created": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:18Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 76084,
+            "VmRSS_KiB": 76084,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:22Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49359,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 76100,
+            "VmRSS_KiB": 76100,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:24Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 76100,
+            "VmRSS_KiB": 76100,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:24Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 2,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 76100,
+            "VmRSS_KiB": 76100,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 11.695340621001378,
+          "created": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:30Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76132,
+            "VmRSS_KiB": 76132,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:34Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76132,
+            "VmRSS_KiB": 76132,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:35Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76132,
+            "VmRSS_KiB": 76132,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:35Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 3,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76132,
+            "VmRSS_KiB": 76132,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "seconds": 11.755185100002564,
+          "created": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:42Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16345,
+            "lookups": 32480,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16348,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 76144,
+            "VmRSS_KiB": 76144,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:45Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49061,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16517,
+            "last_node_id": 49716,
+            "VmHWM_KiB": 76144,
+            "VmRSS_KiB": 76144,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:47Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 135,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16381,
+            "last_node_id": 49716,
+            "VmHWM_KiB": 76144,
+            "VmRSS_KiB": 76144,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:47Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 49716,
+            "VmHWM_KiB": 76144,
+            "VmRSS_KiB": 76144,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "seconds": 12.020435777001694,
+          "created": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:54Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 66230,
+            "VmHWM_KiB": 75404,
+            "VmRSS_KiB": 73540,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:58Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 66230,
+            "VmHWM_KiB": 75404,
+            "VmRSS_KiB": 73540,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:59Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 296,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 66230,
+            "VmHWM_KiB": 75404,
+            "VmRSS_KiB": 73540,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 21343,
+            "utc": "2026-12-12T04:07:59Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 2,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 4,
+            "last_node_id": 66230,
+            "VmHWM_KiB": 75404,
+            "VmRSS_KiB": 73540,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "",
+      "global_cache_drop": false,
+      "hold_lookup_references": false,
+      "status": "passed",
+      "baseline": {
+        "pid": 21343,
+        "utc": "2026-12-12T04:07:07Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 21752,
+        "VmRSS_KiB": 21752,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "final-64-cache": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 12.031757338998432,
+          "created": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:06Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 79072,
+            "VmRSS_KiB": 79072,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:10Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 79104,
+            "VmRSS_KiB": 79104,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:12Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 296,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 79104,
+            "VmRSS_KiB": 79104,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:12Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 2,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 79104,
+            "VmRSS_KiB": 79104,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 11.93620046399883,
+          "created": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:18Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32778,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 79296,
+            "VmRSS_KiB": 79296,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:22Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49359,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:23Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:24Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 3,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "seconds": 12.095779057999607,
+          "created": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:30Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32779,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:34Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49360,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:36Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 298,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:36Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 4,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "seconds": 11.807281088997115,
+          "created": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:42Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32780,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:46Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49361,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:47Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 299,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 7377,
+            "utc": "2026-12-12T04:08:47Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 5,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 79312,
+            "VmRSS_KiB": 79312,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=1",
+      "global_cache_drop": false,
+      "hold_lookup_references": false,
+      "status": "passed",
+      "baseline": {
+        "pid": 7377,
+        "utc": "2026-12-12T04:08:00Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 24068,
+        "VmRSS_KiB": 24068,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "final-64-cache-held": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 12.050312912000663,
+          "created": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:05:52Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 75788,
+            "VmRSS_KiB": 75788,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:05:56Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 75804,
+            "VmRSS_KiB": 75804,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:05:58Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 296,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 75804,
+            "VmRSS_KiB": 75804,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:05:58Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 2,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 75804,
+            "VmRSS_KiB": 75804,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 12.066205569000886,
+          "created": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:04Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32778,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76060,
+            "VmRSS_KiB": 76060,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:08Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49359,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76064,
+            "VmRSS_KiB": 76064,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:10Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:10Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 3,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "seconds": 12.465793276001932,
+          "created": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:16Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32779,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:20Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49360,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:22Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 299,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:22Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 4,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "seconds": 11.777850099999341,
+          "created": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:28Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32780,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:32Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49361,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:34Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 299,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 30662,
+            "utc": "2026-12-12T04:06:34Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 5,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 76068,
+            "VmRSS_KiB": 76068,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=1",
+      "global_cache_drop": false,
+      "hold_lookup_references": true,
+      "status": "passed",
+      "baseline": {
+        "pid": 30662,
+        "utc": "2026-12-12T04:05:46Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 20624,
+        "VmRSS_KiB": 20624,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "final-128-default-held": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 10.785692912999366,
+          "created": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:08:53Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 143640,
+            "VmRSS_KiB": 143640,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:08:57Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49357,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 143720,
+            "VmRSS_KiB": 143720,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:08:59Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 295,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 143720,
+            "VmRSS_KiB": 143720,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:08:59Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 2,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 143720,
+            "VmRSS_KiB": 143720,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 10.735851090001233,
+          "created": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:09:04Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 143784,
+            "VmRSS_KiB": 143784,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:09:08Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 143784,
+            "VmRSS_KiB": 143784,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:09:09Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 296,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 143784,
+            "VmRSS_KiB": 143784,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 20890,
+            "utc": "2026-12-12T04:09:09Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 3,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 143784,
+            "VmRSS_KiB": 143784,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 128,
+      "options": "",
+      "global_cache_drop": false,
+      "hold_lookup_references": true,
+      "status": "passed",
+      "baseline": {
+        "pid": 20890,
+        "utc": "2026-12-12T04:08:48Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 25164,
+        "VmRSS_KiB": 25164,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "stat-default": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 2097281,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 2097281,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 2097281,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-12 04:09 a/\n-rw-r----- root/root      8192 2026-12-12 04:09 a/file\nhrw-r----- root/root         0 2026-12-12 04:09 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-12 04:09 b/\n-rw-r----- root/root      8192 2026-12-12 04:09 b/file\nhrw-r----- root/root         0 2026-12-12 04:09 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-12 04:09 snapshot/\n-rw-r--r-- root/root      8192 2026-12-12 04:09 snapshot/file\nhrw-r--r-- root/root         0 2026-12-12 04:09 snapshot/alias link to snapshot/file\n"
+    },
+    "stat-cache": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=1",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 2097283,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 2097283,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 2097283,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-12 04:06 a/\n-rw-r----- root/root      8192 2026-12-12 04:06 a/file\nhrw-r----- root/root         0 2026-12-12 04:06 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-12 04:06 b/\n-rw-r----- root/root      8192 2026-12-12 04:06 b/file\nhrw-r----- root/root         0 2026-12-12 04:06 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-12 04:06 snapshot/\n-rw-r--r-- root/root      8192 2026-12-12 04:06 snapshot/file\nhrw-r--r-- root/root         0 2026-12-12 04:06 snapshot/alias link to snapshot/file\n"
+    },
+    "stat-strict": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "options": "cache_reads=1,attr_timeout=0,entry_timeout=0",
+      "status": "passed",
+      "checks": [
+        "stat_distinguishes_subvolumes_and_snapshot_but_unifies_real_hardlinks",
+        "tar_roundtrip_keeps_three_contents_and_each_hardlink_pair",
+        "cp_archive_keeps_three_contents_and_each_hardlink_pair",
+        "inode_stable_for_open_renamed_and_unlinked_file_not_reused_on_recreate",
+        "readonly_remount_preserves_contents_and_hardlinks",
+        "offline_readonly_metadata_and_data_checksums"
+      ],
+      "stats": {
+        "a": {
+          "ino": 3,
+          "dev": 2097281,
+          "nlink": 2
+        },
+        "b": {
+          "ino": 5,
+          "dev": 2097281,
+          "nlink": 2
+        },
+        "snapshot": {
+          "ino": 7,
+          "dev": 2097281,
+          "nlink": 2
+        }
+      },
+      "guest_identity": {
+        "a": {
+          "dev": 14,
+          "ino": 257
+        },
+        "b": {
+          "dev": 15,
+          "ino": 257
+        },
+        "snapshot": {
+          "dev": 16,
+          "ino": 257
+        }
+      },
+      "tar_listing": "drwxr-xr-x root/root         0 2026-12-12 04:09 a/\n-rw-r----- root/root      8192 2026-12-12 04:09 a/file\nhrw-r----- root/root         0 2026-12-12 04:09 a/alias link to a/file\ndrwxr-xr-x root/root         0 2026-12-12 04:09 b/\n-rw-r----- root/root      8192 2026-12-12 04:09 b/file\nhrw-r----- root/root         0 2026-12-12 04:09 b/alias link to b/file\ndrwxr-xr-x root/root         0 2026-12-12 04:09 snapshot/\n-rw-r--r-- root/root      8192 2026-12-12 04:09 snapshot/file\nhrw-r--r-- root/root         0 2026-12-12 04:09 snapshot/alias link to snapshot/file\n"
+    },
+    "inode-default": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "options": "",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "inode-cache": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "options": "cache_reads=1",
+      "backend": "tmpfs image",
+      "checks": [
+        "fsynced_pwrite_before_dirty_mmap",
+        "dirty_mmap_before_pwrite",
+        "truncate_and_extend_shared_mapping",
+        "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+        "renamed_directory_handle_and_relative_create",
+        "symlink_metadata_and_xattrs_do_not_follow_target",
+        "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+        "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+        "1536_live_lookup_references_and_readdirplus",
+        "readonly_remount_and_offline_data_checksums"
+      ],
+      "status": "passed"
+    },
+    "mmap-default": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "options": "",
+      "operations": [
+        "fault clean MAP_SHARED alias page containing A",
+        "pwrite source bytes [0,64) with B, fsync source",
+        "write mmap alias bytes [2048,2112) with C, msync and fsync alias"
+      ],
+      "remount_matches_expected": true,
+      "fsynced_prefix_preserved": true,
+      "mmap_range_preserved": true,
+      "actual_prefix_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+      "expected_sha256": "893b2084f6bbef195d5fea50b0022c7c839006dc488f819e66fd681a0a181dff",
+      "actual_sha256": "893b2084f6bbef195d5fea50b0022c7c839006dc488f819e66fd681a0a181dff",
+      "offline_data_checksums_passed": true,
+      "status": "passed"
+    },
+    "mmap-cache": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "options": "cache_reads=1",
+      "operations": [
+        "fault clean MAP_SHARED alias page containing A",
+        "pwrite source bytes [0,64) with B, fsync source",
+        "write mmap alias bytes [2048,2112) with C, msync and fsync alias"
+      ],
+      "remount_matches_expected": true,
+      "fsynced_prefix_preserved": true,
+      "mmap_range_preserved": true,
+      "actual_prefix_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+      "expected_sha256": "893b2084f6bbef195d5fea50b0022c7c839006dc488f819e66fd681a0a181dff",
+      "actual_sha256": "893b2084f6bbef195d5fea50b0022c7c839006dc488f819e66fd681a0a181dff",
+      "offline_data_checksums_passed": true,
+      "status": "passed"
+    },
+    "backup": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "options": "cache_reads=1",
+      "host_before": {
+        "loadavg": "5.99 5.94 6.05 2/11080 29355",
+        "memory_pressure": "some avg10=0.01 avg60=0.09 avg300=0.46 total=194637105\nfull avg10=0.01 avg60=0.09 avg300=0.43 total=162894033",
+        "battery_capacity": "78",
+        "battery_status": "Discharging",
+        "battery_temp": "269"
+      },
+      "status": "passed",
+      "phases": {
+        "backup": {
+          "full_stream_bytes": 8824617,
+          "incremental_stream_bytes": 136026,
+          "full_stream_sha256": "bede5535ba1130e75e33c448e1e2aa143e6ed693fda9d461774238dc4de7ce58",
+          "incremental_stream_sha256": "6b3102052161901f10fd3aedcb9be2b1409fe8ad1015a2d9d1236b6d81c51560",
+          "checks": [
+            "full_send_receive",
+            "incremental_send_receive",
+            "file_contents_modes_xattrs_symlinks_hardlinks",
+            "parent_snapshot_preserved",
+            "both_remounts_and_offline_checksums"
+          ]
+        }
+      },
+      "host_after": {
+        "loadavg": "5.99 5.94 6.05 7/11084 30039",
+        "memory_pressure": "some avg10=0.19 avg60=0.12 avg300=0.46 total=194641913\nfull avg10=0.19 avg60=0.12 avg300=0.43 total=162898730",
+        "battery_capacity": "78",
+        "battery_status": "Discharging",
+        "battery_temp": "269"
+      },
+      "elapsed_s": 1.2379972909984645
+    },
+    "background": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "options": "",
+      "host_before": {
+        "loadavg": "5.99 5.94 6.05 3/11084 30082",
+        "memory_pressure": "some avg10=0.19 avg60=0.12 avg300=0.46 total=194641944\nfull avg10=0.19 avg60=0.12 avg300=0.43 total=162898762",
+        "battery_capacity": "78",
+        "battery_status": "Discharging",
+        "battery_temp": "269"
+      },
+      "status": "passed",
+      "phases": {
+        "background": {
+          "checks": [
+            "failed_start_returns_error_without_mount",
+            "background_returns_only_after_ready",
+            "delivered_shell_wrappers",
+            "sync_unmount_daemon_exit_remount_and_offline_check"
+          ]
+        }
+      },
+      "host_after": {
+        "loadavg": "5.99 5.94 6.05 3/11082 30429",
+        "memory_pressure": "some avg10=0.19 avg60=0.12 avg300=0.46 total=194642024\nfull avg10=0.19 avg60=0.12 avg300=0.43 total=162898800",
+        "battery_capacity": "78",
+        "battery_status": "Discharging",
+        "battery_temp": "269"
+      },
+      "elapsed_s": 0.24495177100106957
+    },
+    "runtime": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "libfuse_sha256": "0fe60dafa682d3dbd7b50ce1726f59de3cebb96e282d92c5e8532c32b8f0a878",
+      "private_mount_namespace": true,
+      "writable_mtab": true,
+      "utab_present": true,
+      "status": "passed",
+      "bookkeeping_files_unchanged": true,
+      "mount_unmount_remount_and_offline_checksums": true
+    },
+    "management-cache": {
+      "driver_sha256": "3f351dbd86fb2f1ea071cfba7e70ddb18b8cb158d65e7952a96832d32b166da4",
+      "options": "cache_reads=1",
+      "checks": [
+        "same_size_mtime_held_fd_and_mmap",
+        "hardlink_management_and_fuse_write",
+        "rename_and_unlinked_open_handle",
+        "clone_range_updates_cached_prefix",
+        "encoded_write_refreshes_open_and_reopened_reads",
+        "truncate_and_rename_replacement",
+        "dirty_mmap_before_management_clone",
+        "concurrent_read_replies_and_24_clones",
+        "failed_ioctl_releases_guard",
+        "subvolume_snapshot_delete_and_sync",
+        "normal_unmount_remount"
+      ]
+    }
+  },
+  "r11_current_baselines": {
+    "baseline-r11-64-cache": {
+      "driver_sha256": "c1c45e68c058aecb8e5d82429fde5f6517d40098d4b2db7a821645c7909dff09",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 12.575663381001505,
+          "created": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:36Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77488,
+            "VmRSS_KiB": 77488,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:40Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77552,
+            "VmRSS_KiB": 77552,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:42Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77552,
+            "VmRSS_KiB": 77552,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:42Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 2,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77552,
+            "VmRSS_KiB": 77552,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 11.581713902000047,
+          "created": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:48Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32777,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 77568,
+            "VmRSS_KiB": 77568,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:52Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49358,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 77568,
+            "VmRSS_KiB": 77568,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:53Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 297,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 77568,
+            "VmRSS_KiB": 77568,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:04:53Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 3,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 33028,
+            "VmHWM_KiB": 77568,
+            "VmRSS_KiB": 77568,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "seconds": 12.046112496002024,
+          "created": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:00Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32779,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 77600,
+            "VmRSS_KiB": 77600,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:04Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 49360,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 77600,
+            "VmRSS_KiB": 77600,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:05Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 298,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 77600,
+            "VmRSS_KiB": 77600,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:05Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 4,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 49541,
+            "VmHWM_KiB": 77600,
+            "VmRSS_KiB": 77600,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "seconds": 13.076533848998224,
+          "created": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:12Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 14470,
+            "lookups": 28830,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16078,
+            "last_node_id": 66054,
+            "VmHWM_KiB": 76896,
+            "VmRSS_KiB": 74964,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:17Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 45412,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 68178,
+            "VmHWM_KiB": 76896,
+            "VmRSS_KiB": 74964,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:18Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 36,
+            "lookups": 140,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 493,
+            "last_node_id": 68178,
+            "VmHWM_KiB": 76896,
+            "VmRSS_KiB": 74964,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 12425,
+            "utc": "2026-12-12T04:05:18Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 2,
+            "lookups": 5,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 5,
+            "last_node_id": 68178,
+            "VmHWM_KiB": 76896,
+            "VmRSS_KiB": 74964,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=1",
+      "global_cache_drop": false,
+      "hold_lookup_references": false,
+      "status": "passed",
+      "baseline": {
+        "pid": 12425,
+        "utc": "2026-12-12T04:04:29Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 21928,
+        "VmRSS_KiB": 21928,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    },
+    "baseline-r11-64-cache-held": {
+      "driver_sha256": "c1c45e68c058aecb8e5d82429fde5f6517d40098d4b2db7a821645c7909dff09",
+      "files_per_round": 16384,
+      "rounds": [
+        {
+          "cycle": 0,
+          "seconds": 11.406600881000486,
+          "created": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:00Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16515,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77860,
+            "VmRSS_KiB": 77860,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:04Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49356,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77892,
+            "VmRSS_KiB": 77892,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:05Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 295,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77892,
+            "VmRSS_KiB": 77892,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:05Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 16515,
+            "VmHWM_KiB": 77892,
+            "VmRSS_KiB": 77892,
+            "VmSwap_KiB": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "seconds": 12.406929266002408,
+          "created": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:12Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 32776,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 78084,
+            "VmRSS_KiB": 78084,
+            "VmSwap_KiB": 0
+          },
+          "scanned": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:16Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 16514,
+            "lookups": 49357,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 16518,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 78084,
+            "VmRSS_KiB": 78084,
+            "VmSwap_KiB": 0
+          },
+          "deleted_with_32_live_mmaps": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:18Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 35,
+            "lookups": 296,
+            "opens": 32,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 39,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 78084,
+            "VmRSS_KiB": 78084,
+            "VmSwap_KiB": 0
+          },
+          "reclaimed": {
+            "pid": 31743,
+            "utc": "2026-12-12T04:04:18Z",
+            "approximate": true,
+            "consistent": true,
+            "nodes": 1,
+            "lookups": 1,
+            "opens": 0,
+            "zero_ref_nodes": 0,
+            "max_guest_fd": 3,
+            "last_node_id": 33029,
+            "VmHWM_KiB": 78084,
+            "VmRSS_KiB": 78084,
+            "VmSwap_KiB": 0
+          }
+        }
+      ],
+      "memory_MiB": 64,
+      "options": "cache_reads=1",
+      "global_cache_drop": false,
+      "hold_lookup_references": true,
+      "status": "passed",
+      "baseline": {
+        "pid": 31743,
+        "utc": "2026-12-12T04:03:54Z",
+        "approximate": true,
+        "consistent": true,
+        "nodes": 1,
+        "lookups": 1,
+        "opens": 0,
+        "zero_ref_nodes": 0,
+        "max_guest_fd": 3,
+        "last_node_id": 1,
+        "VmHWM_KiB": 22460,
+        "VmRSS_KiB": 22460,
+        "VmSwap_KiB": 0
+      },
+      "progress": {
+        "phase": "readonly_remount"
+      },
+      "checks": [
+        "all_created_data_verified",
+        "unlink_and_hardlink_with_live_fd_mmap",
+        "nodes_return_to_baseline_each_round",
+        "no_zero_reference_node_retention",
+        "readonly_remount_and_offline_data_checksums"
+      ]
+    }
+  },
+  "historical_failure": {
+    "path": "historical-r11-failure",
+    "status": "failed_ENOMEM",
+    "allocation_order": 6,
+    "requested_contiguous_KiB": 256,
+    "free_KiB": 4352,
+    "largest_free_block_KiB": 128,
+    "not_reproduced_in_current_r11_baselines": true
+  },
+  "prototype": {
+    "path": "lifetime-64-cache",
+    "version_label": "r11_plus_reserve",
+    "driver_sha256": "801b5ccd92596e62c53c6c57c6fc1445f2c89722fbd4f451373b6080aa05acbe",
+    "counted_in_final_matrix": false
+  },
+  "limitations": [
+    "reservation does not reduce inode/dentry/O_PATH memory costs",
+    "larger working sets can still return ENOMEM",
+    "no controlled throughput or RSS improvement established",
+    "fallback allocation path not fault-injected",
+    "no real power-loss or additional Android-device validation",
+    "r11 long tests are not r12 evidence"
+  ],
+  "scope": {
+    "userspace_only": true,
+    "test_images_directory": "/dev",
+    "NewData_accessed": false,
+    "native_project_modified": false,
+    "deployed": false,
+    "pushed": false
+  }
+}

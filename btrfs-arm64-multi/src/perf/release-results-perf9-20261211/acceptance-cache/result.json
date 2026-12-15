@@ -1,0 +1,110 @@
+{
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "options": "cache_reads=1",
+  "host_before": {
+    "loadavg": "5.20 6.89 7.66 2/11270 5217",
+    "memory_pressure": "some avg10=0.11 avg60=0.78 avg300=1.55 total=384732007\nfull avg10=0.10 avg60=0.74 avg300=1.38 total=340881673",
+    "battery_capacity": "53",
+    "battery_status": "Discharging",
+    "battery_temp": "331"
+  },
+  "status": "passed",
+  "phases": {
+    "crash": {
+      "cycles": [
+        {
+          "cycle": 0,
+          "dirty_writer": false,
+          "acknowledged_files_verified": 5,
+          "recovery_and_offline_data_checksums": true
+        },
+        {
+          "cycle": 1,
+          "dirty_writer": true,
+          "acknowledged_files_verified": 8,
+          "recovery_and_offline_data_checksums": true
+        },
+        {
+          "cycle": 2,
+          "dirty_writer": false,
+          "acknowledged_files_verified": 11,
+          "recovery_and_offline_data_checksums": true
+        },
+        {
+          "cycle": 3,
+          "dirty_writer": true,
+          "acknowledged_files_verified": 14,
+          "recovery_and_offline_data_checksums": true
+        },
+        {
+          "cycle": 4,
+          "dirty_writer": false,
+          "acknowledged_files_verified": 17,
+          "recovery_and_offline_data_checksums": true
+        },
+        {
+          "cycle": 5,
+          "dirty_writer": true,
+          "acknowledged_files_verified": 20,
+          "recovery_and_offline_data_checksums": true
+        }
+      ],
+      "checks": [
+        "fsync_acknowledged_data_and_namespace_survived_SIGKILL",
+        "snapshot_anchor_unchanged",
+        "every_recovery_offline_checked"
+      ]
+    },
+    "space": {
+      "enospc_errno": 28,
+      "bytes_written_before_enospc": 181403648,
+      "checks": [
+        "guest_ENOSPC_at_128_MiB_LKL_memory",
+        "anchor_preserved",
+        "delete_sync_and_write_recovery",
+        "remount_and_offline_checksums"
+      ]
+    },
+    "backup": {
+      "full_stream_bytes": 8824617,
+      "incremental_stream_bytes": 136026,
+      "full_stream_sha256": "3aa5424440d24503a0b091f9f604e936c3e73b2148a7f58786558d3cedeb21e2",
+      "incremental_stream_sha256": "c5362e57e966b15789656bdc64c2081d16d37cf7ab758d6cf7d412528f33b928",
+      "checks": [
+        "full_send_receive",
+        "incremental_send_receive",
+        "file_contents_modes_xattrs_symlinks_hardlinks",
+        "parent_snapshot_preserved",
+        "both_remounts_and_offline_checksums"
+      ]
+    },
+    "background": {
+      "checks": [
+        "failed_start_returns_error_without_mount",
+        "background_returns_only_after_ready",
+        "delivered_shell_wrappers",
+        "sync_unmount_daemon_exit_remount_and_offline_check"
+      ]
+    },
+    "device": {
+      "checks": [
+        "two_devices_online_add",
+        "272_MiB_data_and_snapshot",
+        "assemble_two_members_and_verify",
+        "online_remove",
+        "single_member_remount_and_offline_checksums"
+      ],
+      "data_sha256": "a05c0fa25e22f1cbbe8805581954eb7b5eaf8043a54d38ebf283cceaa11a65ad",
+      "before": "Label: none  uuid: 59efed46-388b-4c94-bd7f-f7017ba7835e\n\tTotal devices 2 FS bytes used 272.50MiB\n\tdevid    1 size 512.00MiB used 200.00MiB path /dev/block/loop51\n\tdevid    2 size 512.00MiB used 224.00MiB path /dev/block/loop52\n",
+      "after": "Label: none  uuid: 59efed46-388b-4c94-bd7f-f7017ba7835e\n\tTotal devices 1 FS bytes used 272.52MiB\n\tdevid    1 size 512.00MiB used 456.00MiB path /dev/block/loop51\n"
+    }
+  },
+  "host_after": {
+    "loadavg": "5.02 6.80 7.62 4/11233 17972",
+    "memory_pressure": "some avg10=8.76 avg60=2.81 avg300=1.97 total=386229378\nfull avg10=8.63 avg60=2.75 avg300=1.80 total=342346791",
+    "battery_capacity": "53",
+    "battery_status": "Discharging",
+    "battery_temp": "329"
+  },
+  "elapsed_s": 12.81508640100219
+}

@@ -183,6 +183,7 @@ def main():
     parser.add_argument('--profile-library', type=Path)
     parser.add_argument('--wait-library', type=Path)
     parser.add_argument('--debug', action='store_true')
+    parser.add_argument('--options', default='')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if min(args.files, args.repeats, args.scans, args.sync_files, args.memory) < 1:
@@ -203,6 +204,7 @@ def main():
     result = {'label': args.label, 'clients': args.clients, 'files': args.files,
               'repeats': args.repeats, 'scans': args.scans, 'memory_MiB': args.memory,
               'image_MiB': args.image_mib,
+              'options': args.options,
               'driver_sha256': hashlib.sha256(driver.read_bytes()).hexdigest(),
               'diagnostic': bool(args.profile_library or args.wait_library or args.debug),
               'harness_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -239,7 +241,8 @@ def main():
                 env['LD_PRELOAD'] = ':'.join(preloads)
             proc = subprocess.Popen(command(driver, image, mount, '-s', '-f',
                                             *(['-d'] if args.debug else []), '-o',
-                                            f'type=btrfs,mb={args.memory}'),
+                                            f'type=btrfs,mb={args.memory}' +
+                                            (',' + args.options if args.options else '')),
                                     env=env, stdout=log, stderr=log)
             deadline = time.monotonic() + 30
             while time.monotonic() < deadline:

@@ -1,0 +1,8 @@
+{
+  "physical_storage": "/data/nd, existing userspace r2 mount, /dev/block/sda20",
+  "parent_driver_pid": 22138,
+  "parent_driver_cmdline": "/data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/lib/ld-linux-aarch64.so.1 --inhibit-cache --library-path /data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/lib /data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/libexec/lklfuse /dev/block/sda20 /data/nd -s -o type=btrfs,mb=512 ",
+  "owned_source_directory": "/proc/22138/root/data/nd/.userspace-release-store-fzhbnglp",
+  "private_bind_target": "/dev/userspace-release-persistent-3j9y73af",
+  "production_driver_unchanged": true
+}

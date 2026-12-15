@@ -1,0 +1,38 @@
+{
+  "version": "0.3-perf10-20261211",
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7",
+  "status": "targeted_regressions_passed",
+  "original_hardlink_blocker_fixed": true,
+  "snapshot_device_recycling_regression_fixed": true,
+  "ready_for_release": false,
+  "stable_throughput_improvement_demonstrated": false,
+  "final_driver_results": [
+    "acceptance-cache/result.json",
+    "acceptance-default/result.json",
+    "hardlink-cache-cache/result.json",
+    "hardlink-cache-default/result.json",
+    "hardlink-mmap-cache/result.json",
+    "hardlink-mmap-default/result.json",
+    "identity-cache/result.json",
+    "identity-default/result.json",
+    "identity-raw-cache/result.json",
+    "identity-raw-default/result.json",
+    "identity-rotation-final/result.json",
+    "identity-strict/result.json",
+    "soak-cache-300s/result.json",
+    "soak-raw-default-300s/result.json"
+  ],
+  "SIGKILL_cycles_per_configuration": 6,
+  "soak_seconds_per_backend": 300,
+  "soak_backends": [
+    "raw reserved sda21, default",
+    "tmpfs image, cache_reads=1"
+  ],
+  "soak_manifest_files_per_backend": 2112,
+  "remaining": [
+    "r10 hour-scale and saturated-write tests",
+    "large-tree and low-memory O_PATH node lifetime/cost",
+    "Nix mount-helper packaging dependency",
+    "real power loss and other devices"
+  ]
+}

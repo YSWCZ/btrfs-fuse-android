@@ -14,7 +14,17 @@ trap 'rmdir "$stage" 2>/dev/null || true' EXIT
 cp -a "$bundle" "$stage/btrfs-arm64-perf"
 install -m 755 "$built/libexec/lklfuse" "$stage/btrfs-arm64-perf/libexec/lklfuse"
 install -m 755 "$built/lib/libbtrfs-control.so" "$stage/btrfs-arm64-perf/lib/libbtrfs-control.so"
-archive=btrfs-arm64-perf-${3:-20261211-r8}.tar.gz
+if [ -f "$built/libexec/btrfs" ]; then
+    test -f "$built/btrfs-progs-build.json"
+    install -m 755 "$built/libexec/btrfs" "$stage/btrfs-arm64-perf/libexec/btrfs"
+    cp "$built/btrfs-progs-build.json" "$stage/btrfs-arm64-perf/"
+fi
+if [ -f "$built/lib/libfuse3.so.4" ]; then
+    test -f "$built/libfuse-build.json"
+    install -m 755 "$built/lib/libfuse3.so.4" "$stage/btrfs-arm64-perf/lib/libfuse3.so.4"
+    cp "$built/libfuse-build.json" "$stage/btrfs-arm64-perf/"
+fi
+archive=btrfs-arm64-perf-${3:-20261215-r26}.tar.gz
 tar -C "$stage" -czf "$dist/$archive" btrfs-arm64-perf
 (cd "$dist" && sha256sum "$archive" > "$archive.sha256")
 # Keep the unpacked bundle available for direct use and review.

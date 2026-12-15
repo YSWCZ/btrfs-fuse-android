@@ -1,0 +1,18 @@
+{
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7",
+  "options": "cache_reads=1",
+  "backend": "tmpfs image",
+  "checks": [
+    "fsynced_pwrite_before_dirty_mmap",
+    "dirty_mmap_before_pwrite",
+    "truncate_and_extend_shared_mapping",
+    "replace_rename_unlink_and_recreate_with_live_fd_mmap",
+    "renamed_directory_handle_and_relative_create",
+    "symlink_metadata_and_xattrs_do_not_follow_target",
+    "equal_guest_inode_numbers_in_subvolumes_and_snapshot_are_isolated",
+    "12_snapshot_create_delete_cycles_with_retained_lookup_nodes",
+    "1536_live_lookup_references_and_readdirplus",
+    "readonly_remount_and_offline_data_checksums"
+  ],
+  "status": "passed"
+}

@@ -377,3 +377,42 @@
  	if (send.proto_supported == 1) {
  		if (send.proto > send.proto_supported) {
  			error("requested version %u but kernel supports only %u",
+--- a/cmds/filesystem.c
++++ b/cmds/filesystem.c
+@@ -62,0 +63 @@
++#include "lkl-features.h"
+@@ -743,0 +745,22 @@
++/* An explicit managed path needs no host mount or block-device scan. In a
++ * chroot, unrelated native Btrfs mounts can be visible but inaccessible and
++ * stop the generic scan before it reaches the requested FUSE volume. */
++static int show_managed_path(int fd, const char *path, unsigned unit_mode)
++{
++	struct btrfs_ioctl_fs_info_args info = {0};
++	struct btrfs_ioctl_dev_info_args *devices = NULL;
++	struct btrfs_ioctl_space_args *space = NULL;
++	char label[BTRFS_LABEL_SIZE] = {0};
++	int ret = get_fs_info(path, &info, &devices);
++
++	if (!ret)
++		ret = ioctl(fd, BTRFS_IOC_GET_FSLABEL, label);
++	if (!ret)
++		ret = get_df(fd, &space);
++	if (!ret)
++		ret = print_one_fs(&info, devices, space, label, unit_mode);
++	free(space);
++	free(devices);
++	return !!ret;
++}
++
+@@ -796,0 +820,11 @@
++		if (where != BTRFS_SCAN_LBLKID && lkl_btrfs_is_mount) {
++			int fd = open(search, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++			if (fd >= 0) {
++				if (lkl_btrfs_is_mount(fd)) {
++					ret = show_managed_path(fd, search, unit_mode);
++					close(fd);
++					return ret;
++				}
++				close(fd);
++			}
++		}

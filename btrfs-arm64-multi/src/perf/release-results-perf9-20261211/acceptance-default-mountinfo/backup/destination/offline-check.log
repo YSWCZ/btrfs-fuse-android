@@ -1,0 +1,20 @@
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-zcxadknm/disk.img
+UUID: 723efe96-b755-4a20-aaee-78419df7d1ea
+found 9605120 bytes used, no error found
+total csum bytes: 9092
+total tree bytes: 294912
+total fs tree bytes: 180224
+total extent tree bytes: 16384
+btree space waste bytes: 186861
+file data blocks allocated: 26656768
+ referenced 18132992
+

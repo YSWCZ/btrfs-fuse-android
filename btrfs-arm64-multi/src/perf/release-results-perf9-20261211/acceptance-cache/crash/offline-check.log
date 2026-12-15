@@ -1,0 +1,120 @@
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-19g4uxno/disk.img
+UUID: 8b653c0c-6db3-443d-9534-b8f23afeb5a5
+found 2670592 bytes used, no error found
+total csum bytes: 2432
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 165118
+file data blocks allocated: 4587520
+ referenced 4587520
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-19g4uxno/disk.img
+UUID: 8b653c0c-6db3-443d-9534-b8f23afeb5a5
+found 3325952 bytes used, no error found
+total csum bytes: 3072
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 161538
+file data blocks allocated: 5242880
+ referenced 5242880
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-19g4uxno/disk.img
+UUID: 8b653c0c-6db3-443d-9534-b8f23afeb5a5
+found 3719168 bytes used, no error found
+total csum bytes: 3456
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 159266
+file data blocks allocated: 5636096
+ referenced 5636096
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-19g4uxno/disk.img
+UUID: 8b653c0c-6db3-443d-9534-b8f23afeb5a5
+found 4112384 bytes used, no error found
+total csum bytes: 3840
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 154558
+file data blocks allocated: 6029312
+ referenced 6029312
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-19g4uxno/disk.img
+UUID: 8b653c0c-6db3-443d-9534-b8f23afeb5a5
+found 4505600 bytes used, no error found
+total csum bytes: 4224
+total tree bytes: 180224
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 152286
+file data blocks allocated: 6422528
+ referenced 6422528
+
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/.userspace-release-19g4uxno/disk.img
+UUID: 8b653c0c-6db3-443d-9534-b8f23afeb5a5
+found 5193728 bytes used, no error found
+total csum bytes: 4864
+total tree bytes: 212992
+total fs tree bytes: 98304
+total extent tree bytes: 16384
+btree space waste bytes: 181499
+file data blocks allocated: 7077888
+ referenced 7077888
+

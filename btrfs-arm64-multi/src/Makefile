@@ -14,8 +14,8 @@ all: $(BUNDLE)/libexec/lklfuse $(BUNDLE)/lib/libbtrfs-control.so
 perf:
 	sh perf/build.sh "$(LKL_SDK)" "$(BUNDLE)"
 
-$(BUNDLE)/libexec/lklfuse: lklfuse.c admin.c members.c members.h control.c control.h lkl-features.h admin.h readahead.c readahead.h
-	$(CC) $(CFLAGS) -fPIE -pie -D_FILE_OFFSET_BITS=64 -I$(LKL_INCLUDE) $(FUSE_FLAGS) lklfuse.c admin.c members.c control.c readahead.c $(MEMBER_LIBS) $(LKL_ARCHIVE) $(FUSE_LIB) -ldl -pthread -lrt -o $@
+$(BUNDLE)/libexec/lklfuse: lklfuse.c admin.c members.c members.h control.c control.h lkl-features.h admin.h readahead.c readahead.h cache.c cache.h inode.c inode.h
+	$(CC) $(CFLAGS) -fPIE -pie -D_FILE_OFFSET_BITS=64 -I$(LKL_INCLUDE) $(FUSE_FLAGS) lklfuse.c admin.c members.c control.c readahead.c cache.c inode.c $(MEMBER_LIBS) $(LKL_ARCHIVE) $(FUSE_LIB) -ldl -pthread -lrt -o $@
 
 $(BUNDLE)/lib/libbtrfs-control.so: client.c control.c control.h lkl-features.h
 	$(CC) $(CFLAGS) -fPIC -shared -Wall -Wextra client.c control.c -ldl -o $@

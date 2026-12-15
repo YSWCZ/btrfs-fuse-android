@@ -1,0 +1,83 @@
+{
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "options": "",
+  "requested_seconds": 8.0,
+  "immutable_files": 64,
+  "worker_period_s": 0.2,
+  "host_before": {
+    "loadavg": "5.42 6.42 7.41 1/11247 1745",
+    "memory_pressure": "some avg10=0.52 avg60=0.89 avg300=1.53 total=386570327\nfull avg10=0.52 avg60=0.88 avg300=1.41 total=342673315",
+    "battery_capacity": "53",
+    "battery_status": "Discharging",
+    "battery_temp": "324"
+  },
+  "started_utc": "2026-12-11T20:04:30Z",
+  "status": "passed",
+  "checks": [
+    "initial_tree_synced",
+    "mixed_workers_and_snapshot_contents",
+    "full_manifest_normal_unmount_readonly_remount",
+    "offline_readonly_metadata_and_data_checksums"
+  ],
+  "workload_seconds": 8.000507549004396,
+  "memory_at_end": {
+    "VmHWM_KiB": 28160,
+    "VmRSS_KiB": 26308,
+    "VmSwap_KiB": 0
+  },
+  "counts": [
+    40,
+    40,
+    312,
+    312
+  ],
+  "snapshots": [
+    {
+      "number": 0,
+      "seconds": 0.03931249999732245
+    },
+    {
+      "number": 1,
+      "seconds": 0.03662546900159214
+    }
+  ],
+  "samples": [
+    {
+      "elapsed_s": 0.0002571880031609908,
+      "counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "VmHWM_KiB": 24788,
+      "VmRSS_KiB": 24788,
+      "VmSwap_KiB": 0,
+      "image_allocated_MiB": 5.1640625,
+      "host_free_MiB": 378523.83984375,
+      "host": {
+        "loadavg": "5.42 6.42 7.41 5/11295 1945",
+        "memory_pressure": "some avg10=0.52 avg60=0.89 avg300=1.53 total=386570947\nfull avg10=0.52 avg60=0.88 avg300=1.41 total=342673721",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "324"
+      },
+      "fsync_count": 0,
+      "fsync_p95_s": null,
+      "fsync_max_s": null
+    }
+  ],
+  "verified_manifest_files": 192,
+  "fsync_count": 10,
+  "fsync_p50_s": 0.007343984500039369,
+  "fsync_p95_s": 0.011816510996141005,
+  "fsync_max_s": 0.011816510996141005,
+  "host_after": {
+    "loadavg": "9.54 7.24 7.67 7/11241 9594",
+    "memory_pressure": "some avg10=1.60 avg60=1.06 avg300=1.55 total=386998340\nfull avg10=1.42 avg60=1.02 avg300=1.42 total=343044020",
+    "battery_capacity": "53",
+    "battery_status": "Discharging",
+    "battery_temp": "323"
+  },
+  "elapsed_total_s": 8.355269683997903
+}

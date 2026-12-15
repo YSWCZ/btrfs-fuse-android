@@ -1,0 +1,13 @@
+{
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7",
+  "status": "passed",
+  "handles": 768,
+  "held_extra_RSS_KiB": 3316,
+  "checks": [
+    "directory_fsync_rename_rewind",
+    "empty_and_repeated_list",
+    "interleaved_paged_readdir",
+    "normal_unmount"
+  ],
+  "note": "RSS measurement is one sample with driver swapping; not a version speed or memory improvement claim."
+}

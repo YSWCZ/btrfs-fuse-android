@@ -1,0 +1,12 @@
+Preserved test image: /dev/.userspace-release-49jx9fk7/disk.img
+Traceback (most recent call last):
+  File "/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/test-inode-identity.py", line 201, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/test-inode-identity.py", line 195, in main
+    result['checks'] = exercise(disk, b)
+                       ~~~~~~~~^^^^^^^^^
+  File "/workspace/btrfs-fuse-android/btrfs-arm64-multi/src/perf/test-inode-identity.py", line 150, in exercise
+    assert (snap/'file').read_bytes() == durable['volume-a/file']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

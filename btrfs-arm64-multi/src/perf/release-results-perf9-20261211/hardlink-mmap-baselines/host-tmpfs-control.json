@@ -1,0 +1,6 @@
+{
+  "storage": "host tmpfs, no LKL or userspace driver",
+  "same_sequence_as": "test-hardlink-mmap.py",
+  "passed": true,
+  "sha256": "893b2084f6bbef195d5fea50b0022c7c839006dc488f819e66fd681a0a181dff"
+}

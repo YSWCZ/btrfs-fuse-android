@@ -1,0 +1,13 @@
+{
+  "image": "/workspace/.userspace-release-r5jfhxcb/disk.img",
+  "mount": "/workspace/.userspace-release-r5jfhxcb/mount",
+  "size_MiB": 256,
+  "preallocated": true,
+  "host_reserve_MiB": 256,
+  "options": "",
+  "memory_MiB": 256,
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "bundle": "/workspace/btrfs-fuse-android/dist/perf9/btrfs-arm64-perf",
+  "preserved_copy": "/dev/userspace-release-real-space-stop.img",
+  "original_removed_after_offline_check": true
+}

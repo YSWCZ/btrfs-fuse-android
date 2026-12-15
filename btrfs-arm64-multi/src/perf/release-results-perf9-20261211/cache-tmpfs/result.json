@@ -1,0 +1,3167 @@
+{
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "options": "cache_reads=1",
+  "requested_seconds": 3600.0,
+  "immutable_files": 4096,
+  "worker_period_s": 0.2,
+  "host_before": {
+    "loadavg": "6.78 8.53 8.26 3/11258 20467",
+    "memory_pressure": "some avg10=0.00 avg60=0.53 avg300=2.40 total=382888233\nfull avg10=0.00 avg60=0.46 avg300=2.12 total=339215444",
+    "battery_capacity": "54",
+    "battery_status": "Discharging",
+    "battery_temp": "338"
+  },
+  "started_utc": "2026-12-11T19:59:30Z",
+  "status": "passed",
+  "checks": [
+    "initial_tree_synced",
+    "mixed_workers_and_snapshot_contents",
+    "full_manifest_normal_unmount_readonly_remount",
+    "offline_readonly_metadata_and_data_checksums"
+  ],
+  "workload_seconds": 3600.013811959994,
+  "memory_at_end": {
+    "VmHWM_KiB": 101904,
+    "VmRSS_KiB": 101904,
+    "VmSwap_KiB": 12292
+  },
+  "counts": [
+    17976,
+    17976,
+    135968,
+    135920
+  ],
+  "snapshots": [
+    {
+      "number": 0,
+      "seconds": 0.027306354000756983
+    },
+    {
+      "number": 1,
+      "seconds": 0.06978671900287736
+    },
+    {
+      "number": 2,
+      "seconds": 0.02664468799775932
+    },
+    {
+      "number": 3,
+      "seconds": 0.023832500002754387
+    },
+    {
+      "number": 4,
+      "seconds": 0.02317640600085724
+    },
+    {
+      "number": 5,
+      "seconds": 0.023004061993560754
+    },
+    {
+      "number": 6,
+      "seconds": 0.024017969000851735
+    },
+    {
+      "number": 7,
+      "seconds": 0.02583937499730382
+    },
+    {
+      "number": 8,
+      "seconds": 0.02335171800223179
+    },
+    {
+      "number": 9,
+      "seconds": 0.025330103999294806
+    },
+    {
+      "number": 10,
+      "seconds": 0.019902396001270972
+    },
+    {
+      "number": 11,
+      "seconds": 0.02211531300417846
+    },
+    {
+      "number": 12,
+      "seconds": 0.04903682300209766
+    },
+    {
+      "number": 13,
+      "seconds": 0.018823489001078997
+    },
+    {
+      "number": 14,
+      "seconds": 0.02702640599454753
+    },
+    {
+      "number": 15,
+      "seconds": 0.04238755299593322
+    },
+    {
+      "number": 16,
+      "seconds": 0.028235313002369367
+    },
+    {
+      "number": 17,
+      "seconds": 0.01750750000064727
+    },
+    {
+      "number": 18,
+      "seconds": 0.09366166700056056
+    },
+    {
+      "number": 19,
+      "seconds": 0.019716511000297032
+    },
+    {
+      "number": 20,
+      "seconds": 0.019690468994667754
+    },
+    {
+      "number": 21,
+      "seconds": 0.01954682300129207
+    },
+    {
+      "number": 22,
+      "seconds": 0.01791718699678313
+    },
+    {
+      "number": 23,
+      "seconds": 0.026837968995096162
+    },
+    {
+      "number": 24,
+      "seconds": 0.01672453100036364
+    },
+    {
+      "number": 25,
+      "seconds": 0.025218594004400074
+    },
+    {
+      "number": 26,
+      "seconds": 0.03280546899623005
+    },
+    {
+      "number": 27,
+      "seconds": 0.02692854199995054
+    },
+    {
+      "number": 28,
+      "seconds": 0.04254760400363011
+    },
+    {
+      "number": 29,
+      "seconds": 0.026036094001028687
+    },
+    {
+      "number": 30,
+      "seconds": 0.02863531200273428
+    },
+    {
+      "number": 31,
+      "seconds": 0.016946718002145644
+    },
+    {
+      "number": 32,
+      "seconds": 0.017261093998968136
+    },
+    {
+      "number": 33,
+      "seconds": 0.02619078099814942
+    },
+    {
+      "number": 34,
+      "seconds": 0.03078942700085463
+    },
+    {
+      "number": 35,
+      "seconds": 0.025489375002507586
+    },
+    {
+      "number": 36,
+      "seconds": 0.0172111979991314
+    },
+    {
+      "number": 37,
+      "seconds": 0.021889323004870676
+    },
+    {
+      "number": 38,
+      "seconds": 0.029301353999471758
+    },
+    {
+      "number": 39,
+      "seconds": 0.023583124995639082
+    },
+    {
+      "number": 40,
+      "seconds": 0.028049426997313276
+    },
+    {
+      "number": 41,
+      "seconds": 0.023321249995206017
+    },
+    {
+      "number": 42,
+      "seconds": 0.02620395900157746
+    },
+    {
+      "number": 43,
+      "seconds": 0.024371457999222912
+    },
+    {
+      "number": 44,
+      "seconds": 0.018977343999722507
+    },
+    {
+      "number": 45,
+      "seconds": 0.046040415996685624
+    },
+    {
+      "number": 46,
+      "seconds": 0.03729854099947261
+    },
+    {
+      "number": 47,
+      "seconds": 0.01977432299463544
+    },
+    {
+      "number": 48,
+      "seconds": 0.025650729003245942
+    },
+    {
+      "number": 49,
+      "seconds": 0.018523280996305402
+    },
+    {
+      "number": 50,
+      "seconds": 0.035436562000541016
+    },
+    {
+      "number": 51,
+      "seconds": 0.032165104006708134
+    },
+    {
+      "number": 52,
+      "seconds": 0.03551598999911221
+    },
+    {
+      "number": 53,
+      "seconds": 0.025434374998440035
+    },
+    {
+      "number": 54,
+      "seconds": 0.02202749999560183
+    },
+    {
+      "number": 55,
+      "seconds": 0.029874375002691522
+    },
+    {
+      "number": 56,
+      "seconds": 0.03955822900024941
+    },
+    {
+      "number": 57,
+      "seconds": 0.06060484300542157
+    },
+    {
+      "number": 58,
+      "seconds": 0.041474063000350725
+    }
+  ],
+  "samples": [
+    {
+      "elapsed_s": 0.00029046899726381525,
+      "counts": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "VmHWM_KiB": 65528,
+      "VmRSS_KiB": 65528,
+      "VmSwap_KiB": 0,
+      "image_allocated_MiB": 52.0390625,
+      "host_free_MiB": 2020.0390625,
+      "host": {
+        "loadavg": "7.12 8.57 8.28 3/11343 23719",
+        "memory_pressure": "some avg10=0.00 avg60=0.49 avg300=2.37 total=382920421\nfull avg10=0.00 avg60=0.43 avg300=2.09 total=339246859",
+        "battery_capacity": "54",
+        "battery_status": "Discharging",
+        "battery_temp": "338"
+      },
+      "fsync_count": 1,
+      "fsync_p95_s": 0.0006256769993342459,
+      "fsync_max_s": 0.0006256769993342459
+    },
+    {
+      "elapsed_s": 30.029517019997,
+      "counts": [
+        150,
+        150,
+        1144,
+        1144
+      ],
+      "VmHWM_KiB": 76620,
+      "VmRSS_KiB": 76620,
+      "VmSwap_KiB": 0,
+      "image_allocated_MiB": 69.14453125,
+      "host_free_MiB": 2002.94921875,
+      "host": {
+        "loadavg": "6.48 8.27 8.19 6/11162 7841",
+        "memory_pressure": "some avg10=0.29 avg60=0.36 avg300=2.15 total=382995267\nfull avg10=0.29 avg60=0.32 avg300=1.89 total=339319502",
+        "battery_capacity": "54",
+        "battery_status": "Discharging",
+        "battery_temp": "338"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.00637312500475673,
+      "fsync_max_s": 0.020197812002152205
+    },
+    {
+      "elapsed_s": 60.06803638299607,
+      "counts": [
+        300,
+        300,
+        2272,
+        2272
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 80736,
+      "VmSwap_KiB": 0,
+      "image_allocated_MiB": 82.12109375,
+      "host_free_MiB": 1989.97265625,
+      "host": {
+        "loadavg": "6.15 8.00 8.10 22/11255 27222",
+        "memory_pressure": "some avg10=0.37 avg60=0.37 avg300=1.97 total=383158473\nfull avg10=0.16 avg60=0.29 avg300=1.73 total=339467015",
+        "battery_capacity": "54",
+        "battery_status": "Discharging",
+        "battery_temp": "337"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004377552002551965,
+      "fsync_max_s": 0.007899844000348821
+    },
+    {
+      "elapsed_s": 90.1528307990011,
+      "counts": [
+        451,
+        451,
+        3408,
+        3408
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 81496,
+      "VmSwap_KiB": 0,
+      "image_allocated_MiB": 87.13671875,
+      "host_free_MiB": 1984.95703125,
+      "host": {
+        "loadavg": "5.58 7.68 7.99 1/11169 12004",
+        "memory_pressure": "some avg10=1.06 avg60=0.75 avg300=1.91 total=383668309\nfull avg10=0.86 avg60=0.63 avg300=1.68 total=339895332",
+        "battery_capacity": "54",
+        "battery_status": "Discharging",
+        "battery_temp": "335"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0030792710022069514,
+      "fsync_max_s": 0.0063847390047158115
+    },
+    {
+      "elapsed_s": 120.17765063099796,
+      "counts": [
+        601,
+        601,
+        4544,
+        4544
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 80780,
+      "VmSwap_KiB": 0,
+      "image_allocated_MiB": 88.27734375,
+      "host_free_MiB": 1976.125,
+      "host": {
+        "loadavg": "5.19 7.39 7.88 8/11111 25372",
+        "memory_pressure": "some avg10=0.09 avg60=0.52 avg300=1.74 total=383809515\nfull avg10=0.08 avg60=0.44 avg300=1.53 total=340023126",
+        "battery_capacity": "54",
+        "battery_status": "Discharging",
+        "battery_temp": "334"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004887603994575329,
+      "fsync_max_s": 0.007731197998509742
+    },
+    {
+      "elapsed_s": 150.30836249500135,
+      "counts": [
+        751,
+        751,
+        5678,
+        5676
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 81840,
+      "VmSwap_KiB": 0,
+      "image_allocated_MiB": 89.60546875,
+      "host_free_MiB": 1974.796875,
+      "host": {
+        "loadavg": "4.92 7.11 7.77 10/11117 5805",
+        "memory_pressure": "some avg10=0.00 avg60=0.31 avg300=1.57 total=383832606\nfull avg10=0.00 avg60=0.26 avg300=1.37 total=340043323",
+        "battery_capacity": "54",
+        "battery_status": "Discharging",
+        "battery_temp": "333"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.003914895998605061,
+      "fsync_max_s": 0.004830780999327544
+    },
+    {
+      "elapsed_s": 180.33263185800024,
+      "counts": [
+        901,
+        901,
+        6808,
+        6808
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 71864,
+      "VmSwap_KiB": 9984,
+      "image_allocated_MiB": 90.44921875,
+      "host_free_MiB": 1912.62890625,
+      "host": {
+        "loadavg": "5.41 7.04 7.73 3/11277 25783",
+        "memory_pressure": "some avg10=0.83 avg60=1.09 avg300=1.67 total=384706698\nfull avg10=0.81 avg60=1.04 avg300=1.48 total=340867158",
+        "battery_capacity": "54",
+        "battery_status": "Discharging",
+        "battery_temp": "332"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.005481615000462625,
+      "fsync_max_s": 0.00793468800111441
+    },
+    {
+      "elapsed_s": 210.41190445100074,
+      "counts": [
+        1051,
+        1051,
+        7952,
+        7952
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 63444,
+      "VmSwap_KiB": 18592,
+      "image_allocated_MiB": 91.94921875,
+      "host_free_MiB": 1539.32421875,
+      "host": {
+        "loadavg": "5.02 6.80 7.62 10/11292 13625",
+        "memory_pressure": "some avg10=8.15 avg60=2.31 avg300=1.85 total=385901250\nfull avg10=7.96 avg60=2.25 avg300=1.68 total=342025882",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "329"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.006021875000442378,
+      "fsync_max_s": 0.02591828200093005
+    },
+    {
+      "elapsed_s": 240.43557167899417,
+      "counts": [
+        1201,
+        1201,
+        9080,
+        9080
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 66636,
+      "VmSwap_KiB": 15480,
+      "image_allocated_MiB": 92.85546875,
+      "host_free_MiB": 1873.92578125,
+      "host": {
+        "loadavg": "4.60 6.53 7.51 2/11214 32251",
+        "memory_pressure": "some avg10=0.80 avg60=1.94 avg300=1.83 total=386365925\nfull avg10=0.79 avg60=1.90 avg300=1.67 total=342480305",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "325"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004343541993875988,
+      "fsync_max_s": 0.004523436997260433
+    },
+    {
+      "elapsed_s": 270.51189932399575,
+      "counts": [
+        1352,
+        1352,
+        10216,
+        10216
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68328,
+      "VmSwap_KiB": 14172,
+      "image_allocated_MiB": 94.16015625,
+      "host_free_MiB": 1855.69921875,
+      "host": {
+        "loadavg": "5.44 6.53 7.47 2/11239 20056",
+        "memory_pressure": "some avg10=0.14 avg60=1.23 avg300=1.66 total=386474347\nfull avg10=0.14 avg60=1.20 avg300=1.52 total=342583277",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "325"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.0033103650057455525,
+      "fsync_max_s": 0.003638542002590839
+    },
+    {
+      "elapsed_s": 300.5289066559999,
+      "counts": [
+        1502,
+        1502,
+        11352,
+        11352
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68720,
+      "VmSwap_KiB": 13604,
+      "image_allocated_MiB": 95.08203125,
+      "host_free_MiB": 1850.52734375,
+      "host": {
+        "loadavg": "5.23 6.37 7.39 4/11279 4298",
+        "memory_pressure": "some avg10=0.64 avg60=0.89 avg300=1.53 total=386622750\nfull avg10=0.64 avg60=0.88 avg300=1.40 total=342719440",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "324"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003984062001109123,
+      "fsync_max_s": 0.005015000002458692
+    },
+    {
+      "elapsed_s": 330.60600805099966,
+      "counts": [
+        1652,
+        1652,
+        12480,
+        12480
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70048,
+      "VmSwap_KiB": 12496,
+      "image_allocated_MiB": 96.4765625,
+      "host_free_MiB": 1848.8984375,
+      "host": {
+        "loadavg": "7.83 7.03 7.59 3/11268 26269",
+        "memory_pressure": "some avg10=1.87 avg60=1.28 avg300=1.56 total=387385101\nfull avg10=1.84 avg60=1.23 avg300=1.44 total=343420140",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "323"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0030965619953349233,
+      "fsync_max_s": 0.00396765599725768
+    },
+    {
+      "elapsed_s": 360.6240944460005,
+      "counts": [
+        1802,
+        1802,
+        13616,
+        13616
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 72612,
+      "VmSwap_KiB": 10044,
+      "image_allocated_MiB": 97.2890625,
+      "host_free_MiB": 1847.79296875,
+      "host": {
+        "loadavg": "6.29 6.72 7.46 6/11269 18091",
+        "memory_pressure": "some avg10=0.24 avg60=0.97 avg300=1.46 total=387633153\nfull avg10=0.24 avg60=0.94 avg300=1.35 total=343660829",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003312812994408887,
+      "fsync_max_s": 0.0038290110023808666
+    },
+    {
+      "elapsed_s": 390.7018957889959,
+      "counts": [
+        1952,
+        1952,
+        14752,
+        14752
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 72816,
+      "VmSwap_KiB": 9916,
+      "image_allocated_MiB": 97.984375,
+      "host_free_MiB": 1846.97265625,
+      "host": {
+        "loadavg": "6.11 6.66 7.42 4/11333 13485",
+        "memory_pressure": "some avg10=0.27 avg60=0.69 avg300=1.34 total=387817639\nfull avg10=0.27 avg60=0.67 avg300=1.24 total=343826506",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.00426890700327931,
+      "fsync_max_s": 0.004731146000267472
+    },
+    {
+      "elapsed_s": 420.7227566099973,
+      "counts": [
+        2102,
+        2102,
+        15888,
+        15888
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 72824,
+      "VmSwap_KiB": 10028,
+      "image_allocated_MiB": 97.99609375,
+      "host_free_MiB": 1846.86328125,
+      "host": {
+        "loadavg": "5.79 6.52 7.35 3/11319 3351",
+        "memory_pressure": "some avg10=0.72 avg60=0.71 avg300=1.28 total=388139264\nfull avg10=0.72 avg60=0.70 avg300=1.19 total=344141744",
+        "battery_capacity": "53",
+        "battery_status": "Discharging",
+        "battery_temp": "318"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0030247400063672103,
+      "fsync_max_s": 0.004711927002063021
+    },
+    {
+      "elapsed_s": 450.7961992549972,
+      "counts": [
+        2252,
+        2252,
+        17024,
+        17024
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 72976,
+      "VmSwap_KiB": 9988,
+      "image_allocated_MiB": 97.99609375,
+      "host_free_MiB": 1846.8203125,
+      "host": {
+        "loadavg": "5.43 6.35 7.26 4/11260 28966",
+        "memory_pressure": "some avg10=0.03 avg60=0.43 avg300=1.15 total=388189024\nfull avg10=0.03 avg60=0.42 avg300=1.07 total=344190705",
+        "battery_capacity": "52",
+        "battery_status": "Discharging",
+        "battery_temp": "317"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0028037500014761463,
+      "fsync_max_s": 0.0035738020014832728
+    },
+    {
+      "elapsed_s": 480.81578596300096,
+      "counts": [
+        2402,
+        2402,
+        18160,
+        18160
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 72584,
+      "VmSwap_KiB": 10500,
+      "image_allocated_MiB": 97.99609375,
+      "host_free_MiB": 1846.8046875,
+      "host": {
+        "loadavg": "5.69 6.34 7.23 4/11270 18876",
+        "memory_pressure": "some avg10=0.57 avg60=0.73 avg300=1.17 total=388635298\nfull avg10=0.56 avg60=0.70 avg300=1.08 total=344622252",
+        "battery_capacity": "52",
+        "battery_status": "Discharging",
+        "battery_temp": "316"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0026649999999790452,
+      "fsync_max_s": 0.0066817710030591115
+    },
+    {
+      "elapsed_s": 510.8878817320001,
+      "counts": [
+        2552,
+        2552,
+        19296,
+        19296
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 61224,
+      "VmSwap_KiB": 20000,
+      "image_allocated_MiB": 98.5546875,
+      "host_free_MiB": 1846.24609375,
+      "host": {
+        "loadavg": "6.99 6.56 7.27 16/11438 9708",
+        "memory_pressure": "some avg10=6.10 avg60=1.89 avg300=1.37 total=389704605\nfull avg10=5.98 avg60=1.85 avg300=1.29 total=345661955",
+        "battery_capacity": "52",
+        "battery_status": "Discharging",
+        "battery_temp": "316"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.004777394999109674,
+      "fsync_max_s": 0.00642453100590501
+    },
+    {
+      "elapsed_s": 540.9188469289948,
+      "counts": [
+        2702,
+        2702,
+        20424,
+        20408
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 46076,
+      "VmSwap_KiB": 35084,
+      "image_allocated_MiB": 98.984375,
+      "host_free_MiB": 1845.75390625,
+      "host": {
+        "loadavg": "7.12 6.64 7.28 3/11412 32692",
+        "memory_pressure": "some avg10=4.23 avg60=4.39 avg300=2.12 total=392591325\nfull avg10=3.90 avg60=4.12 avg300=1.98 total=348314602",
+        "battery_capacity": "52",
+        "battery_status": "Discharging",
+        "battery_temp": "315"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.005833124996570405,
+      "fsync_max_s": 0.007015572999080177
+    },
+    {
+      "elapsed_s": 570.9944014489956,
+      "counts": [
+        2852,
+        2852,
+        21560,
+        21552
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 54324,
+      "VmSwap_KiB": 26488,
+      "image_allocated_MiB": 99.68359375,
+      "host_free_MiB": 1845.0234375,
+      "host": {
+        "loadavg": "7.65 6.82 7.32 4/11232 24028",
+        "memory_pressure": "some avg10=0.88 avg60=3.03 avg300=2.00 total=392935494\nfull avg10=0.79 avg60=2.84 avg300=1.87 total=348645686",
+        "battery_capacity": "52",
+        "battery_status": "Discharging",
+        "battery_temp": "316"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0022064060030970722,
+      "fsync_max_s": 0.00228843699733261
+    },
+    {
+      "elapsed_s": 601.0151615939976,
+      "counts": [
+        3002,
+        3002,
+        22704,
+        22696
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 62104,
+      "VmSwap_KiB": 18824,
+      "image_allocated_MiB": 99.68359375,
+      "host_free_MiB": 1845.0234375,
+      "host": {
+        "loadavg": "7.22 6.79 7.29 5/11248 14529",
+        "memory_pressure": "some avg10=0.04 avg60=1.83 avg300=1.80 total=392978476\nfull avg10=0.03 avg60=1.72 avg300=1.69 total=348669262",
+        "battery_capacity": "52",
+        "battery_status": "Discharging",
+        "battery_temp": "315"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.005203437998716254,
+      "fsync_max_s": 0.005215572993620299
+    },
+    {
+      "elapsed_s": 631.1027483009966,
+      "counts": [
+        3153,
+        3152,
+        23832,
+        23824
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 59576,
+      "VmSwap_KiB": 20976,
+      "image_allocated_MiB": 99.9453125,
+      "host_free_MiB": 1844.75,
+      "host": {
+        "loadavg": "6.57 6.67 7.23 4/11596 5517",
+        "memory_pressure": "some avg10=4.62 avg60=2.31 avg300=1.89 total=393919742\nfull avg10=3.80 avg60=1.95 avg300=1.72 total=349375634",
+        "battery_capacity": "51",
+        "battery_status": "Discharging",
+        "battery_temp": "315"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003093332998105325,
+      "fsync_max_s": 0.06066593799914699
+    },
+    {
+      "elapsed_s": 661.1617150079983,
+      "counts": [
+        3300,
+        3300,
+        24872,
+        24872
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 33224,
+      "VmSwap_KiB": 47256,
+      "image_allocated_MiB": 100.37890625,
+      "host_free_MiB": 1720.84375,
+      "host": {
+        "loadavg": "9.95 7.49 7.49 4/11371 28805",
+        "memory_pressure": "some avg10=5.79 avg60=6.57 avg300=3.16 total=398657756\nfull avg10=4.36 avg60=4.93 avg300=2.61 total=352830551",
+        "battery_capacity": "51",
+        "battery_status": "Discharging",
+        "battery_temp": "315"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.03435317699768348,
+      "fsync_max_s": 0.1171970310024335
+    },
+    {
+      "elapsed_s": 691.2286599969957,
+      "counts": [
+        3451,
+        3451,
+        26016,
+        26016
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 45720,
+      "VmSwap_KiB": 35300,
+      "image_allocated_MiB": 101.11328125,
+      "host_free_MiB": 1477.87109375,
+      "host": {
+        "loadavg": "8.83 7.46 7.48 4/11213 19764",
+        "memory_pressure": "some avg10=1.25 avg60=4.60 avg300=3.01 total=399271304\nfull avg10=1.00 avg60=3.57 avg300=2.50 total=353429002",
+        "battery_capacity": "51",
+        "battery_status": "Discharging",
+        "battery_temp": "316"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.00275958299607737,
+      "fsync_max_s": 0.00632994799525477
+    },
+    {
+      "elapsed_s": 721.2428411829969,
+      "counts": [
+        3600,
+        3600,
+        27160,
+        27160
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 54048,
+      "VmSwap_KiB": 26852,
+      "image_allocated_MiB": 101.12890625,
+      "host_free_MiB": 1476.6484375,
+      "host": {
+        "loadavg": "10.09 7.95 7.64 8/11156 10279",
+        "memory_pressure": "some avg10=2.27 avg60=4.58 avg300=3.19 total=400898466\nfull avg10=2.07 avg60=3.84 avg300=2.70 total=354964866",
+        "battery_capacity": "51",
+        "battery_status": "Discharging",
+        "battery_temp": "318"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.0025635940037318505,
+      "fsync_max_s": 0.004205677003483288
+    },
+    {
+      "elapsed_s": 751.3196899219984,
+      "counts": [
+        3751,
+        3751,
+        28288,
+        28288
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 58708,
+      "VmSwap_KiB": 22360,
+      "image_allocated_MiB": 101.12890625,
+      "host_free_MiB": 1476.63671875,
+      "host": {
+        "loadavg": "8.99 7.88 7.63 3/11245 383",
+        "memory_pressure": "some avg10=0.57 avg60=3.14 avg300=2.97 total=401298310\nfull avg10=0.52 avg60=2.66 avg300=2.53 total=355330914",
+        "battery_capacity": "51",
+        "battery_status": "Discharging",
+        "battery_temp": "318"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.008827342993754428,
+      "fsync_max_s": 0.010019375004048925
+    },
+    {
+      "elapsed_s": 781.3472022019996,
+      "counts": [
+        3901,
+        3901,
+        29424,
+        29424
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 46540,
+      "VmSwap_KiB": 34660,
+      "image_allocated_MiB": 101.12890625,
+      "host_free_MiB": 1454.69140625,
+      "host": {
+        "loadavg": "9.13 8.00 7.68 14/11153 24345",
+        "memory_pressure": "some avg10=3.42 avg60=3.91 avg300=3.19 total=403453731\nfull avg10=3.23 avg60=3.53 avg300=2.77 total=357343109",
+        "battery_capacity": "50",
+        "battery_status": "Discharging",
+        "battery_temp": "319"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.002714843998546712,
+      "fsync_max_s": 0.00493645799724618
+    },
+    {
+      "elapsed_s": 811.5858615129982,
+      "counts": [
+        4052,
+        4052,
+        30528,
+        30528
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 45296,
+      "VmSwap_KiB": 35828,
+      "image_allocated_MiB": 101.16796875,
+      "host_free_MiB": 1432.72265625,
+      "host": {
+        "loadavg": "10.25 8.47 7.85 3/10475 15460",
+        "memory_pressure": "some avg10=2.56 avg60=5.42 avg300=3.76 total=405872332\nfull avg10=2.03 avg60=4.59 avg300=3.21 total=359302056",
+        "battery_capacity": "50",
+        "battery_status": "Discharging",
+        "battery_temp": "319"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.005362032003176864,
+      "fsync_max_s": 0.006796250003390014
+    },
+    {
+      "elapsed_s": 841.6059981689978,
+      "counts": [
+        4202,
+        4202,
+        31664,
+        31664
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 51008,
+      "VmSwap_KiB": 30224,
+      "image_allocated_MiB": 101.44921875,
+      "host_free_MiB": 1432.4296875,
+      "host": {
+        "loadavg": "9.94 8.57 7.90 3/10686 5064",
+        "memory_pressure": "some avg10=0.70 avg60=3.88 avg300=3.55 total=406476028\nfull avg10=0.65 avg60=3.36 avg300=3.05 total=359883972",
+        "battery_capacity": "50",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003531666996423155,
+      "fsync_max_s": 0.00408656300714938
+    },
+    {
+      "elapsed_s": 871.6740193029982,
+      "counts": [
+        4352,
+        4352,
+        32792,
+        32799
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 59144,
+      "VmSwap_KiB": 22312,
+      "image_allocated_MiB": 101.921875,
+      "host_free_MiB": 1431.95703125,
+      "host": {
+        "loadavg": "7.62 8.13 7.78 2/10619 27468",
+        "memory_pressure": "some avg10=1.35 avg60=2.92 avg300=3.35 total=406994873\nfull avg10=1.20 avg60=2.55 avg300=2.88 total=360383632",
+        "battery_capacity": "50",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.005272394999337848,
+      "fsync_max_s": 0.005586874998698477
+    },
+    {
+      "elapsed_s": 901.6920736139946,
+      "counts": [
+        4502,
+        4502,
+        33936,
+        33936
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 61176,
+      "VmSwap_KiB": 20396,
+      "image_allocated_MiB": 101.9296875,
+      "host_free_MiB": 1410.0234375,
+      "host": {
+        "loadavg": "8.18 8.25 7.83 5/10463 18598",
+        "memory_pressure": "some avg10=4.63 avg60=3.55 avg300=3.44 total=408408164\nfull avg10=4.62 avg60=3.32 avg300=3.02 total=361780009",
+        "battery_capacity": "50",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0026967189987772144,
+      "fsync_max_s": 0.004094167001312599
+    },
+    {
+      "elapsed_s": 931.7682436030009,
+      "counts": [
+        4652,
+        4652,
+        35080,
+        35080
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 63828,
+      "VmSwap_KiB": 18328,
+      "image_allocated_MiB": 102.25,
+      "host_free_MiB": 1409.5546875,
+      "host": {
+        "loadavg": "6.98 7.96 7.75 1/10389 8156",
+        "memory_pressure": "some avg10=0.28 avg60=2.20 avg300=3.11 total=408487129\nfull avg10=0.27 avg60=2.06 avg300=2.73 total=361854214",
+        "battery_capacity": "49",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004424688006110955,
+      "fsync_max_s": 0.004547344004095066
+    },
+    {
+      "elapsed_s": 961.7902454669966,
+      "counts": [
+        4802,
+        4802,
+        36224,
+        36224
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 64856,
+      "VmSwap_KiB": 17352,
+      "image_allocated_MiB": 102.25,
+      "host_free_MiB": 1409.5546875,
+      "host": {
+        "loadavg": "6.84 7.82 7.71 12/10505 30016",
+        "memory_pressure": "some avg10=1.11 avg60=1.55 avg300=2.85 total=408689528\nfull avg10=1.11 avg60=1.47 avg300=2.51 total=362051495",
+        "battery_capacity": "49",
+        "battery_status": "Discharging",
+        "battery_temp": "322"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.00528421899798559,
+      "fsync_max_s": 0.007156353996833786
+    },
+    {
+      "elapsed_s": 991.9549835279977,
+      "counts": [
+        4953,
+        4953,
+        37352,
+        37352
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 67500,
+      "VmSwap_KiB": 14820,
+      "image_allocated_MiB": 102.4296875,
+      "host_free_MiB": 1387.453125,
+      "host": {
+        "loadavg": "7.13 7.82 7.71 2/10380 21212",
+        "memory_pressure": "some avg10=0.84 avg60=2.13 avg300=2.92 total=409889675\nfull avg10=0.81 avg60=2.04 avg300=2.60 total=363192733",
+        "battery_capacity": "49",
+        "battery_status": "Discharging",
+        "battery_temp": "322"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.002083906001644209,
+      "fsync_max_s": 0.00860104199819034
+    },
+    {
+      "elapsed_s": 1021.9688805479964,
+      "counts": [
+        5102,
+        5103,
+        38504,
+        38504
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 67632,
+      "VmSwap_KiB": 14808,
+      "image_allocated_MiB": 102.4296875,
+      "host_free_MiB": 1365.515625,
+      "host": {
+        "loadavg": "6.68 7.66 7.66 14/10431 11360",
+        "memory_pressure": "some avg10=0.44 avg60=1.54 avg300=2.70 total=410130172\nfull avg10=0.39 avg60=1.46 avg300=2.40 total=363420805",
+        "battery_capacity": "49",
+        "battery_status": "Discharging",
+        "battery_temp": "322"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.002167186998121906,
+      "fsync_max_s": 0.0028896869989694096
+    },
+    {
+      "elapsed_s": 1052.0464185050005,
+      "counts": [
+        5253,
+        5253,
+        39616,
+        39616
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 64584,
+      "VmSwap_KiB": 17696,
+      "image_allocated_MiB": 102.81640625,
+      "host_free_MiB": 1272.4453125,
+      "host": {
+        "loadavg": "10.73 8.45 7.92 6/10519 383",
+        "memory_pressure": "some avg10=3.31 avg60=1.89 avg300=2.66 total=410932726\nfull avg10=2.98 avg60=1.73 avg300=2.36 total=364140300",
+        "battery_capacity": "49",
+        "battery_status": "Discharging",
+        "battery_temp": "322"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004074062999279704,
+      "fsync_max_s": 0.004229999998642597
+    },
+    {
+      "elapsed_s": 1082.0643006809987,
+      "counts": [
+        5403,
+        5403,
+        40752,
+        40752
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 66772,
+      "VmSwap_KiB": 15516,
+      "image_allocated_MiB": 102.81640625,
+      "host_free_MiB": 1002.14453125,
+      "host": {
+        "loadavg": "9.71 8.42 7.92 4/9411 22925",
+        "memory_pressure": "some avg10=1.29 avg60=1.93 avg300=2.60 total=411618977\nfull avg10=1.12 avg60=1.74 avg300=2.31 total=364771333",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "322"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003163594003126491,
+      "fsync_max_s": 0.004698593998909928
+    },
+    {
+      "elapsed_s": 1112.1323211380004,
+      "counts": [
+        5553,
+        5553,
+        41880,
+        41880
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 59128,
+      "VmSwap_KiB": 23508,
+      "image_allocated_MiB": 103.0625,
+      "host_free_MiB": 907.19921875,
+      "host": {
+        "loadavg": "8.42 8.23 7.88 13/9560 12824",
+        "memory_pressure": "some avg10=1.26 avg60=2.17 avg300=2.62 total=412570947\nfull avg10=1.17 avg60=1.96 avg300=2.33 total=365649990",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "322"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0018293750035809353,
+      "fsync_max_s": 0.004701717996795196
+    },
+    {
+      "elapsed_s": 1142.1785640960006,
+      "counts": [
+        5703,
+        5703,
+        42952,
+        42964
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 48860,
+      "VmSwap_KiB": 33668,
+      "image_allocated_MiB": 103.0625,
+      "host_free_MiB": 849.16796875,
+      "host": {
+        "loadavg": "10.35 8.73 8.06 27/9848 32152",
+        "memory_pressure": "some avg10=7.45 avg60=5.39 avg300=3.42 total=416028678\nfull avg10=6.75 avg60=4.78 avg300=3.04 total=368711648",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "323"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.014159844002278987,
+      "fsync_max_s": 0.03270354100095574
+    },
+    {
+      "elapsed_s": 1172.5289967919962,
+      "counts": [
+        5854,
+        5854,
+        44112,
+        44112
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 55804,
+      "VmSwap_KiB": 26940,
+      "image_allocated_MiB": 103.0625,
+      "host_free_MiB": 847.54296875,
+      "host": {
+        "loadavg": "8.97 8.58 8.03 8/9659 23079",
+        "memory_pressure": "some avg10=0.45 avg60=3.42 avg300=3.13 total=416226686\nfull avg10=0.39 avg60=3.00 avg300=2.77 total=368863675",
+        "battery_capacity": "48",
+        "battery_status": "Discharging",
+        "battery_temp": "324"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003896875001373701,
+      "fsync_max_s": 0.004777968999405857
+    },
+    {
+      "elapsed_s": 1202.551388134998,
+      "counts": [
+        6004,
+        6004,
+        45248,
+        45248
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 61632,
+      "VmSwap_KiB": 21228,
+      "image_allocated_MiB": 103.0625,
+      "host_free_MiB": 845.6640625,
+      "host": {
+        "loadavg": "8.06 8.39 7.98 4/9972 13409",
+        "memory_pressure": "some avg10=0.77 avg60=2.68 avg300=2.98 total=416859716\nfull avg10=0.74 avg60=2.39 avg300=2.64 total=369447888",
+        "battery_capacity": "47",
+        "battery_status": "Discharging",
+        "battery_temp": "324"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.00663791700208094,
+      "fsync_max_s": 0.010692657000618055
+    },
+    {
+      "elapsed_s": 1232.6139323940006,
+      "counts": [
+        6155,
+        6154,
+        46392,
+        46392
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 64536,
+      "VmSwap_KiB": 18448,
+      "image_allocated_MiB": 103.34765625,
+      "host_free_MiB": 845.33203125,
+      "host": {
+        "loadavg": "7.13 8.13 7.91 6/10005 808",
+        "memory_pressure": "some avg10=1.12 avg60=2.08 avg300=2.81 total=417305755\nfull avg10=1.08 avg60=1.85 avg300=2.49 total=369855703",
+        "battery_capacity": "47",
+        "battery_status": "Discharging",
+        "battery_temp": "325"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.002371406997554004,
+      "fsync_max_s": 0.0038321879983413965
+    },
+    {
+      "elapsed_s": 1262.6323697269981,
+      "counts": [
+        6304,
+        6304,
+        47536,
+        47536
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 66188,
+      "VmSwap_KiB": 16916,
+      "image_allocated_MiB": 103.34765625,
+      "host_free_MiB": 823.3671875,
+      "host": {
+        "loadavg": "6.78 7.94 7.85 5/9935 23420",
+        "memory_pressure": "some avg10=1.30 avg60=1.68 avg300=2.63 total=417733304\nfull avg10=1.30 avg60=1.55 avg300=2.34 total=370273397",
+        "battery_capacity": "47",
+        "battery_status": "Discharging",
+        "battery_temp": "326"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.0017239059961866587,
+      "fsync_max_s": 0.0019344790052855387
+    },
+    {
+      "elapsed_s": 1292.7141415379956,
+      "counts": [
+        6455,
+        6454,
+        48640,
+        48632
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 50316,
+      "VmSwap_KiB": 32920,
+      "image_allocated_MiB": 103.63671875,
+      "host_free_MiB": 801.1484375,
+      "host": {
+        "loadavg": "11.40 8.97 8.20 5/9944 13461",
+        "memory_pressure": "some avg10=5.94 avg60=4.04 avg300=3.12 total=420136573\nfull avg10=4.48 avg60=3.15 avg300=2.66 total=372033236",
+        "battery_capacity": "47",
+        "battery_status": "Discharging",
+        "battery_temp": "326"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.01838796800439013,
+      "fsync_max_s": 0.02704125000309432
+    },
+    {
+      "elapsed_s": 1322.7317228289976,
+      "counts": [
+        6605,
+        6604,
+        49784,
+        49784
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 51224,
+      "VmSwap_KiB": 32180,
+      "image_allocated_MiB": 103.63671875,
+      "host_free_MiB": 779.21484375,
+      "host": {
+        "loadavg": "9.18 8.66 8.12 6/9921 515",
+        "memory_pressure": "some avg10=2.02 avg60=3.50 avg300=3.09 total=421129148\nfull avg10=1.94 avg60=2.94 avg300=2.67 total=372996264",
+        "battery_capacity": "47",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.002528698001697194,
+      "fsync_max_s": 0.0051005729983444326
+    },
+    {
+      "elapsed_s": 1352.8103217239986,
+      "counts": [
+        6754,
+        6753,
+        50888,
+        50880
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 42384,
+      "VmSwap_KiB": 41064,
+      "image_allocated_MiB": 103.77734375,
+      "host_free_MiB": 779.0625,
+      "host": {
+        "loadavg": "16.14 10.41 8.72 2/10221 24179",
+        "memory_pressure": "some avg10=9.20 avg60=6.53 avg300=3.88 total=424629181\nfull avg10=7.41 avg60=5.01 avg300=3.20 total=375547071",
+        "battery_capacity": "46",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.011015000003681052,
+      "fsync_max_s": 0.028645990001678
+    },
+    {
+      "elapsed_s": 1382.8327726499992,
+      "counts": [
+        6904,
+        6903,
+        52032,
+        52016
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 53068,
+      "VmSwap_KiB": 30636,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03515625,
+      "host": {
+        "loadavg": "12.18 10.02 8.64 2/10281 14465",
+        "memory_pressure": "some avg10=1.05 avg60=4.13 avg300=3.54 total=424897327\nfull avg10=0.96 avg60=3.20 avg300=2.92 total=375798291",
+        "battery_capacity": "46",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.0025307289979537018,
+      "fsync_max_s": 0.003769374998228159
+    },
+    {
+      "elapsed_s": 1412.8951565440002,
+      "counts": [
+        7054,
+        7054,
+        53176,
+        53160
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 58324,
+      "VmSwap_KiB": 25388,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03515625,
+      "host": {
+        "loadavg": "9.75 9.63 8.56 2/10151 1665",
+        "memory_pressure": "some avg10=4.73 avg60=3.52 avg300=3.41 total=425623638\nfull avg10=4.14 avg60=2.84 avg300=2.83 total=376447736",
+        "battery_capacity": "46",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.008725259998755064,
+      "fsync_max_s": 0.04008338499988895
+    },
+    {
+      "elapsed_s": 1442.9125254389946,
+      "counts": [
+        7204,
+        7203,
+        54328,
+        54304
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 63908,
+      "VmSwap_KiB": 19912,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03515625,
+      "host": {
+        "loadavg": "8.42 9.32 8.49 2/10123 25153",
+        "memory_pressure": "some avg10=0.78 avg60=2.49 avg300=3.17 total=425998770\nfull avg10=0.70 avg60=2.03 avg300=2.63 total=376795693",
+        "battery_capacity": "46",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004450886000995524,
+      "fsync_max_s": 0.00597651100542862
+    },
+    {
+      "elapsed_s": 1473.0013712090004,
+      "counts": [
+        7354,
+        7354,
+        55472,
+        55448
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 61084,
+      "VmSwap_KiB": 22848,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03515625,
+      "host": {
+        "loadavg": "7.57 8.99 8.40 10/10126 15977",
+        "memory_pressure": "some avg10=0.33 avg60=1.77 avg300=2.93 total=426313475\nfull avg10=0.33 avg60=1.49 avg300=2.44 total=377097062",
+        "battery_capacity": "46",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0033750000002328306,
+      "fsync_max_s": 0.004481405994738452
+    },
+    {
+      "elapsed_s": 1503.0232095829997,
+      "counts": [
+        7504,
+        7504,
+        56616,
+        56592
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 62608,
+      "VmSwap_KiB": 21444,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03515625,
+      "host": {
+        "loadavg": "6.22 8.53 8.26 11/10158 2811",
+        "memory_pressure": "some avg10=2.20 avg60=2.10 avg300=2.90 total=427217148\nfull avg10=2.16 avg60=1.90 avg300=2.45 total=377972528",
+        "battery_capacity": "46",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.002567657000327017,
+      "fsync_max_s": 0.0036430199979804456
+    },
+    {
+      "elapsed_s": 1533.0850476970008,
+      "counts": [
+        7654,
+        7654,
+        57760,
+        57736
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 67672,
+      "VmSwap_KiB": 16484,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03125,
+      "host": {
+        "loadavg": "6.11 8.29 8.19 1/10087 26305",
+        "memory_pressure": "some avg10=0.46 avg60=1.67 avg300=2.72 total=427659431\nfull avg10=0.44 avg60=1.53 avg300=2.32 total=378398271",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "327"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0037951569975120947,
+      "fsync_max_s": 0.004415051997057162
+    },
+    {
+      "elapsed_s": 1563.1114985179956,
+      "counts": [
+        7804,
+        7804,
+        58904,
+        58880
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68720,
+      "VmSwap_KiB": 15556,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03125,
+      "host": {
+        "loadavg": "5.49 7.94 8.08 4/10062 16684",
+        "memory_pressure": "some avg10=0.04 avg60=1.03 avg300=2.46 total=427748336\nfull avg10=0.04 avg60=0.95 avg300=2.09 total=378473849",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "326"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004102344006241765,
+      "fsync_max_s": 0.004345781002484728
+    },
+    {
+      "elapsed_s": 1593.1955866319986,
+      "counts": [
+        7954,
+        7954,
+        60048,
+        60024
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 69316,
+      "VmSwap_KiB": 15096,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03125,
+      "host": {
+        "loadavg": "6.34 7.88 8.05 3/10099 4615",
+        "memory_pressure": "some avg10=0.00 avg60=0.62 avg300=2.22 total=427819682\nfull avg10=0.00 avg60=0.57 avg300=1.88 total=378537453",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "325"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0019604689950938337,
+      "fsync_max_s": 0.002283592999447137
+    },
+    {
+      "elapsed_s": 1623.2205867769953,
+      "counts": [
+        8104,
+        8104,
+        61184,
+        61152
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70624,
+      "VmSwap_KiB": 13904,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03125,
+      "host": {
+        "loadavg": "6.53 7.78 8.01 2/10064 26576",
+        "memory_pressure": "some avg10=0.00 avg60=0.37 avg300=1.99 total=427879237\nfull avg10=0.00 avg60=0.34 avg300=1.70 total=378587858",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "323"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.0036552609963109717,
+      "fsync_max_s": 0.003847188003419433
+    },
+    {
+      "elapsed_s": 1653.308129993995,
+      "counts": [
+        8255,
+        8254,
+        62336,
+        62296
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70848,
+      "VmSwap_KiB": 13784,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 779.03125,
+      "host": {
+        "loadavg": "5.97 7.53 7.92 4/10102 17034",
+        "memory_pressure": "some avg10=0.66 avg60=0.78 avg300=1.95 total=428438403\nfull avg10=0.66 avg60=0.76 avg300=1.68 total=379127005",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0024881770004867576,
+      "fsync_max_s": 0.0025281250054831617
+    },
+    {
+      "elapsed_s": 1683.3299315979966,
+      "counts": [
+        8405,
+        8404,
+        63472,
+        63432
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70352,
+      "VmSwap_KiB": 14396,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 830.47265625,
+      "host": {
+        "loadavg": "5.58 7.27 7.82 2/10234 4646",
+        "memory_pressure": "some avg10=1.84 avg60=1.15 avg300=1.91 total=428998558\nfull avg10=1.57 avg60=1.03 avg300=1.65 total=379578954",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.005401509995863307,
+      "fsync_max_s": 0.020212084004015196
+    },
+    {
+      "elapsed_s": 1713.4015037739955,
+      "counts": [
+        8555,
+        8554,
+        64616,
+        64576
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 65124,
+      "VmSwap_KiB": 19924,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 830.47265625,
+      "host": {
+        "loadavg": "6.93 7.44 7.86 15/10208 27306",
+        "memory_pressure": "some avg10=3.69 avg60=1.90 avg300=2.01 total=429929252\nfull avg10=3.60 avg60=1.80 avg300=1.76 total=380490843",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.00638687500031665,
+      "fsync_max_s": 0.007233021002321038
+    },
+    {
+      "elapsed_s": 1743.4301262619992,
+      "counts": [
+        8705,
+        8704,
+        65760,
+        65712
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 65536,
+      "VmSwap_KiB": 19620,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 830.47265625,
+      "host": {
+        "loadavg": "8.03 7.68 7.93 4/10082 18192",
+        "memory_pressure": "some avg10=1.79 avg60=1.60 avg300=1.91 total=430359436\nfull avg10=1.78 avg60=1.54 avg300=1.69 total=380902138",
+        "battery_capacity": "45",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.005045156998676248,
+      "fsync_max_s": 0.010758593998616561
+    },
+    {
+      "elapsed_s": 1773.5452582819998,
+      "counts": [
+        8855,
+        8855,
+        66896,
+        66856
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 67972,
+      "VmSwap_KiB": 17296,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 830.47265625,
+      "host": {
+        "loadavg": "13.42 8.82 8.29 5/9701 6151",
+        "memory_pressure": "some avg10=1.34 avg60=1.30 avg300=1.80 total=430669369\nfull avg10=1.34 avg60=1.26 avg300=1.59 total=381186734",
+        "battery_capacity": "44",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.003301405995443929,
+      "fsync_max_s": 0.0036048440015292726
+    },
+    {
+      "elapsed_s": 1803.5739285309974,
+      "counts": [
+        9005,
+        9005,
+        68032,
+        67992
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 69596,
+      "VmSwap_KiB": 15792,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 781.89453125,
+      "host": {
+        "loadavg": "9.61 8.33 8.14 12/9680 28019",
+        "memory_pressure": "some avg10=1.06 avg60=0.98 avg300=1.66 total=430832930\nfull avg10=1.06 avg60=0.96 avg300=1.47 total=381346389",
+        "battery_capacity": "44",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003807187000347767,
+      "fsync_max_s": 0.004035624995594844
+    },
+    {
+      "elapsed_s": 1833.6468624779955,
+      "counts": [
+        9155,
+        9155,
+        69184,
+        69152
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68524,
+      "VmSwap_KiB": 16968,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1783.95703125,
+      "host": {
+        "loadavg": "8.49 8.20 8.10 3/9692 18341",
+        "memory_pressure": "some avg10=0.25 avg60=0.65 avg300=1.51 total=430890096\nfull avg10=0.25 avg60=0.64 avg300=1.34 total=381402627",
+        "battery_capacity": "44",
+        "battery_status": "Discharging",
+        "battery_temp": "319"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003507499997795094,
+      "fsync_max_s": 0.004548281001916621
+    },
+    {
+      "elapsed_s": 1863.6792391329946,
+      "counts": [
+        9305,
+        9305,
+        70320,
+        70288
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68644,
+      "VmSwap_KiB": 16964,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1783.95703125,
+      "host": {
+        "loadavg": "6.86 7.83 7.98 5/9686 5359",
+        "memory_pressure": "some avg10=0.01 avg60=0.39 avg300=1.35 total=430903293\nfull avg10=0.01 avg60=0.38 avg300=1.20 total=381412870",
+        "battery_capacity": "44",
+        "battery_status": "Discharging",
+        "battery_temp": "318"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.005818906000058632,
+      "fsync_max_s": 0.006162812998809386
+    },
+    {
+      "elapsed_s": 1893.7681310490007,
+      "counts": [
+        9456,
+        9455,
+        71424,
+        71392
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 69024,
+      "VmSwap_KiB": 16400,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1783.95703125,
+      "host": {
+        "loadavg": "6.29 7.59 7.90 3/10316 29061",
+        "memory_pressure": "some avg10=1.35 avg60=1.32 avg300=1.51 total=431878515\nfull avg10=0.87 avg60=0.95 avg300=1.28 total=382109891",
+        "battery_capacity": "44",
+        "battery_status": "Discharging",
+        "battery_temp": "317"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.011997032001090702,
+      "fsync_max_s": 0.014859792005154304
+    },
+    {
+      "elapsed_s": 1923.8272589539993,
+      "counts": [
+        9606,
+        9605,
+        72576,
+        72536
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 57452,
+      "VmSwap_KiB": 28176,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1602.32421875,
+      "host": {
+        "loadavg": "6.18 7.45 7.84 7/10256 26373",
+        "memory_pressure": "some avg10=3.03 avg60=2.20 avg300=1.71 total=433061930\nfull avg10=2.65 avg60=1.82 avg300=1.46 total=383170598",
+        "battery_capacity": "44",
+        "battery_status": "Discharging",
+        "battery_temp": "316"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.006545468000695109,
+      "fsync_max_s": 0.026294895003957208
+    },
+    {
+      "elapsed_s": 1953.8905804009992,
+      "counts": [
+        9756,
+        9756,
+        73728,
+        73688
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 63172,
+      "VmSwap_KiB": 22644,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 2010.84765625,
+      "host": {
+        "loadavg": "5.93 7.28 7.77 4/10131 16030",
+        "memory_pressure": "some avg10=5.40 avg60=2.64 avg300=1.84 total=434113439\nfull avg10=5.20 avg60=2.38 avg300=1.61 total=384202132",
+        "battery_capacity": "43",
+        "battery_status": "Discharging",
+        "battery_temp": "315"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003973853999923449,
+      "fsync_max_s": 0.008070208998105954
+    },
+    {
+      "elapsed_s": 1983.9084171079958,
+      "counts": [
+        9906,
+        9905,
+        74880,
+        74840
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68812,
+      "VmSwap_KiB": 17140,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1780.50390625,
+      "host": {
+        "loadavg": "6.45 7.27 7.75 9/10101 4476",
+        "memory_pressure": "some avg10=0.79 avg60=1.89 avg300=1.73 total=434409379\nfull avg10=0.78 avg60=1.73 avg300=1.52 total=384492788",
+        "battery_capacity": "43",
+        "battery_status": "Discharging",
+        "battery_temp": "315"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0035871880027116276,
+      "fsync_max_s": 0.004063958003825974
+    },
+    {
+      "elapsed_s": 2013.979349909001,
+      "counts": [
+        10056,
+        10056,
+        76032,
+        75992
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 55464,
+      "VmSwap_KiB": 30572,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 787.78515625,
+      "host": {
+        "loadavg": "6.34 7.17 7.71 6/10053 32455",
+        "memory_pressure": "some avg10=9.03 avg60=3.09 avg300=1.98 total=435830774\nfull avg10=8.95 avg60=2.96 avg300=1.79 total=385894069",
+        "battery_capacity": "43",
+        "battery_status": "Discharging",
+        "battery_temp": "316"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.0019108329943264835,
+      "fsync_max_s": 0.008408437999605667
+    },
+    {
+      "elapsed_s": 2043.9985136469986,
+      "counts": [
+        10206,
+        10206,
+        77184,
+        77144
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 58852,
+      "VmSwap_KiB": 27304,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 697.72265625,
+      "host": {
+        "loadavg": "6.73 7.19 7.69 6/10090 10755",
+        "memory_pressure": "some avg10=1.24 avg60=2.90 avg300=2.09 total=436860053\nfull avg10=1.23 avg60=2.82 avg300=1.91 total=386908183",
+        "battery_capacity": "43",
+        "battery_status": "Discharging",
+        "battery_temp": "316"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0021851560013601556,
+      "fsync_max_s": 0.0026737500011222437
+    },
+    {
+      "elapsed_s": 2074.0633790529973,
+      "counts": [
+        10356,
+        10356,
+        78344,
+        78304
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 65680,
+      "VmSwap_KiB": 20596,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 676.73046875,
+      "host": {
+        "loadavg": "6.87 7.20 7.68 5/10072 31856",
+        "memory_pressure": "some avg10=0.78 avg60=2.24 avg300=2.01 total=437353409\nfull avg10=0.75 avg60=2.15 avg300=1.84 total=387379973",
+        "battery_capacity": "42",
+        "battery_status": "Discharging",
+        "battery_temp": "317"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.002323020999028813,
+      "fsync_max_s": 0.0027007289972971193
+    },
+    {
+      "elapsed_s": 2104.0828509679995,
+      "counts": [
+        10506,
+        10506,
+        79488,
+        79448
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70736,
+      "VmSwap_KiB": 16044,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 655.4609375,
+      "host": {
+        "loadavg": "6.43 7.05 7.62 2/10060 22469",
+        "memory_pressure": "some avg10=4.01 avg60=2.93 avg300=2.19 total=438564235\nfull avg10=3.96 avg60=2.85 avg300=2.02 total=388579124",
+        "battery_capacity": "42",
+        "battery_status": "Discharging",
+        "battery_temp": "319"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0026342189958086237,
+      "fsync_max_s": 0.0027598960004979745
+    },
+    {
+      "elapsed_s": 2134.1651542379986,
+      "counts": [
+        10657,
+        10656,
+        80632,
+        80592
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 71352,
+      "VmSwap_KiB": 15532,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 634.02734375,
+      "host": {
+        "loadavg": "5.90 6.87 7.54 2/10020 13337",
+        "memory_pressure": "some avg10=5.05 avg60=3.54 avg300=2.40 total=439966011\nfull avg10=5.05 avg60=3.49 avg300=2.25 total=389967207",
+        "battery_capacity": "42",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.001811927002563607,
+      "fsync_max_s": 0.0018276560003869236
+    },
+    {
+      "elapsed_s": 2164.183065788995,
+      "counts": [
+        10806,
+        10806,
+        81776,
+        81736
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 72992,
+      "VmSwap_KiB": 13980,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 2227.19140625,
+      "host": {
+        "loadavg": "6.02 6.80 7.49 2/10013 1713",
+        "memory_pressure": "some avg10=1.10 avg60=2.81 avg300=2.33 total=440593268\nfull avg10=1.10 avg60=2.78 avg300=2.20 total=390587736",
+        "battery_capacity": "42",
+        "battery_status": "Discharging",
+        "battery_temp": "321"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.004179374998784624,
+      "fsync_max_s": 0.006720365003275219
+    },
+    {
+      "elapsed_s": 2194.2589913509946,
+      "counts": [
+        10957,
+        10956,
+        82936,
+        82896
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 64680,
+      "VmSwap_KiB": 22212,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 702.0234375,
+      "host": {
+        "loadavg": "5.92 6.71 7.44 7/10061 30798",
+        "memory_pressure": "some avg10=6.22 avg60=4.12 avg300=2.70 total=442576788\nfull avg10=6.18 avg60=4.08 avg300=2.57 total=392561305",
+        "battery_capacity": "42",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.001733384997351095,
+      "fsync_max_s": 0.0022587499988730997
+    },
+    {
+      "elapsed_s": 2224.2734240469945,
+      "counts": [
+        11107,
+        11106,
+        84096,
+        84048
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 63920,
+      "VmSwap_KiB": 23088,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 680.6015625,
+      "host": {
+        "loadavg": "5.81 6.61 7.38 3/10096 27039",
+        "memory_pressure": "some avg10=3.54 avg60=4.15 avg300=2.85 total=443935625\nfull avg10=3.49 avg60=4.10 avg300=2.73 total=393911325",
+        "battery_capacity": "42",
+        "battery_status": "Discharging",
+        "battery_temp": "319"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.00149510500341421,
+      "fsync_max_s": 0.0018072910024784505
+    },
+    {
+      "elapsed_s": 2254.340411379999,
+      "counts": [
+        11257,
+        11256,
+        85248,
+        85200
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 67676,
+      "VmSwap_KiB": 19360,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 624.33984375,
+      "host": {
+        "loadavg": "5.83 6.56 7.34 5/10462 18588",
+        "memory_pressure": "some avg10=5.12 avg60=3.83 avg300=2.88 total=445000100\nfull avg10=4.42 avg60=3.67 avg300=2.74 total=394901149",
+        "battery_capacity": "41",
+        "battery_status": "Discharging",
+        "battery_temp": "319"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.0019528129996615462,
+      "fsync_max_s": 0.004680780999478884
+    },
+    {
+      "elapsed_s": 2284.391644962001,
+      "counts": [
+        11407,
+        11406,
+        86304,
+        86280
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 40044,
+      "VmSwap_KiB": 46896,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 624.29296875,
+      "host": {
+        "loadavg": "8.34 7.06 7.48 13/11026 9821",
+        "memory_pressure": "some avg10=7.45 avg60=6.16 avg300=3.56 total=448140857\nfull avg10=5.61 avg60=5.01 avg300=3.18 total=397188583",
+        "battery_capacity": "41",
+        "battery_status": "Discharging",
+        "battery_temp": "320"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.01945676999457646,
+      "fsync_max_s": 0.03432828099903418
+    },
+    {
+      "elapsed_s": 2314.4720301069974,
+      "counts": [
+        11557,
+        11556,
+        87448,
+        87432
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 52712,
+      "VmSwap_KiB": 34832,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 624.2890625,
+      "host": {
+        "loadavg": "8.12 7.13 7.49 2/10889 31605",
+        "memory_pressure": "some avg10=2.88 avg60=4.60 avg300=3.42 total=448884634\nfull avg10=2.79 avg60=3.90 avg300=3.07 total=397916413",
+        "battery_capacity": "41",
+        "battery_status": "Discharging",
+        "battery_temp": "323"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004734062997158617,
+      "fsync_max_s": 0.008429374996921979
+    },
+    {
+      "elapsed_s": 2344.5002608239956,
+      "counts": [
+        11707,
+        11706,
+        88592,
+        88576
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 61268,
+      "VmSwap_KiB": 26632,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 2180.203125,
+      "host": {
+        "loadavg": "7.90 7.18 7.49 3/10754 22789",
+        "memory_pressure": "some avg10=0.37 avg60=2.89 avg300=3.11 total=449055976\nfull avg10=0.36 avg60=2.47 avg300=2.79 total=398080072",
+        "battery_capacity": "41",
+        "battery_status": "Discharging",
+        "battery_temp": "326"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004577136001898907,
+      "fsync_max_s": 0.008528749996912666
+    },
+    {
+      "elapsed_s": 2374.591273209,
+      "counts": [
+        11857,
+        11857,
+        89736,
+        89728
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 57812,
+      "VmSwap_KiB": 29644,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 683.9453125,
+      "host": {
+        "loadavg": "8.60 7.43 7.57 7/10740 8623",
+        "memory_pressure": "some avg10=14.64 avg60=5.00 avg300=3.51 total=451238156\nfull avg10=14.12 avg60=4.62 avg300=3.19 total=400189467",
+        "battery_capacity": "41",
+        "battery_status": "Discharging",
+        "battery_temp": "328"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0029168749970267527,
+      "fsync_max_s": 0.004171562002738938
+    },
+    {
+      "elapsed_s": 2404.611631269996,
+      "counts": [
+        12007,
+        12007,
+        90896,
+        90880
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 61844,
+      "VmSwap_KiB": 25668,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 644.703125,
+      "host": {
+        "loadavg": "8.79 7.59 7.62 5/10708 5958",
+        "memory_pressure": "some avg10=3.12 avg60=4.44 avg300=3.54 total=452548075\nfull avg10=3.02 avg60=4.16 avg300=3.24 total=401467300",
+        "battery_capacity": "40",
+        "battery_status": "Discharging",
+        "battery_temp": "329"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.0018787500011967495,
+      "fsync_max_s": 0.0020543749997159466
+    },
+    {
+      "elapsed_s": 2434.699601155,
+      "counts": [
+        12157,
+        12156,
+        91984,
+        91952
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 46880,
+      "VmSwap_KiB": 40716,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 705.48828125,
+      "host": {
+        "loadavg": "9.28 7.81 7.69 25/11034 26714",
+        "memory_pressure": "some avg10=19.27 avg60=7.74 avg300=4.34 total=456151424\nfull avg10=12.94 avg60=6.27 avg300=3.80 total=404235098",
+        "battery_capacity": "40",
+        "battery_status": "Discharging",
+        "battery_temp": "331"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.030518125000526197,
+      "fsync_max_s": 0.05390541700035101
+    },
+    {
+      "elapsed_s": 2464.7394842680005,
+      "counts": [
+        12307,
+        12306,
+        93080,
+        93056
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 46544,
+      "VmSwap_KiB": 41376,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 653.36328125,
+      "host": {
+        "loadavg": "11.01 8.40 7.89 2/9525 12746",
+        "memory_pressure": "some avg10=3.16 avg60=6.59 avg300=4.43 total=457884530\nfull avg10=2.09 avg60=5.22 avg300=3.82 total=405572729",
+        "battery_capacity": "40",
+        "battery_status": "Discharging",
+        "battery_temp": "332"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0042885930015472695,
+      "fsync_max_s": 0.006537187997309957
+    },
+    {
+      "elapsed_s": 2494.821467693997,
+      "counts": [
+        12457,
+        12456,
+        94160,
+        94136
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 36196,
+      "VmSwap_KiB": 51416,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 653.33203125,
+      "host": {
+        "loadavg": "15.58 9.62 8.31 3/10373 30941",
+        "memory_pressure": "some avg10=16.50 avg60=8.51 avg300=5.02 total=461070096\nfull avg10=10.97 avg60=6.01 avg300=4.08 total=407607120",
+        "battery_capacity": "40",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.016841927004861645,
+      "fsync_max_s": 0.0231412499997532
+    },
+    {
+      "elapsed_s": 2524.8554483080006,
+      "counts": [
+        12606,
+        12606,
+        95288,
+        95256
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 46796,
+      "VmSwap_KiB": 41024,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 653.3125,
+      "host": {
+        "loadavg": "14.81 9.98 8.47 4/10205 21650",
+        "memory_pressure": "some avg10=7.38 avg60=6.97 avg300=4.96 total=462540330\nfull avg10=5.61 avg60=5.13 avg300=4.04 total=408826831",
+        "battery_capacity": "39",
+        "battery_status": "Discharging",
+        "battery_temp": "341"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.008078385995759163,
+      "fsync_max_s": 0.024898489995393902
+    },
+    {
+      "elapsed_s": 2554.934345952999,
+      "counts": [
+        12757,
+        12756,
+        96432,
+        96400
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 56984,
+      "VmSwap_KiB": 31116,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 653.125,
+      "host": {
+        "loadavg": "15.75 10.68 8.75 5/10162 8333",
+        "memory_pressure": "some avg10=1.75 avg60=4.88 avg300=4.64 total=463189839\nfull avg10=1.44 avg60=3.70 avg300=3.80 total=409434342",
+        "battery_capacity": "39",
+        "battery_status": "Discharging",
+        "battery_temp": "344"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004316250000556465,
+      "fsync_max_s": 0.006199374998686835
+    },
+    {
+      "elapsed_s": 2584.954835785,
+      "counts": [
+        12907,
+        12906,
+        97568,
+        97536
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 57028,
+      "VmSwap_KiB": 31388,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 643.61328125,
+      "host": {
+        "loadavg": "13.72 10.72 8.83 3/10125 466",
+        "memory_pressure": "some avg10=0.92 avg60=3.79 avg300=4.41 total=464026572\nfull avg10=0.78 avg60=2.98 avg300=3.62 total=410198938",
+        "battery_capacity": "39",
+        "battery_status": "Discharging",
+        "battery_temp": "346"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0038938020006753504,
+      "fsync_max_s": 0.007337344002735335
+    },
+    {
+      "elapsed_s": 2615.039097335997,
+      "counts": [
+        13057,
+        13056,
+        98696,
+        98680
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 66144,
+      "VmSwap_KiB": 22388,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1441.70703125,
+      "host": {
+        "loadavg": "14.42 11.09 9.00 5/10067 25719",
+        "memory_pressure": "some avg10=1.56 avg60=2.66 avg300=4.06 total=464334757\nfull avg10=1.31 avg60=2.11 avg300=3.33 total=410459894",
+        "battery_capacity": "39",
+        "battery_status": "Discharging",
+        "battery_temp": "346"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.007757500003208406,
+      "fsync_max_s": 0.009190468001179397
+    },
+    {
+      "elapsed_s": 2645.058899980999,
+      "counts": [
+        13207,
+        13206,
+        99840,
+        99816
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68724,
+      "VmSwap_KiB": 19772,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 2199.53125,
+      "host": {
+        "loadavg": "10.73 10.52 8.88 4/10192 10471",
+        "memory_pressure": "some avg10=1.54 avg60=2.08 avg300=3.78 total=464677004\nfull avg10=1.37 avg60=1.70 avg300=3.11 total=410788525",
+        "battery_capacity": "38",
+        "battery_status": "Discharging",
+        "battery_temp": "346"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.0034245319984620437,
+      "fsync_max_s": 0.003584061996662058
+    },
+    {
+      "elapsed_s": 2675.135426531997,
+      "counts": [
+        13357,
+        13357,
+        100984,
+        100960
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70472,
+      "VmSwap_KiB": 18144,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 2194.03515625,
+      "host": {
+        "loadavg": "9.16 10.15 8.81 2/10225 28406",
+        "memory_pressure": "some avg10=1.01 avg60=1.78 avg300=3.53 total=465257425\nfull avg10=0.81 avg60=1.51 avg300=2.93 total=411324120",
+        "battery_capacity": "38",
+        "battery_status": "Discharging",
+        "battery_temp": "347"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004165364000073168,
+      "fsync_max_s": 0.005309218002366833
+    },
+    {
+      "elapsed_s": 2705.156369958,
+      "counts": [
+        13507,
+        13506,
+        102128,
+        102104
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 74548,
+      "VmSwap_KiB": 14176,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 2194.03515625,
+      "host": {
+        "loadavg": "8.04 9.78 8.73 3/10182 14277",
+        "memory_pressure": "some avg10=0.61 avg60=1.66 avg300=3.36 total=465841066\nfull avg10=0.58 avg60=1.47 avg300=2.80 total=411890885",
+        "battery_capacity": "38",
+        "battery_status": "Discharging",
+        "battery_temp": "348"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.005246092994639184,
+      "fsync_max_s": 0.006697655997413676
+    },
+    {
+      "elapsed_s": 2735.228175049997,
+      "counts": [
+        13657,
+        13657,
+        103264,
+        103224
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 66440,
+      "VmSwap_KiB": 22356,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1773.9765625,
+      "host": {
+        "loadavg": "9.26 9.84 8.77 5/10192 31726",
+        "memory_pressure": "some avg10=4.03 avg60=2.09 avg300=3.27 total=466663032\nfull avg10=3.45 avg60=1.79 avg300=2.73 total=412608328",
+        "battery_capacity": "38",
+        "battery_status": "Discharging",
+        "battery_temp": "347"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004083594001713209,
+      "fsync_max_s": 0.005880103999515995
+    },
+    {
+      "elapsed_s": 2765.2484016539966,
+      "counts": [
+        13807,
+        13807,
+        104384,
+        104360
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70672,
+      "VmSwap_KiB": 18244,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1773.87109375,
+      "host": {
+        "loadavg": "7.28 9.32 8.64 1/10231 17473",
+        "memory_pressure": "some avg10=4.04 avg60=2.24 avg300=3.17 total=467425706\nfull avg10=3.56 avg60=1.97 avg300=2.66 total=413300050",
+        "battery_capacity": "38",
+        "battery_status": "Discharging",
+        "battery_temp": "343"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.003387500000826549,
+      "fsync_max_s": 0.004280364002624992
+    },
+    {
+      "elapsed_s": 2795.337230183999,
+      "counts": [
+        13957,
+        13957,
+        105528,
+        105504
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 68080,
+      "VmSwap_KiB": 20916,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "6.96 9.05 8.57 5/10086 2046",
+        "memory_pressure": "some avg10=1.69 avg60=2.44 avg300=3.14 total=468392807\nfull avg10=1.64 avg60=2.25 avg300=2.67 total=414253614",
+        "battery_capacity": "37",
+        "battery_status": "Discharging",
+        "battery_temp": "341"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004830780999327544,
+      "fsync_max_s": 0.00545890600187704
+    },
+    {
+      "elapsed_s": 2825.3677435059944,
+      "counts": [
+        14107,
+        14107,
+        106672,
+        106648
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70524,
+      "VmSwap_KiB": 18768,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "5.87 8.58 8.43 3/10071 20743",
+        "memory_pressure": "some avg10=0.36 avg60=1.58 avg300=2.85 total=468596816\nfull avg10=0.36 avg60=1.47 avg300=2.43 total=414452362",
+        "battery_capacity": "37",
+        "battery_status": "Discharging",
+        "battery_temp": "339"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004259219000232406,
+      "fsync_max_s": 0.005001302000891883
+    },
+    {
+      "elapsed_s": 2855.456595368996,
+      "counts": [
+        14258,
+        14257,
+        107816,
+        107792
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 71820,
+      "VmSwap_KiB": 17592,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "6.58 8.49 8.40 4/10138 4683",
+        "memory_pressure": "some avg10=0.43 avg60=1.50 avg300=2.73 total=469114537\nfull avg10=0.36 avg60=1.38 avg300=2.34 total=414936416",
+        "battery_capacity": "37",
+        "battery_status": "Discharging",
+        "battery_temp": "340"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004124582999793347,
+      "fsync_max_s": 0.004855780993239023
+    },
+    {
+      "elapsed_s": 2885.469627336999,
+      "counts": [
+        14408,
+        14407,
+        108976,
+        108952
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 75664,
+      "VmSwap_KiB": 13868,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "6.23 8.24 8.32 12/10126 23137",
+        "memory_pressure": "some avg10=0.10 avg60=0.93 avg300=2.46 total=469165214\nfull avg10=0.09 avg60=0.86 avg300=2.11 total=414985762",
+        "battery_capacity": "37",
+        "battery_status": "Discharging",
+        "battery_temp": "338"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.001964479000889696,
+      "fsync_max_s": 0.003020520001882687
+    },
+    {
+      "elapsed_s": 2915.535237065,
+      "counts": [
+        14558,
+        14557,
+        110120,
+        110096
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 75728,
+      "VmSwap_KiB": 13920,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "5.61 7.89 8.20 2/10026 8932",
+        "memory_pressure": "some avg10=0.20 avg60=0.62 avg300=2.23 total=469258364\nfull avg10=0.20 avg60=0.58 avg300=1.91 total=415077203",
+        "battery_capacity": "37",
+        "battery_status": "Discharging",
+        "battery_temp": "337"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0029915630002506077,
+      "fsync_max_s": 0.0043668750004144385
+    },
+    {
+      "elapsed_s": 2945.5700900219963,
+      "counts": [
+        14708,
+        14707,
+        111264,
+        111232
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 75788,
+      "VmSwap_KiB": 13980,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.91 7.50 8.06 5/10019 25492",
+        "memory_pressure": "some avg10=0.47 avg60=0.56 avg300=2.06 total=469447298\nfull avg10=0.47 avg60=0.53 avg300=1.77 total=415263597",
+        "battery_capacity": "37",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0042102079969481565,
+      "fsync_max_s": 0.004866562005190644
+    },
+    {
+      "elapsed_s": 2975.639658864995,
+      "counts": [
+        14858,
+        14858,
+        112408,
+        112384
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 75908,
+      "VmSwap_KiB": 13832,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.95 7.28 7.97 48/10093 11185",
+        "memory_pressure": "some avg10=0.40 avg60=0.69 avg300=1.95 total=469982498\nfull avg10=0.38 avg60=0.66 avg300=1.69 total=415753366",
+        "battery_capacity": "37",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0063828119964455254,
+      "fsync_max_s": 0.011875937001605053
+    },
+    {
+      "elapsed_s": 3005.657355937001,
+      "counts": [
+        15008,
+        15008,
+        113544,
+        113520
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 76104,
+      "VmSwap_KiB": 13748,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.45 6.93 7.83 2/10036 28528",
+        "memory_pressure": "some avg10=0.17 avg60=0.67 avg300=1.83 total=470139407\nfull avg10=0.14 avg60=0.60 avg300=1.58 total=415897271",
+        "battery_capacity": "36",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.00734005200501997,
+      "fsync_max_s": 0.013847553003870416
+    },
+    {
+      "elapsed_s": 3035.726334466999,
+      "counts": [
+        15158,
+        15158,
+        114688,
+        114656
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 76600,
+      "VmSwap_KiB": 13780,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.06 6.60 7.69 52/10027 14267",
+        "memory_pressure": "some avg10=0.00 avg60=0.40 avg300=1.65 total=470268031\nfull avg10=0.00 avg60=0.36 avg300=1.42 total=415959744",
+        "battery_capacity": "36",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0047757819993421435,
+      "fsync_max_s": 0.0057353130032424815
+    },
+    {
+      "elapsed_s": 3065.7501390389953,
+      "counts": [
+        15308,
+        15308,
+        115808,
+        115800
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 65200,
+      "VmSwap_KiB": 25052,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "7.56 7.30 7.89 20/10210 30612",
+        "memory_pressure": "some avg10=6.96 avg60=3.42 avg300=2.30 total=472732456\nfull avg10=6.65 avg60=3.13 avg300=2.01 total=418309428",
+        "battery_capacity": "35",
+        "battery_status": "Discharging",
+        "battery_temp": "335"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004505313001573086,
+      "fsync_max_s": 0.004982655998901464
+    },
+    {
+      "elapsed_s": 3095.8357338189962,
+      "counts": [
+        15458,
+        15458,
+        116952,
+        116936
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70184,
+      "VmSwap_KiB": 20188,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "6.05 6.95 7.76 6/9963 16541",
+        "memory_pressure": "some avg10=0.34 avg60=2.07 avg300=2.07 total=472754559\nfull avg10=0.33 avg60=1.89 avg300=1.81 total=418328942",
+        "battery_capacity": "35",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004433125002833549,
+      "fsync_max_s": 0.004565937997540459
+    },
+    {
+      "elapsed_s": 3125.863224640998,
+      "counts": [
+        15608,
+        15608,
+        118040,
+        118024
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 67160,
+      "VmSwap_KiB": 23204,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "5.38 6.70 7.65 2/10242 1175",
+        "memory_pressure": "some avg10=3.03 avg60=2.36 avg300=2.13 total=473806748\nfull avg10=2.91 avg60=2.16 avg300=1.87 total=419281954",
+        "battery_capacity": "35",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.005022032004490029,
+      "fsync_max_s": 0.02475291700102389
+    },
+    {
+      "elapsed_s": 3155.9490641609955,
+      "counts": [
+        15759,
+        15758,
+        119184,
+        119168
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 73128,
+      "VmSwap_KiB": 17676,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.75 6.43 7.53 4/10068 18767",
+        "memory_pressure": "some avg10=0.42 avg60=1.69 avg300=1.99 total=473942341\nfull avg10=0.41 avg60=1.56 avg300=1.76 total=419414471",
+        "battery_capacity": "35",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004215834000206087,
+      "fsync_max_s": 0.005744948000938166
+    },
+    {
+      "elapsed_s": 3185.9700221179955,
+      "counts": [
+        15908,
+        15908,
+        120328,
+        120312
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 70100,
+      "VmSwap_KiB": 20792,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "5.51 6.44 7.49 4/10179 3328",
+        "memory_pressure": "some avg10=3.59 avg60=1.99 avg300=2.01 total=474934272\nfull avg10=3.59 avg60=1.91 avg300=1.81 total=420399884",
+        "battery_capacity": "35",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0023760420008329675,
+      "fsync_max_s": 0.0032646879990352318
+    },
+    {
+      "elapsed_s": 3216.074784970995,
+      "counts": [
+        16058,
+        16058,
+        121463,
+        121440
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 73524,
+      "VmSwap_KiB": 17352,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "5.04 6.25 7.40 19/10306 21609",
+        "memory_pressure": "some avg10=0.50 avg60=1.49 avg300=1.89 total=475286738\nfull avg10=0.32 avg60=1.41 avg300=1.70 total=420631210",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.008518384995113593,
+      "fsync_max_s": 0.014004374999785796
+    },
+    {
+      "elapsed_s": 3246.1083316259974,
+      "counts": [
+        16209,
+        16208,
+        122592,
+        122576
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 73608,
+      "VmSwap_KiB": 17380,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.72 6.06 7.30 3/10407 9137",
+        "memory_pressure": "some avg10=1.05 avg60=1.72 avg300=1.94 total=475815504\nfull avg10=0.83 avg60=1.45 avg300=1.70 total=421069886",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.004738281997560989,
+      "fsync_max_s": 0.008267812998383306
+    },
+    {
+      "elapsed_s": 3276.2058325519974,
+      "counts": [
+        16359,
+        16359,
+        123730,
+        123713
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 69072,
+      "VmSwap_KiB": 21976,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "5.03 6.03 7.25 6/10367 31585",
+        "memory_pressure": "some avg10=1.43 avg60=1.75 avg300=1.93 total=476522878\nfull avg10=1.36 avg60=1.52 avg300=1.69 total=421705562",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 37,
+      "fsync_p95_s": 0.0032876559998840094,
+      "fsync_max_s": 0.0033590620005270466
+    },
+    {
+      "elapsed_s": 3306.2258676970014,
+      "counts": [
+        16509,
+        16509,
+        124864,
+        124848
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 72060,
+      "VmSwap_KiB": 19076,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.43 5.80 7.13 3/10324 16277",
+        "memory_pressure": "some avg10=0.18 avg60=1.11 avg300=1.75 total=476617944\nfull avg10=0.18 avg60=0.97 avg300=1.54 total=421797155",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "337"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004772812004375737,
+      "fsync_max_s": 0.007090469000104349
+    },
+    {
+      "elapsed_s": 3336.2963487269953,
+      "counts": [
+        16659,
+        16659,
+        126000,
+        125984
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 76096,
+      "VmSwap_KiB": 15220,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "3.91 5.55 7.01 3/10226 777",
+        "memory_pressure": "some avg10=0.00 avg60=0.67 avg300=1.57 total=476648142\nfull avg10=0.00 avg60=0.58 avg300=1.38 total=421823785",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "338"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004764999997860286,
+      "fsync_max_s": 0.005095000000437722
+    },
+    {
+      "elapsed_s": 3366.3143736119964,
+      "counts": [
+        16809,
+        16809,
+        127136,
+        127112
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 76220,
+      "VmSwap_KiB": 15172,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "3.59 5.32 6.88 4/10239 19996",
+        "memory_pressure": "some avg10=0.00 avg60=0.40 avg300=1.41 total=476715053\nfull avg10=0.00 avg60=0.35 avg300=1.24 total=421881770",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "338"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0032395309972343966,
+      "fsync_max_s": 0.00471260400081519
+    },
+    {
+      "elapsed_s": 3396.394642193998,
+      "counts": [
+        16959,
+        16959,
+        128264,
+        128248
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 76504,
+      "VmSwap_KiB": 15008,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "3.57 5.14 6.77 4/10232 3298",
+        "memory_pressure": "some avg10=0.00 avg60=0.24 avg300=1.27 total=476736286\nfull avg10=0.00 avg60=0.21 avg300=1.12 total=421900616",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "338"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.0028245309949852526,
+      "fsync_max_s": 0.003465312998741865
+    },
+    {
+      "elapsed_s": 3426.4185684330005,
+      "counts": [
+        17109,
+        17109,
+        129400,
+        129376
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 77980,
+      "VmSwap_KiB": 13656,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "3.98 5.08 6.70 7/10190 21986",
+        "memory_pressure": "some avg10=0.00 avg60=0.14 avg300=1.14 total=476770773\nfull avg10=0.00 avg60=0.12 avg300=1.01 total=421929096",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "337"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.003741250002349261,
+      "fsync_max_s": 0.005281302001094446
+    },
+    {
+      "elapsed_s": 3456.5108837340013,
+      "counts": [
+        17260,
+        17259,
+        130536,
+        130504
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 78200,
+      "VmSwap_KiB": 13616,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.23 5.04 6.63 2/10171 5320",
+        "memory_pressure": "some avg10=0.00 avg60=0.08 avg300=1.03 total=476805759\nfull avg10=0.00 avg60=0.07 avg300=0.90 total=421959389",
+        "battery_capacity": "34",
+        "battery_status": "Discharging",
+        "battery_temp": "337"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0029354159996728413,
+      "fsync_max_s": 0.0030965100013418123
+    },
+    {
+      "elapsed_s": 3486.5297522639958,
+      "counts": [
+        17410,
+        17409,
+        131680,
+        131640
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 78324,
+      "VmSwap_KiB": 13604,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "3.96 4.89 6.53 3/10146 23828",
+        "memory_pressure": "some avg10=0.22 avg60=0.26 avg300=0.98 total=477078131\nfull avg10=0.19 avg60=0.22 avg300=0.86 total=422190806",
+        "battery_capacity": "33",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0034753650033962913,
+      "fsync_max_s": 0.004800781003723387
+    },
+    {
+      "elapsed_s": 3516.6572512109997,
+      "counts": [
+        17560,
+        17560,
+        132816,
+        132776
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 78460,
+      "VmSwap_KiB": 13604,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "3.87 4.78 6.44 4/10116 9331",
+        "memory_pressure": "some avg10=0.11 avg60=0.20 avg300=0.89 total=477165931\nfull avg10=0.11 avg60=0.19 avg300=0.79 total=422273714",
+        "battery_capacity": "33",
+        "battery_status": "Discharging",
+        "battery_temp": "336"
+      },
+      "fsync_count": 36,
+      "fsync_p95_s": 0.004078072997799609,
+      "fsync_max_s": 0.004171510001469869
+    },
+    {
+      "elapsed_s": 3546.6768382299997,
+      "counts": [
+        17710,
+        17710,
+        133952,
+        133912
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 78716,
+      "VmSwap_KiB": 13600,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "3.88 4.69 6.36 1/10076 25370",
+        "memory_pressure": "some avg10=0.00 avg60=0.12 avg300=0.80 total=477190893\nfull avg10=0.00 avg60=0.11 avg300=0.71 total=422296499",
+        "battery_capacity": "33",
+        "battery_status": "Discharging",
+        "battery_temp": "334"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.0027964590044575743,
+      "fsync_max_s": 0.003263334001530893
+    },
+    {
+      "elapsed_s": 3576.780520718996,
+      "counts": [
+        17860,
+        17860,
+        135088,
+        135048
+      ],
+      "VmHWM_KiB": 82048,
+      "VmRSS_KiB": 78784,
+      "VmSwap_KiB": 13636,
+      "image_allocated_MiB": 103.79296875,
+      "host_free_MiB": 1350.99609375,
+      "host": {
+        "loadavg": "4.86 4.85 6.36 2/10076 11310",
+        "memory_pressure": "some avg10=0.00 avg60=0.07 avg300=0.72 total=477229817\nfull avg10=0.00 avg60=0.06 avg300=0.63 total=422334203",
+        "battery_capacity": "33",
+        "battery_status": "Discharging",
+        "battery_temp": "333"
+      },
+      "fsync_count": 38,
+      "fsync_p95_s": 0.004162708995863795,
+      "fsync_max_s": 0.0046354689984582365
+    }
+  ],
+  "verified_manifest_files": 8256,
+  "fsync_count": 4494,
+  "fsync_p50_s": 0.0011587759981921408,
+  "fsync_p95_s": 0.004094167001312599,
+  "fsync_max_s": 0.1171970310024335,
+  "host_after": {
+    "loadavg": "4.74 4.81 6.30 3/10018 26548",
+    "memory_pressure": "some avg10=0.02 avg60=0.06 avg300=0.65 total=477269008\nfull avg10=0.02 avg60=0.06 avg300=0.57 total=422370078",
+    "battery_capacity": "33",
+    "battery_status": "Discharging",
+    "battery_temp": "333"
+  },
+  "elapsed_total_s": 3605.343799145994
+}

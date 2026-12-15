@@ -9,6 +9,13 @@
 #include <sys/un.h>
 #include <unistd.h>
 
+_Static_assert(sizeof(struct btrfs_ioctl_ino_path_args) == 56 &&
+               offsetof(struct btrfs_ioctl_ino_path_args, fspath) == 48,
+               "unexpected INO_PATHS pointer layout");
+_Static_assert(sizeof(struct btrfs_ioctl_logical_ino_args) == 56 &&
+               offsetof(struct btrfs_ioctl_logical_ino_args, inodes) == 48,
+               "unexpected LOGICAL_INO pointer layout");
+
 enum layout ioctl_layout(unsigned int cmd)
 {
     switch (cmd) {
@@ -26,6 +33,10 @@ enum layout ioctl_layout(unsigned int cmd)
         return STREAM;
     case BTRFS_IOC_ENCODED_WRITE:
         return ENCODED_WRITE;
+    case BTRFS_IOC_INO_PATHS:
+    case BTRFS_IOC_LOGICAL_INO:
+    case BTRFS_IOC_LOGICAL_INO_V2:
+        return DATA_CONTAINER;
     case BTRFS_IOC_SPACE_INFO:
         return SPACE;
     case BTRFS_IOC_TREE_SEARCH_V2:
@@ -122,6 +133,18 @@ long wire_size(unsigned int cmd, const void *data, size_t encoded_bytes)
     case ENCODED_WRITE:
         count = encoded_bytes;
         break;
+    case DATA_CONTAINER: {
+        /* All three structs put the output length at offset 8. The pinned
+         * guest truncates it to u32 and caps the allocation per ioctl. The
+         * pointer is not part of the wire: output follows the fixed struct. */
+        count = cmd == BTRFS_IOC_INO_PATHS ?
+            (uint32_t)((const struct btrfs_ioctl_ino_path_args *)data)->size :
+            (uint32_t)((const struct btrfs_ioctl_logical_ino_args *)data)->size;
+        uint64_t cap = cmd == BTRFS_IOC_INO_PATHS ? 4096 :
+                       cmd == BTRFS_IOC_LOGICAL_INO ? 65536 : 16U * 1024 * 1024;
+        if (count > cap) count = cap;
+        break;
+    }
     default:
         break;
     }

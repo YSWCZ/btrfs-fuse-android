@@ -1,0 +1,122 @@
+{
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "ready_for_release": false,
+  "checks": {
+    "acceptance-default-mountinfo": {
+      "status": "passed",
+      "phases": [
+        "crash",
+        "space",
+        "backup",
+        "background",
+        "device"
+      ]
+    },
+    "acceptance-cache": {
+      "status": "passed",
+      "phases": [
+        "crash",
+        "space",
+        "backup",
+        "background",
+        "device"
+      ]
+    },
+    "acceptance-default-persistent-crash": {
+      "status": "passed"
+    },
+    "acceptance-default-persistent-space": {
+      "status": "passed"
+    },
+    "cache-tmpfs": {
+      "status": "passed",
+      "workload_seconds": 3600.013811959994,
+      "counts": [
+        17976,
+        17976,
+        135968,
+        135920
+      ],
+      "verified_files": 8256,
+      "snapshots": 59,
+      "max_VmRSS_KiB": 81840,
+      "max_VmSwap_KiB": 51416,
+      "fsync_p95_s": 0.004094167001312599,
+      "fsync_max_s": 0.1171970310024335
+    },
+    "default-tmpfs": {
+      "status": "interrupted",
+      "signal": "SIGTERM",
+      "sender": "unknown",
+      "elapsed_s": 2166.5328583930022,
+      "post_interruption_verification": {
+        "status": "passed",
+        "scope": "Read-only remount after interrupted 36-minute run; not a completed one-hour soak",
+        "deterministic_immutable_files_verified": 2048,
+        "all_regular_files_read_twice": 2112,
+        "offline_data_checksums": true,
+        "original_interruption": "SIGTERM, sender unknown"
+      }
+    },
+    "default-persistent-r2-final": {
+      "status": "passed",
+      "workload_seconds": 3600.004289616001,
+      "counts": [
+        17966,
+        17962,
+        138928,
+        138928
+      ],
+      "verified_files": 2112,
+      "snapshots": 59,
+      "max_VmRSS_KiB": 224504,
+      "max_VmSwap_KiB": 233204,
+      "fsync_p95_s": 0.0224233849949087,
+      "fsync_max_s": 0.4427943749979022
+    },
+    "hardlink-baselines/r9-default": {
+      "status": "failed",
+      "held_fd": false,
+      "held_mmap": false
+    },
+    "hardlink-baselines/r9-cache": {
+      "status": "failed",
+      "held_fd": false,
+      "held_mmap": false
+    },
+    "hardlink-baselines/r9-zero-timeouts": {
+      "status": "failed",
+      "held_fd": false,
+      "held_mmap": false
+    },
+    "hardlink-mmap-baselines/r9-default": {
+      "status": "failed",
+      "fsynced_prefix_preserved": false
+    },
+    "hardlink-mmap-baselines/r9-cache": {
+      "status": "failed",
+      "fsynced_prefix_preserved": false
+    },
+    "hardlink-mmap-baselines/r9-persistent-default": {
+      "status": "failed",
+      "fsynced_prefix_preserved": false
+    }
+  },
+  "blockers": [
+    "default-tmpfs: not fully passed",
+    "hardlink-baselines/r9-default: held fd/mmap hard-link coherence not passed",
+    "hardlink-baselines/r9-cache: held fd/mmap hard-link coherence not passed",
+    "hardlink-baselines/r9-zero-timeouts: held fd/mmap hard-link coherence not passed",
+    "hardlink-mmap-baselines/r9-default: disjoint mmap write overwrites fsynced data",
+    "hardlink-mmap-baselines/r9-cache: disjoint mmap write overwrites fsynced data",
+    "hardlink-mmap-baselines/r9-persistent-default: disjoint mmap write overwrites fsynced data"
+  ],
+  "scope": "Userspace FUSE/LKL Btrfs; no native kernel Btrfs results",
+  "fsync_metric_scope": "Timed temp-file fsync once per eight writer iterations; mmap/dir fsync and snapshot/sync commands are excluded",
+  "limitations": [
+    "One-hour paced workloads; not an exhaustive reliability qualification",
+    "Persistent image is nested on the unchanged r2 FUSE volume",
+    "SIGKILL tests are not hardware power-loss tests",
+    "Host memory pressure and swapping were observed"
+  ]
+}

@@ -1,0 +1,20 @@
+[1/8] checking log skipped (none written)
+[2/8] checking root items
+[3/8] checking extents
+[4/8] checking free space tree
+[5/8] checking fs roots
+[6/8] checking csums against data
+[7/8] checking root refs
+[8/8] checking quota groups skipped (not enabled on this FS)
+Opening filesystem to check...
+Checking filesystem on /dev/block/loop51
+UUID: a634e016-8e3d-4351-bb08-77b0cf91cbfc
+found 285736960 bytes used, no error found
+total csum bytes: 278528
+total tree bytes: 524288
+total fs tree bytes: 65536
+total extent tree bytes: 16384
+btree space waste bytes: 226462
+file data blocks allocated: 570425344
+ referenced 570425344
+

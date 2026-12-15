@@ -1,0 +1,34 @@
+{
+  "verified_utc": "2026-12-11T21:07:21Z",
+  "package_sha256": "3d9fcb332d60562aa49ced6b9d804b9811eedc31448ecc39ebacfb13b978bcd4",
+  "driver_sha256": "194d9bbaa3a7f65993498e67ce9bf1f0f6ccdc1b33ceb6633280533de2c0bcac",
+  "r9_runtime_and_previous_tools_unchanged": {
+    "lklfuse.c": "87821d271fe03d052900e5b708e1c9814ec3594238dc70c708d56320ec2aa2e9",
+    "admin.c": "06eec4c19602864a8852d79bf43974c669ce556c11bf09373a14afe249c59528",
+    "cache.c": "42318f145272e7c4d19287e18512944aa0725d46353b747e62a5dc0f78a472ea",
+    "cache.h": "20acb4c783c5ef6c03ace1b40fca6d471c4d3e93ae7c59bbef0c6e8ff734cd00",
+    "Makefile": "bfd00f02e274c0914366812405227b36f8936f94a0e6ec2518ca3c504958a236",
+    "perf/build.sh": "08acb465021afa014324e572694ca2383f7cf87a7e2f2bf8f316fd872fec3d6a",
+    "perf/test-cache.py": "22e620b8490c3fca02b1fbbbf0baa09d15b6b5ebd392bc2126a5d46cf2ef2d05",
+    "perf/test-cache-failures.py": "520a5fd7082b189efebb0d5351c13ad4959d0bf65f12af6f9bd43ee280e55cb8",
+    "perf/cache-faults.c": "64f875681bfe64e2d4322029edee62a9283610dba85bbb6a7ab2ab224b8e8b25",
+    "perf/compare-cache.py": "6cce737ea819fee8f5762191a51f363739308691f53ce0b2133c98abfd45f0a7",
+    "perf/small-files.py": "0b7ab8f629f756feb419939bfb4da6ff7bf9bd6364c45cc453e7bc08796fad56"
+  },
+  "new_tool_sha256": {
+    "btrfs-arm64-multi/src/perf/release_common.py": "5b121394603a8b6b86c3b4ae8d3459eb2cc313d582cccaa9d1cb09a4109c0744",
+    "btrfs-arm64-multi/src/perf/release-soak.py": "ee3078cc1098ffa099b264ed75595d3245f7e81f312c4d6b4e55764733eb97c7",
+    "btrfs-arm64-multi/src/perf/release-acceptance.py": "33e3918d6ad78fcba7bc006f04efb4988988e599ef28b6d6b0cfd829ff8f5b43",
+    "btrfs-arm64-multi/src/perf/summarize-release.py": "eb2a4d6d75be6c0067fdea79f320e68fe1a66ead4fddd5a1788ac2f1c7106b0e",
+    "btrfs-arm64-multi/src/perf/observe-cache.py": "f0e3c993458fc43f97a5abffa7e343f35d1ef3b292e762858e4950e95d45cc18",
+    "btrfs-arm64-multi/src/perf/test-hardlink-cache.py": "e776828485bb7b5a79ffc9c5ec2a5529af9c38bea5fb9faf0ca5e56cfb9ac01a",
+    "btrfs-arm64-multi/src/perf/test-hardlink-mmap.py": "c7fea41e9b5c1f262e3b165b0d2362e195083da76e14ea345c667032af399722"
+  },
+  "readiness": "blocked: hardlink fd/mmap incoherence and acknowledged data overwritten",
+  "incomplete": "default-tmpfs interrupted at 2166s by unknown SIGTERM; post-check passed",
+  "all_owned_test_images_mounts_and_loop_members_removed": true,
+  "production_pid": 22138,
+  "production_command": "/data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/lib/ld-linux-aarch64.so.1 --inhibit-cache --library-path /data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/lib /data/local/tmp/eta/btrfs-fuse-android/dist/perf2/btrfs-arm64-perf/libexec/lklfuse /dev/block/sda20 /data/nd -s -o type=btrfs,mb=512 ",
+  "production_driver_changed": false,
+  "native_project_touched": false
+}

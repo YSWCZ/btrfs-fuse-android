@@ -1,0 +1,16 @@
+[
+  {
+    "options": "",
+    "held_alias_read_after_write": false,
+    "held_alias_mmap_after_write": false,
+    "reopened_alias_after_write": true,
+    "source_read": true
+  },
+  {
+    "options": "cache_reads=1",
+    "held_alias_read_after_write": false,
+    "held_alias_mmap_after_write": false,
+    "reopened_alias_after_write": true,
+    "source_read": true
+  }
+]

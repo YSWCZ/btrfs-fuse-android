@@ -1,0 +1,3401 @@
+{
+  "label": "r10-2",
+  "clients": 4,
+  "files": 512,
+  "repeats": 3,
+  "scans": 8,
+  "memory_MiB": 256,
+  "image_MiB": 4096,
+  "options": "",
+  "driver_sha256": "5f4669820f42060fcadddcd23e9db4b85e50cf0f7d2c8beea9e8cfd2f34110f7",
+  "diagnostic": false,
+  "harness_sha256": "0b7ab8f629f756feb419939bfb4da6ff7bf9bd6364c45cc453e7bc08796fad56",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "host_before": {
+    "/proc/pressure/memory": "some avg10=0.56 avg60=0.87 avg300=0.55 total=16737422\nfull avg10=0.56 avg60=0.86 avg300=0.53 total=12682459\n",
+    "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          540340 kB\nMemAvailable:    3887076 kB\nBuffers:           30676 kB\nCached:          3719144 kB\nSwapCached:        17764 kB\nActive:          3497592 kB\nInactive:        3573860 kB\nActive(anon):    1710276 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1589520 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             83860 kB\nWriteback:             4 kB\nAnonPages:       3544060 kB\nMapped:          1813140 kB\nShmem:            179196 kB\nKReclaimable:     378156 kB\nSlab:            1068780 kB\nSReclaimable:     281768 kB\nSUnreclaim:       787012 kB\nKernelStack:      186096 kB\nShadowCallStack:       0 kB\nPageTables:       339788 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   647544676 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      403876 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          209384 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+    "/sys/devices/system/cpu/cpufreq/policy6": {
+      "related_cpus": "6 7",
+      "scaling_cur_freq": "3513600",
+      "scaling_max_freq": "3513600"
+    },
+    "/sys/devices/system/cpu/cpufreq/policy0": {
+      "related_cpus": "0 1 2 3 4 5",
+      "scaling_cur_freq": "748800",
+      "scaling_max_freq": "3072000"
+    },
+    "/sys/class/power_supply/battery": {
+      "capacity": "42",
+      "status": "Discharging",
+      "temp": "298"
+    },
+    "/sys/class/thermal/thermal_zone36": {
+      "type": "gpuss-4",
+      "temp": "49000"
+    },
+    "/sys/class/thermal/thermal_zone64": {
+      "type": "sys-therm-4",
+      "temp": "38838"
+    },
+    "/sys/class/thermal/thermal_zone26": {
+      "type": "cpu-1-0-1",
+      "temp": "57500"
+    },
+    "/sys/class/thermal/thermal_zone2": {
+      "type": "cpu-0-0-0",
+      "temp": "52500"
+    },
+    "/sys/class/thermal/thermal_zone54": {
+      "type": "nsphmx-3",
+      "temp": "46100"
+    },
+    "/sys/class/thermal/thermal_zone82": {
+      "type": "sdr0_pa",
+      "temp": "-273000"
+    },
+    "/sys/class/thermal/thermal_zone16": {
+      "type": "pmih010x-bcl-lvl0",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone44": {
+      "type": "camera-0",
+      "temp": "46300"
+    },
+    "/sys/class/thermal/thermal_zone72": {
+      "type": "pm8550vs_j_tz",
+      "temp": "46367"
+    },
+    "/sys/class/thermal/thermal_zone34": {
+      "type": "gpuss-2",
+      "temp": "46700"
+    },
+    "/sys/class/thermal/thermal_zone62": {
+      "type": "sys-therm-2",
+      "temp": "46704"
+    },
+    "/sys/class/thermal/thermal_zone24": {
+      "type": "aoss-1",
+      "temp": "47500"
+    },
+    "/sys/class/thermal/thermal_zone0": {
+      "type": "aoss-0",
+      "temp": "47100"
+    },
+    "/sys/class/thermal/thermal_zone52": {
+      "type": "nsphmx-1",
+      "temp": "46900"
+    },
+    "/sys/class/thermal/thermal_zone80": {
+      "type": "usb",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone14": {
+      "type": "pmih010x-ibat-lvl1",
+      "temp": "126"
+    },
+    "/sys/class/thermal/thermal_zone42": {
+      "type": "mdmss-2",
+      "temp": "45500"
+    },
+    "/sys/class/thermal/thermal_zone70": {
+      "type": "pm8550_gpio04_usr",
+      "temp": "39913"
+    },
+    "/sys/class/thermal/thermal_zone32": {
+      "type": "gpuss-0",
+      "temp": "46700"
+    },
+    "/sys/class/thermal/thermal_zone9": {
+      "type": "cpu-0-2-1",
+      "temp": "52100"
+    },
+    "/sys/class/thermal/thermal_zone60": {
+      "type": "shell_frame",
+      "temp": "30731"
+    },
+    "/sys/class/thermal/thermal_zone22": {
+      "type": "cpuss-0-0",
+      "temp": "52500"
+    },
+    "/sys/class/thermal/thermal_zone50": {
+      "type": "nsphvx-2",
+      "temp": "45700"
+    },
+    "/sys/class/thermal/thermal_zone79": {
+      "type": "pm8550ve_i_tz",
+      "temp": "38642"
+    },
+    "/sys/class/thermal/thermal_zone12": {
+      "type": "pmih010x-ibat-lvl0",
+      "temp": "123"
+    },
+    "/sys/class/thermal/thermal_zone40": {
+      "type": "mdmss-0",
+      "temp": "47500"
+    },
+    "/sys/class/thermal/thermal_zone69": {
+      "type": "sys-therm-8",
+      "temp": "29906"
+    },
+    "/sys/class/thermal/thermal_zone30": {
+      "type": "cpuss-1-1",
+      "temp": "54400"
+    },
+    "/sys/class/thermal/thermal_zone7": {
+      "type": "cpu-0-1-1",
+      "temp": "51700"
+    },
+    "/sys/class/thermal/thermal_zone59": {
+      "type": "shell_front",
+      "temp": "32681"
+    },
+    "/sys/class/thermal/thermal_zone20": {
+      "type": "pmih010x-bcl-lvl2",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone49": {
+      "type": "nsphvx-1",
+      "temp": "46100"
+    },
+    "/sys/class/thermal/thermal_zone77": {
+      "type": "pm8550ve_f_tz",
+      "temp": "44652"
+    },
+    "/sys/class/thermal/thermal_zone10": {
+      "type": "vbat",
+      "temp": "3743"
+    },
+    "/sys/class/thermal/thermal_zone39": {
+      "type": "gpuss-7",
+      "temp": "48200"
+    },
+    "/sys/class/thermal/thermal_zone67": {
+      "type": "sys-therm-6",
+      "temp": "36629"
+    },
+    "/sys/class/thermal/thermal_zone29": {
+      "type": "cpuss-1-0",
+      "temp": "53200"
+    },
+    "/sys/class/thermal/thermal_zone5": {
+      "type": "cpu-0-1-0",
+      "temp": "51700"
+    },
+    "/sys/class/thermal/thermal_zone57": {
+      "type": "pmr735d_tz",
+      "temp": "37000"
+    },
+    "/sys/class/thermal/thermal_zone19": {
+      "type": "cpu-0-5-0",
+      "temp": "51700"
+    },
+    "/sys/class/thermal/thermal_zone47": {
+      "type": "aoss-3",
+      "temp": "48000"
+    },
+    "/sys/class/thermal/thermal_zone75": {
+      "type": "pm8550_tz",
+      "temp": "49157"
+    },
+    "/sys/class/thermal/thermal_zone37": {
+      "type": "gpuss-5",
+      "temp": "49400"
+    },
+    "/sys/class/thermal/thermal_zone65": {
+      "type": "sys-therm-5",
+      "temp": "40061"
+    },
+    "/sys/class/thermal/thermal_zone27": {
+      "type": "cpu-1-1-0",
+      "temp": "52500"
+    },
+    "/sys/class/thermal/thermal_zone3": {
+      "type": "cpu-0-0-1",
+      "temp": "52500"
+    },
+    "/sys/class/thermal/thermal_zone55": {
+      "type": "ddr",
+      "temp": "48400"
+    },
+    "/sys/class/thermal/thermal_zone83": {
+      "type": "sdr0",
+      "temp": "39000"
+    },
+    "/sys/class/thermal/thermal_zone17": {
+      "type": "cpu-0-4-1",
+      "temp": "52100"
+    },
+    "/sys/class/thermal/thermal_zone45": {
+      "type": "camera-1",
+      "temp": "45900"
+    },
+    "/sys/class/thermal/thermal_zone73": {
+      "type": "pmih010x_tz",
+      "temp": "37070"
+    },
+    "/sys/class/thermal/thermal_zone35": {
+      "type": "gpuss-3",
+      "temp": "47100"
+    },
+    "/sys/class/thermal/thermal_zone63": {
+      "type": "sys-therm-3",
+      "temp": "30415"
+    },
+    "/sys/class/thermal/thermal_zone25": {
+      "type": "cpu-1-0-0",
+      "temp": "52900"
+    },
+    "/sys/class/thermal/thermal_zone1": {
+      "type": "pm8550-bcl-lvl0",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone53": {
+      "type": "nsphmx-2",
+      "temp": "45300"
+    },
+    "/sys/class/thermal/thermal_zone81": {
+      "type": "battery",
+      "temp": "29800"
+    },
+    "/sys/class/thermal/thermal_zone15": {
+      "type": "cpu-0-4-0",
+      "temp": "51700"
+    },
+    "/sys/class/thermal/thermal_zone43": {
+      "type": "mdmss-3",
+      "temp": "46300"
+    },
+    "/sys/class/thermal/thermal_zone71": {
+      "type": "svooc_mos_btb_usr",
+      "temp": "42934"
+    },
+    "/sys/class/thermal/thermal_zone33": {
+      "type": "gpuss-1",
+      "temp": "47500"
+    },
+    "/sys/class/thermal/thermal_zone61": {
+      "type": "shell_back",
+      "temp": "31626"
+    },
+    "/sys/class/thermal/thermal_zone23": {
+      "type": "cpuss-0-1",
+      "temp": "52100"
+    },
+    "/sys/class/thermal/thermal_zone51": {
+      "type": "nsphmx-0",
+      "temp": "47300"
+    },
+    "/sys/class/thermal/thermal_zone13": {
+      "type": "cpu-0-3-1",
+      "temp": "50900"
+    },
+    "/sys/class/thermal/thermal_zone41": {
+      "type": "mdmss-1",
+      "temp": "45500"
+    },
+    "/sys/class/thermal/thermal_zone31": {
+      "type": "aoss-2",
+      "temp": "47500"
+    },
+    "/sys/class/thermal/thermal_zone8": {
+      "type": "cpu-0-2-0",
+      "temp": "51700"
+    },
+    "/sys/class/thermal/thermal_zone21": {
+      "type": "cpu-0-5-1",
+      "temp": "52100"
+    },
+    "/sys/class/thermal/thermal_zone78": {
+      "type": "pm8550ve_g_tz",
+      "temp": "38943"
+    },
+    "/sys/class/thermal/thermal_zone11": {
+      "type": "cpu-0-3-0",
+      "temp": "50900"
+    },
+    "/sys/class/thermal/thermal_zone68": {
+      "type": "sys-therm-0",
+      "temp": "36735"
+    },
+    "/sys/class/thermal/thermal_zone6": {
+      "type": "pm8550-bcl-lvl2",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone58": {
+      "type": "socd",
+      "temp": "58"
+    },
+    "/sys/class/thermal/thermal_zone48": {
+      "type": "nsphvx-0",
+      "temp": "45700"
+    },
+    "/sys/class/thermal/thermal_zone76": {
+      "type": "pm8550ve_d_tz",
+      "temp": "42804"
+    },
+    "/sys/class/thermal/thermal_zone38": {
+      "type": "gpuss-6",
+      "temp": "47800"
+    },
+    "/sys/class/thermal/thermal_zone66": {
+      "type": "sys-therm-7",
+      "temp": "-40960"
+    },
+    "/sys/class/thermal/thermal_zone28": {
+      "type": "cpu-1-1-1",
+      "temp": "53200"
+    },
+    "/sys/class/thermal/thermal_zone4": {
+      "type": "pm8550-bcl-lvl1",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone56": {
+      "type": "pm8010m_tz",
+      "temp": "37000"
+    },
+    "/sys/class/thermal/thermal_zone84": {
+      "type": "mmw_ific0",
+      "temp": "39000"
+    },
+    "/sys/class/thermal/thermal_zone18": {
+      "type": "pmih010x-bcl-lvl1",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone46": {
+      "type": "video",
+      "temp": "47800"
+    },
+    "/sys/class/thermal/thermal_zone74": {
+      "type": "pmih010x_lite_tz",
+      "temp": "52519"
+    }
+  },
+  "phases": {
+    "create": {
+      "seconds": 0.07732499999997344,
+      "operations": 512,
+      "interval_raw_ns": [
+        1992108576375,
+        1992185904500
+      ],
+      "operations_s": 6621.403168447149,
+      "latency": {
+        "p50_us": 481.563,
+        "p95_us": 950.0,
+        "p99_us": 1761.406,
+        "max_us": 7048.437
+      },
+      "fsync": {},
+      "driver_cpu_s": 0.05,
+      "driver_RSS_KiB": 29332,
+      "driver_Swap_KiB": 0,
+      "guest_sync_after_s": 0.009232187999941743,
+      "host_after": {
+        "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+        "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          499248 kB\nMemAvailable:    3848368 kB\nBuffers:           30676 kB\nCached:          3733904 kB\nSwapCached:        17764 kB\nActive:          3545796 kB\nInactive:        3576372 kB\nActive(anon):    1758480 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1592032 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84068 kB\nWriteback:             0 kB\nAnonPages:       3579916 kB\nMapped:          1823020 kB\nShmem:            191448 kB\nKReclaimable:     378028 kB\nSlab:            1068492 kB\nSReclaimable:     281640 kB\nSUnreclaim:       786852 kB\nKernelStack:      186944 kB\nShadowCallStack:       0 kB\nPageTables:       340568 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   648279164 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404804 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          190508 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+        "/sys/devices/system/cpu/cpufreq/policy6": {
+          "related_cpus": "6 7",
+          "scaling_cur_freq": "1017600",
+          "scaling_max_freq": "3513600"
+        },
+        "/sys/devices/system/cpu/cpufreq/policy0": {
+          "related_cpus": "0 1 2 3 4 5",
+          "scaling_cur_freq": "2400000",
+          "scaling_max_freq": "3072000"
+        },
+        "/sys/class/power_supply/battery": {
+          "capacity": "42",
+          "status": "Discharging",
+          "temp": "298"
+        },
+        "/sys/class/thermal/thermal_zone36": {
+          "type": "gpuss-4",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone64": {
+          "type": "sys-therm-4",
+          "temp": "38905"
+        },
+        "/sys/class/thermal/thermal_zone26": {
+          "type": "cpu-1-0-1",
+          "temp": "51300"
+        },
+        "/sys/class/thermal/thermal_zone2": {
+          "type": "cpu-0-0-0",
+          "temp": "58300"
+        },
+        "/sys/class/thermal/thermal_zone54": {
+          "type": "nsphmx-3",
+          "temp": "46100"
+        },
+        "/sys/class/thermal/thermal_zone82": {
+          "type": "sdr0_pa",
+          "temp": "-273000"
+        },
+        "/sys/class/thermal/thermal_zone16": {
+          "type": "pmih010x-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone44": {
+          "type": "camera-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone72": {
+          "type": "pm8550vs_j_tz",
+          "temp": "47207"
+        },
+        "/sys/class/thermal/thermal_zone34": {
+          "type": "gpuss-2",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone62": {
+          "type": "sys-therm-2",
+          "temp": "46602"
+        },
+        "/sys/class/thermal/thermal_zone24": {
+          "type": "aoss-1",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone0": {
+          "type": "aoss-0",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone52": {
+          "type": "nsphmx-1",
+          "temp": "46500"
+        },
+        "/sys/class/thermal/thermal_zone80": {
+          "type": "usb",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone14": {
+          "type": "pmih010x-ibat-lvl1",
+          "temp": "211"
+        },
+        "/sys/class/thermal/thermal_zone42": {
+          "type": "mdmss-2",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone70": {
+          "type": "pm8550_gpio04_usr",
+          "temp": "40176"
+        },
+        "/sys/class/thermal/thermal_zone32": {
+          "type": "gpuss-0",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone9": {
+          "type": "cpu-0-2-1",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone60": {
+          "type": "shell_frame",
+          "temp": "30731"
+        },
+        "/sys/class/thermal/thermal_zone22": {
+          "type": "cpuss-0-0",
+          "temp": "59800"
+        },
+        "/sys/class/thermal/thermal_zone50": {
+          "type": "nsphvx-2",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone79": {
+          "type": "pm8550ve_i_tz",
+          "temp": "38508"
+        },
+        "/sys/class/thermal/thermal_zone12": {
+          "type": "pmih010x-ibat-lvl0",
+          "temp": "78"
+        },
+        "/sys/class/thermal/thermal_zone40": {
+          "type": "mdmss-0",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone69": {
+          "type": "sys-therm-8",
+          "temp": "29899"
+        },
+        "/sys/class/thermal/thermal_zone30": {
+          "type": "cpuss-1-1",
+          "temp": "52500"
+        },
+        "/sys/class/thermal/thermal_zone7": {
+          "type": "cpu-0-1-1",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone59": {
+          "type": "shell_front",
+          "temp": "32681"
+        },
+        "/sys/class/thermal/thermal_zone20": {
+          "type": "pmih010x-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone49": {
+          "type": "nsphvx-1",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone77": {
+          "type": "pm8550ve_f_tz",
+          "temp": "44585"
+        },
+        "/sys/class/thermal/thermal_zone10": {
+          "type": "vbat",
+          "temp": "3736"
+        },
+        "/sys/class/thermal/thermal_zone39": {
+          "type": "gpuss-7",
+          "temp": "48600"
+        },
+        "/sys/class/thermal/thermal_zone67": {
+          "type": "sys-therm-6",
+          "temp": "36729"
+        },
+        "/sys/class/thermal/thermal_zone29": {
+          "type": "cpuss-1-0",
+          "temp": "52100"
+        },
+        "/sys/class/thermal/thermal_zone5": {
+          "type": "cpu-0-1-0",
+          "temp": "57100"
+        },
+        "/sys/class/thermal/thermal_zone57": {
+          "type": "pmr735d_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone19": {
+          "type": "cpu-0-5-0",
+          "temp": "57500"
+        },
+        "/sys/class/thermal/thermal_zone47": {
+          "type": "aoss-3",
+          "temp": "47600"
+        },
+        "/sys/class/thermal/thermal_zone75": {
+          "type": "pm8550_tz",
+          "temp": "48585"
+        },
+        "/sys/class/thermal/thermal_zone37": {
+          "type": "gpuss-5",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone65": {
+          "type": "sys-therm-5",
+          "temp": "40125"
+        },
+        "/sys/class/thermal/thermal_zone27": {
+          "type": "cpu-1-1-0",
+          "temp": "52100"
+        },
+        "/sys/class/thermal/thermal_zone3": {
+          "type": "cpu-0-0-1",
+          "temp": "58300"
+        },
+        "/sys/class/thermal/thermal_zone55": {
+          "type": "ddr",
+          "temp": "48400"
+        },
+        "/sys/class/thermal/thermal_zone83": {
+          "type": "sdr0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone17": {
+          "type": "cpu-0-4-1",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone45": {
+          "type": "camera-1",
+          "temp": "45900"
+        },
+        "/sys/class/thermal/thermal_zone73": {
+          "type": "pmih010x_tz",
+          "temp": "37004"
+        },
+        "/sys/class/thermal/thermal_zone35": {
+          "type": "gpuss-3",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone63": {
+          "type": "sys-therm-3",
+          "temp": "30459"
+        },
+        "/sys/class/thermal/thermal_zone25": {
+          "type": "cpu-1-0-0",
+          "temp": "51300"
+        },
+        "/sys/class/thermal/thermal_zone1": {
+          "type": "pm8550-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone53": {
+          "type": "nsphmx-2",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone81": {
+          "type": "battery",
+          "temp": "29800"
+        },
+        "/sys/class/thermal/thermal_zone15": {
+          "type": "cpu-0-4-0",
+          "temp": "57900"
+        },
+        "/sys/class/thermal/thermal_zone43": {
+          "type": "mdmss-3",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone71": {
+          "type": "svooc_mos_btb_usr",
+          "temp": "42899"
+        },
+        "/sys/class/thermal/thermal_zone33": {
+          "type": "gpuss-1",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone61": {
+          "type": "shell_back",
+          "temp": "31626"
+        },
+        "/sys/class/thermal/thermal_zone23": {
+          "type": "cpuss-0-1",
+          "temp": "58300"
+        },
+        "/sys/class/thermal/thermal_zone51": {
+          "type": "nsphmx-0",
+          "temp": "47300"
+        },
+        "/sys/class/thermal/thermal_zone13": {
+          "type": "cpu-0-3-1",
+          "temp": "58300"
+        },
+        "/sys/class/thermal/thermal_zone41": {
+          "type": "mdmss-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone31": {
+          "type": "aoss-2",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone8": {
+          "type": "cpu-0-2-0",
+          "temp": "57900"
+        },
+        "/sys/class/thermal/thermal_zone21": {
+          "type": "cpu-0-5-1",
+          "temp": "59800"
+        },
+        "/sys/class/thermal/thermal_zone78": {
+          "type": "pm8550ve_g_tz",
+          "temp": "39043"
+        },
+        "/sys/class/thermal/thermal_zone11": {
+          "type": "cpu-0-3-0",
+          "temp": "57100"
+        },
+        "/sys/class/thermal/thermal_zone68": {
+          "type": "sys-therm-0",
+          "temp": "36840"
+        },
+        "/sys/class/thermal/thermal_zone6": {
+          "type": "pm8550-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone58": {
+          "type": "socd",
+          "temp": "58"
+        },
+        "/sys/class/thermal/thermal_zone48": {
+          "type": "nsphvx-0",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone76": {
+          "type": "pm8550ve_d_tz",
+          "temp": "42736"
+        },
+        "/sys/class/thermal/thermal_zone38": {
+          "type": "gpuss-6",
+          "temp": "48200"
+        },
+        "/sys/class/thermal/thermal_zone66": {
+          "type": "sys-therm-7",
+          "temp": "-40960"
+        },
+        "/sys/class/thermal/thermal_zone28": {
+          "type": "cpu-1-1-1",
+          "temp": "52100"
+        },
+        "/sys/class/thermal/thermal_zone4": {
+          "type": "pm8550-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone56": {
+          "type": "pm8010m_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone84": {
+          "type": "mmw_ific0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone18": {
+          "type": "pmih010x-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone46": {
+          "type": "video",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone74": {
+          "type": "pmih010x_lite_tz",
+          "temp": "52216"
+        }
+      }
+    },
+    "read_once": {
+      "seconds": 0.08200567700009742,
+      "operations": 512,
+      "interval_raw_ns": [
+        1992225247521,
+        1992307255594
+      ],
+      "operations_s": 6243.470192915934,
+      "latency": {
+        "p50_us": 581.823,
+        "p95_us": 910.625,
+        "p99_us": 1398.75,
+        "max_us": 2349.01
+      },
+      "fsync": {},
+      "driver_cpu_s": 0.09000000000000001,
+      "driver_RSS_KiB": 32568,
+      "driver_Swap_KiB": 0,
+      "host_after": {
+        "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+        "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          496292 kB\nMemAvailable:    3847536 kB\nBuffers:           30676 kB\nCached:          3736036 kB\nSwapCached:        17764 kB\nActive:          3543944 kB\nInactive:        3578336 kB\nActive(anon):    1756628 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1593996 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84072 kB\nWriteback:             0 kB\nAnonPages:       3577980 kB\nMapped:          1823020 kB\nShmem:            191572 kB\nKReclaimable:     378188 kB\nSlab:            1068512 kB\nSReclaimable:     281800 kB\nSUnreclaim:       786712 kB\nKernelStack:      186960 kB\nShadowCallStack:       0 kB\nPageTables:       340700 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   648278104 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404788 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          187992 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+        "/sys/devices/system/cpu/cpufreq/policy6": {
+          "related_cpus": "6 7",
+          "scaling_cur_freq": "1017600",
+          "scaling_max_freq": "3513600"
+        },
+        "/sys/devices/system/cpu/cpufreq/policy0": {
+          "related_cpus": "0 1 2 3 4 5",
+          "scaling_cur_freq": "2400000",
+          "scaling_max_freq": "2745600"
+        },
+        "/sys/class/power_supply/battery": {
+          "capacity": "42",
+          "status": "Discharging",
+          "temp": "298"
+        },
+        "/sys/class/thermal/thermal_zone36": {
+          "type": "gpuss-4",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone64": {
+          "type": "sys-therm-4",
+          "temp": "38937"
+        },
+        "/sys/class/thermal/thermal_zone26": {
+          "type": "cpu-1-0-1",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone2": {
+          "type": "cpu-0-0-0",
+          "temp": "57500"
+        },
+        "/sys/class/thermal/thermal_zone54": {
+          "type": "nsphmx-3",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone82": {
+          "type": "sdr0_pa",
+          "temp": "-273000"
+        },
+        "/sys/class/thermal/thermal_zone16": {
+          "type": "pmih010x-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone44": {
+          "type": "camera-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone72": {
+          "type": "pm8550vs_j_tz",
+          "temp": "47174"
+        },
+        "/sys/class/thermal/thermal_zone34": {
+          "type": "gpuss-2",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone62": {
+          "type": "sys-therm-2",
+          "temp": "46624"
+        },
+        "/sys/class/thermal/thermal_zone24": {
+          "type": "aoss-1",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone0": {
+          "type": "aoss-0",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone52": {
+          "type": "nsphmx-1",
+          "temp": "46900"
+        },
+        "/sys/class/thermal/thermal_zone80": {
+          "type": "usb",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone14": {
+          "type": "pmih010x-ibat-lvl1",
+          "temp": "57"
+        },
+        "/sys/class/thermal/thermal_zone42": {
+          "type": "mdmss-2",
+          "temp": "45500"
+        },
+        "/sys/class/thermal/thermal_zone70": {
+          "type": "pm8550_gpio04_usr",
+          "temp": "40241"
+        },
+        "/sys/class/thermal/thermal_zone32": {
+          "type": "gpuss-0",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone9": {
+          "type": "cpu-0-2-1",
+          "temp": "58300"
+        },
+        "/sys/class/thermal/thermal_zone60": {
+          "type": "shell_frame",
+          "temp": "30731"
+        },
+        "/sys/class/thermal/thermal_zone22": {
+          "type": "cpuss-0-0",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone50": {
+          "type": "nsphvx-2",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone79": {
+          "type": "pm8550ve_i_tz",
+          "temp": "38408"
+        },
+        "/sys/class/thermal/thermal_zone12": {
+          "type": "pmih010x-ibat-lvl0",
+          "temp": "85"
+        },
+        "/sys/class/thermal/thermal_zone40": {
+          "type": "mdmss-0",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone69": {
+          "type": "sys-therm-8",
+          "temp": "29907"
+        },
+        "/sys/class/thermal/thermal_zone30": {
+          "type": "cpuss-1-1",
+          "temp": "52100"
+        },
+        "/sys/class/thermal/thermal_zone7": {
+          "type": "cpu-0-1-1",
+          "temp": "57100"
+        },
+        "/sys/class/thermal/thermal_zone59": {
+          "type": "shell_front",
+          "temp": "32681"
+        },
+        "/sys/class/thermal/thermal_zone20": {
+          "type": "pmih010x-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone49": {
+          "type": "nsphvx-1",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone77": {
+          "type": "pm8550ve_f_tz",
+          "temp": "44417"
+        },
+        "/sys/class/thermal/thermal_zone10": {
+          "type": "vbat",
+          "temp": "3687"
+        },
+        "/sys/class/thermal/thermal_zone39": {
+          "type": "gpuss-7",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone67": {
+          "type": "sys-therm-6",
+          "temp": "36764"
+        },
+        "/sys/class/thermal/thermal_zone29": {
+          "type": "cpuss-1-0",
+          "temp": "51700"
+        },
+        "/sys/class/thermal/thermal_zone5": {
+          "type": "cpu-0-1-0",
+          "temp": "55600"
+        },
+        "/sys/class/thermal/thermal_zone57": {
+          "type": "pmr735d_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone19": {
+          "type": "cpu-0-5-0",
+          "temp": "56300"
+        },
+        "/sys/class/thermal/thermal_zone47": {
+          "type": "aoss-3",
+          "temp": "48000"
+        },
+        "/sys/class/thermal/thermal_zone75": {
+          "type": "pm8550_tz",
+          "temp": "48451"
+        },
+        "/sys/class/thermal/thermal_zone37": {
+          "type": "gpuss-5",
+          "temp": "50200"
+        },
+        "/sys/class/thermal/thermal_zone65": {
+          "type": "sys-therm-5",
+          "temp": "40138"
+        },
+        "/sys/class/thermal/thermal_zone27": {
+          "type": "cpu-1-1-0",
+          "temp": "51700"
+        },
+        "/sys/class/thermal/thermal_zone3": {
+          "type": "cpu-0-0-1",
+          "temp": "57500"
+        },
+        "/sys/class/thermal/thermal_zone55": {
+          "type": "ddr",
+          "temp": "48400"
+        },
+        "/sys/class/thermal/thermal_zone83": {
+          "type": "sdr0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone17": {
+          "type": "cpu-0-4-1",
+          "temp": "57900"
+        },
+        "/sys/class/thermal/thermal_zone45": {
+          "type": "camera-1",
+          "temp": "45500"
+        },
+        "/sys/class/thermal/thermal_zone73": {
+          "type": "pmih010x_tz",
+          "temp": "37238"
+        },
+        "/sys/class/thermal/thermal_zone35": {
+          "type": "gpuss-3",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone63": {
+          "type": "sys-therm-3",
+          "temp": "30426"
+        },
+        "/sys/class/thermal/thermal_zone25": {
+          "type": "cpu-1-0-0",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone1": {
+          "type": "pm8550-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone53": {
+          "type": "nsphmx-2",
+          "temp": "44900"
+        },
+        "/sys/class/thermal/thermal_zone81": {
+          "type": "battery",
+          "temp": "29800"
+        },
+        "/sys/class/thermal/thermal_zone15": {
+          "type": "cpu-0-4-0",
+          "temp": "56700"
+        },
+        "/sys/class/thermal/thermal_zone43": {
+          "type": "mdmss-3",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone71": {
+          "type": "svooc_mos_btb_usr",
+          "temp": "42885"
+        },
+        "/sys/class/thermal/thermal_zone33": {
+          "type": "gpuss-1",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone61": {
+          "type": "shell_back",
+          "temp": "31626"
+        },
+        "/sys/class/thermal/thermal_zone23": {
+          "type": "cpuss-0-1",
+          "temp": "57500"
+        },
+        "/sys/class/thermal/thermal_zone51": {
+          "type": "nsphmx-0",
+          "temp": "47300"
+        },
+        "/sys/class/thermal/thermal_zone13": {
+          "type": "cpu-0-3-1",
+          "temp": "55600"
+        },
+        "/sys/class/thermal/thermal_zone41": {
+          "type": "mdmss-1",
+          "temp": "45500"
+        },
+        "/sys/class/thermal/thermal_zone31": {
+          "type": "aoss-2",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone8": {
+          "type": "cpu-0-2-0",
+          "temp": "56700"
+        },
+        "/sys/class/thermal/thermal_zone21": {
+          "type": "cpu-0-5-1",
+          "temp": "56300"
+        },
+        "/sys/class/thermal/thermal_zone78": {
+          "type": "pm8550ve_g_tz",
+          "temp": "38910"
+        },
+        "/sys/class/thermal/thermal_zone11": {
+          "type": "cpu-0-3-0",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone68": {
+          "type": "sys-therm-0",
+          "temp": "36858"
+        },
+        "/sys/class/thermal/thermal_zone6": {
+          "type": "pm8550-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone58": {
+          "type": "socd",
+          "temp": "58"
+        },
+        "/sys/class/thermal/thermal_zone48": {
+          "type": "nsphvx-0",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone76": {
+          "type": "pm8550ve_d_tz",
+          "temp": "42535"
+        },
+        "/sys/class/thermal/thermal_zone38": {
+          "type": "gpuss-6",
+          "temp": "48200"
+        },
+        "/sys/class/thermal/thermal_zone66": {
+          "type": "sys-therm-7",
+          "temp": "-40960"
+        },
+        "/sys/class/thermal/thermal_zone28": {
+          "type": "cpu-1-1-1",
+          "temp": "51700"
+        },
+        "/sys/class/thermal/thermal_zone4": {
+          "type": "pm8550-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone56": {
+          "type": "pm8010m_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone84": {
+          "type": "mmw_ific0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone18": {
+          "type": "pmih010x-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone46": {
+          "type": "video",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone74": {
+          "type": "pmih010x_lite_tz",
+          "temp": "52418"
+        }
+      }
+    },
+    "read_reopen": {
+      "seconds": 0.06975468699988596,
+      "operations": 1536,
+      "interval_raw_ns": [
+        1992338107365,
+        1992407864969
+      ],
+      "operations_s": 22020.025693793323,
+      "latency": {
+        "p50_us": 143.906,
+        "p95_us": 314.271,
+        "p99_us": 757.761,
+        "max_us": 2490.938
+      },
+      "fsync": {},
+      "driver_cpu_s": 0.04999999999999999,
+      "driver_RSS_KiB": 32568,
+      "driver_Swap_KiB": 0,
+      "host_after": {
+        "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+        "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          494048 kB\nMemAvailable:    3845456 kB\nBuffers:           30676 kB\nCached:          3736172 kB\nSwapCached:        17764 kB\nActive:          3544820 kB\nInactive:        3578500 kB\nActive(anon):    1757504 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1594160 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84076 kB\nWriteback:             0 kB\nAnonPages:       3578996 kB\nMapped:          1823076 kB\nShmem:            191572 kB\nKReclaimable:     378188 kB\nSlab:            1068536 kB\nSReclaimable:     281800 kB\nSUnreclaim:       786736 kB\nKernelStack:      186896 kB\nShadowCallStack:       0 kB\nPageTables:       340396 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   648279112 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404708 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          187236 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+        "/sys/devices/system/cpu/cpufreq/policy6": {
+          "related_cpus": "6 7",
+          "scaling_cur_freq": "1017600",
+          "scaling_max_freq": "3513600"
+        },
+        "/sys/devices/system/cpu/cpufreq/policy0": {
+          "related_cpus": "0 1 2 3 4 5",
+          "scaling_cur_freq": "2400000",
+          "scaling_max_freq": "2400000"
+        },
+        "/sys/class/power_supply/battery": {
+          "capacity": "42",
+          "status": "Discharging",
+          "temp": "298"
+        },
+        "/sys/class/thermal/thermal_zone36": {
+          "type": "gpuss-4",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone64": {
+          "type": "sys-therm-4",
+          "temp": "38949"
+        },
+        "/sys/class/thermal/thermal_zone26": {
+          "type": "cpu-1-0-1",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone2": {
+          "type": "cpu-0-0-0",
+          "temp": "57900"
+        },
+        "/sys/class/thermal/thermal_zone54": {
+          "type": "nsphmx-3",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone82": {
+          "type": "sdr0_pa",
+          "temp": "-273000"
+        },
+        "/sys/class/thermal/thermal_zone16": {
+          "type": "pmih010x-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone44": {
+          "type": "camera-0",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone72": {
+          "type": "pm8550vs_j_tz",
+          "temp": "47039"
+        },
+        "/sys/class/thermal/thermal_zone34": {
+          "type": "gpuss-2",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone62": {
+          "type": "sys-therm-2",
+          "temp": "46631"
+        },
+        "/sys/class/thermal/thermal_zone24": {
+          "type": "aoss-1",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone0": {
+          "type": "aoss-0",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone52": {
+          "type": "nsphmx-1",
+          "temp": "46500"
+        },
+        "/sys/class/thermal/thermal_zone80": {
+          "type": "usb",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone14": {
+          "type": "pmih010x-ibat-lvl1",
+          "temp": "179"
+        },
+        "/sys/class/thermal/thermal_zone42": {
+          "type": "mdmss-2",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone70": {
+          "type": "pm8550_gpio04_usr",
+          "temp": "40292"
+        },
+        "/sys/class/thermal/thermal_zone32": {
+          "type": "gpuss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone9": {
+          "type": "cpu-0-2-1",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone60": {
+          "type": "shell_frame",
+          "temp": "30731"
+        },
+        "/sys/class/thermal/thermal_zone22": {
+          "type": "cpuss-0-0",
+          "temp": "58300"
+        },
+        "/sys/class/thermal/thermal_zone50": {
+          "type": "nsphvx-2",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone79": {
+          "type": "pm8550ve_i_tz",
+          "temp": "38441"
+        },
+        "/sys/class/thermal/thermal_zone12": {
+          "type": "pmih010x-ibat-lvl0",
+          "temp": "78"
+        },
+        "/sys/class/thermal/thermal_zone40": {
+          "type": "mdmss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone69": {
+          "type": "sys-therm-8",
+          "temp": "29899"
+        },
+        "/sys/class/thermal/thermal_zone30": {
+          "type": "cpuss-1-1",
+          "temp": "51700"
+        },
+        "/sys/class/thermal/thermal_zone7": {
+          "type": "cpu-0-1-1",
+          "temp": "56300"
+        },
+        "/sys/class/thermal/thermal_zone59": {
+          "type": "shell_front",
+          "temp": "32681"
+        },
+        "/sys/class/thermal/thermal_zone20": {
+          "type": "pmih010x-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone49": {
+          "type": "nsphvx-1",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone77": {
+          "type": "pm8550ve_f_tz",
+          "temp": "44316"
+        },
+        "/sys/class/thermal/thermal_zone10": {
+          "type": "vbat",
+          "temp": "3742"
+        },
+        "/sys/class/thermal/thermal_zone39": {
+          "type": "gpuss-7",
+          "temp": "48200"
+        },
+        "/sys/class/thermal/thermal_zone67": {
+          "type": "sys-therm-6",
+          "temp": "36764"
+        },
+        "/sys/class/thermal/thermal_zone29": {
+          "type": "cpuss-1-0",
+          "temp": "51300"
+        },
+        "/sys/class/thermal/thermal_zone5": {
+          "type": "cpu-0-1-0",
+          "temp": "55200"
+        },
+        "/sys/class/thermal/thermal_zone57": {
+          "type": "pmr735d_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone19": {
+          "type": "cpu-0-5-0",
+          "temp": "56000"
+        },
+        "/sys/class/thermal/thermal_zone47": {
+          "type": "aoss-3",
+          "temp": "47600"
+        },
+        "/sys/class/thermal/thermal_zone75": {
+          "type": "pm8550_tz",
+          "temp": "48249"
+        },
+        "/sys/class/thermal/thermal_zone37": {
+          "type": "gpuss-5",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone65": {
+          "type": "sys-therm-5",
+          "temp": "40157"
+        },
+        "/sys/class/thermal/thermal_zone27": {
+          "type": "cpu-1-1-0",
+          "temp": "51300"
+        },
+        "/sys/class/thermal/thermal_zone3": {
+          "type": "cpu-0-0-1",
+          "temp": "57900"
+        },
+        "/sys/class/thermal/thermal_zone55": {
+          "type": "ddr",
+          "temp": "48400"
+        },
+        "/sys/class/thermal/thermal_zone83": {
+          "type": "sdr0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone17": {
+          "type": "cpu-0-4-1",
+          "temp": "60200"
+        },
+        "/sys/class/thermal/thermal_zone45": {
+          "type": "camera-1",
+          "temp": "45900"
+        },
+        "/sys/class/thermal/thermal_zone73": {
+          "type": "pmih010x_tz",
+          "temp": "38040"
+        },
+        "/sys/class/thermal/thermal_zone35": {
+          "type": "gpuss-3",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone63": {
+          "type": "sys-therm-3",
+          "temp": "30410"
+        },
+        "/sys/class/thermal/thermal_zone25": {
+          "type": "cpu-1-0-0",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone1": {
+          "type": "pm8550-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone53": {
+          "type": "nsphmx-2",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone81": {
+          "type": "battery",
+          "temp": "29800"
+        },
+        "/sys/class/thermal/thermal_zone15": {
+          "type": "cpu-0-4-0",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone43": {
+          "type": "mdmss-3",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone71": {
+          "type": "svooc_mos_btb_usr",
+          "temp": "42868"
+        },
+        "/sys/class/thermal/thermal_zone33": {
+          "type": "gpuss-1",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone61": {
+          "type": "shell_back",
+          "temp": "31626"
+        },
+        "/sys/class/thermal/thermal_zone23": {
+          "type": "cpuss-0-1",
+          "temp": "57500"
+        },
+        "/sys/class/thermal/thermal_zone51": {
+          "type": "nsphmx-0",
+          "temp": "46900"
+        },
+        "/sys/class/thermal/thermal_zone13": {
+          "type": "cpu-0-3-1",
+          "temp": "56300"
+        },
+        "/sys/class/thermal/thermal_zone41": {
+          "type": "mdmss-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone31": {
+          "type": "aoss-2",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone8": {
+          "type": "cpu-0-2-0",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone21": {
+          "type": "cpu-0-5-1",
+          "temp": "57100"
+        },
+        "/sys/class/thermal/thermal_zone78": {
+          "type": "pm8550ve_g_tz",
+          "temp": "38977"
+        },
+        "/sys/class/thermal/thermal_zone11": {
+          "type": "cpu-0-3-0",
+          "temp": "55600"
+        },
+        "/sys/class/thermal/thermal_zone68": {
+          "type": "sys-therm-0",
+          "temp": "36876"
+        },
+        "/sys/class/thermal/thermal_zone6": {
+          "type": "pm8550-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone58": {
+          "type": "socd",
+          "temp": "58"
+        },
+        "/sys/class/thermal/thermal_zone48": {
+          "type": "nsphvx-0",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone76": {
+          "type": "pm8550ve_d_tz",
+          "temp": "42434"
+        },
+        "/sys/class/thermal/thermal_zone38": {
+          "type": "gpuss-6",
+          "temp": "48200"
+        },
+        "/sys/class/thermal/thermal_zone66": {
+          "type": "sys-therm-7",
+          "temp": "-40960"
+        },
+        "/sys/class/thermal/thermal_zone28": {
+          "type": "cpu-1-1-1",
+          "temp": "51700"
+        },
+        "/sys/class/thermal/thermal_zone4": {
+          "type": "pm8550-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone56": {
+          "type": "pm8010m_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone84": {
+          "type": "mmw_ific0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone18": {
+          "type": "pmih010x-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone46": {
+          "type": "video",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone74": {
+          "type": "pmih010x_lite_tz",
+          "temp": "52418"
+        }
+      }
+    },
+    "overwrite": {
+      "seconds": 0.12468640599990977,
+      "operations": 1536,
+      "interval_raw_ns": [
+        1992438659396,
+        1992563347521
+      ],
+      "operations_s": 12318.905077760535,
+      "latency": {
+        "p50_us": 181.719,
+        "p95_us": 317.344,
+        "p99_us": 5188.907,
+        "max_us": 16334.74
+      },
+      "fsync": {},
+      "driver_cpu_s": 0.12,
+      "driver_RSS_KiB": 34252,
+      "driver_Swap_KiB": 0,
+      "guest_sync_after_s": 0.010198384999966947,
+      "host_after": {
+        "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+        "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          483540 kB\nMemAvailable:    3835064 kB\nBuffers:           30676 kB\nCached:          3743136 kB\nSwapCached:        17764 kB\nActive:          3555244 kB\nInactive:        3578616 kB\nActive(anon):    1767928 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1594276 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84184 kB\nWriteback:             0 kB\nAnonPages:       3582436 kB\nMapped:          1823048 kB\nShmem:            198436 kB\nKReclaimable:     378188 kB\nSlab:            1068472 kB\nSReclaimable:     281800 kB\nSUnreclaim:       786672 kB\nKernelStack:      186976 kB\nShadowCallStack:       0 kB\nPageTables:       340644 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   648299960 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404756 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          184212 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+        "/sys/devices/system/cpu/cpufreq/policy6": {
+          "related_cpus": "6 7",
+          "scaling_cur_freq": "1017600",
+          "scaling_max_freq": "3513600"
+        },
+        "/sys/devices/system/cpu/cpufreq/policy0": {
+          "related_cpus": "0 1 2 3 4 5",
+          "scaling_cur_freq": "2400000",
+          "scaling_max_freq": "2400000"
+        },
+        "/sys/class/power_supply/battery": {
+          "capacity": "42",
+          "status": "Discharging",
+          "temp": "298"
+        },
+        "/sys/class/thermal/thermal_zone36": {
+          "type": "gpuss-4",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone64": {
+          "type": "sys-therm-4",
+          "temp": "38987"
+        },
+        "/sys/class/thermal/thermal_zone26": {
+          "type": "cpu-1-0-1",
+          "temp": "50200"
+        },
+        "/sys/class/thermal/thermal_zone2": {
+          "type": "cpu-0-0-0",
+          "temp": "57100"
+        },
+        "/sys/class/thermal/thermal_zone54": {
+          "type": "nsphmx-3",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone82": {
+          "type": "sdr0_pa",
+          "temp": "-273000"
+        },
+        "/sys/class/thermal/thermal_zone16": {
+          "type": "pmih010x-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone44": {
+          "type": "camera-0",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone72": {
+          "type": "pm8550vs_j_tz",
+          "temp": "47073"
+        },
+        "/sys/class/thermal/thermal_zone34": {
+          "type": "gpuss-2",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone62": {
+          "type": "sys-therm-2",
+          "temp": "46646"
+        },
+        "/sys/class/thermal/thermal_zone24": {
+          "type": "aoss-1",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone0": {
+          "type": "aoss-0",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone52": {
+          "type": "nsphmx-1",
+          "temp": "46100"
+        },
+        "/sys/class/thermal/thermal_zone80": {
+          "type": "usb",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone14": {
+          "type": "pmih010x-ibat-lvl1",
+          "temp": "125"
+        },
+        "/sys/class/thermal/thermal_zone42": {
+          "type": "mdmss-2",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone70": {
+          "type": "pm8550_gpio04_usr",
+          "temp": "40375"
+        },
+        "/sys/class/thermal/thermal_zone32": {
+          "type": "gpuss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone9": {
+          "type": "cpu-0-2-1",
+          "temp": "58300"
+        },
+        "/sys/class/thermal/thermal_zone60": {
+          "type": "shell_frame",
+          "temp": "30731"
+        },
+        "/sys/class/thermal/thermal_zone22": {
+          "type": "cpuss-0-0",
+          "temp": "58700"
+        },
+        "/sys/class/thermal/thermal_zone50": {
+          "type": "nsphvx-2",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone79": {
+          "type": "pm8550ve_i_tz",
+          "temp": "38408"
+        },
+        "/sys/class/thermal/thermal_zone12": {
+          "type": "pmih010x-ibat-lvl0",
+          "temp": "91"
+        },
+        "/sys/class/thermal/thermal_zone40": {
+          "type": "mdmss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone69": {
+          "type": "sys-therm-8",
+          "temp": "29902"
+        },
+        "/sys/class/thermal/thermal_zone30": {
+          "type": "cpuss-1-1",
+          "temp": "51300"
+        },
+        "/sys/class/thermal/thermal_zone7": {
+          "type": "cpu-0-1-1",
+          "temp": "56300"
+        },
+        "/sys/class/thermal/thermal_zone59": {
+          "type": "shell_front",
+          "temp": "32681"
+        },
+        "/sys/class/thermal/thermal_zone20": {
+          "type": "pmih010x-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone49": {
+          "type": "nsphvx-1",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone77": {
+          "type": "pm8550ve_f_tz",
+          "temp": "44182"
+        },
+        "/sys/class/thermal/thermal_zone10": {
+          "type": "vbat",
+          "temp": "3745"
+        },
+        "/sys/class/thermal/thermal_zone39": {
+          "type": "gpuss-7",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone67": {
+          "type": "sys-therm-6",
+          "temp": "36823"
+        },
+        "/sys/class/thermal/thermal_zone29": {
+          "type": "cpuss-1-0",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone5": {
+          "type": "cpu-0-1-0",
+          "temp": "55200"
+        },
+        "/sys/class/thermal/thermal_zone57": {
+          "type": "pmr735d_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone19": {
+          "type": "cpu-0-5-0",
+          "temp": "55600"
+        },
+        "/sys/class/thermal/thermal_zone47": {
+          "type": "aoss-3",
+          "temp": "47600"
+        },
+        "/sys/class/thermal/thermal_zone75": {
+          "type": "pm8550_tz",
+          "temp": "47846"
+        },
+        "/sys/class/thermal/thermal_zone37": {
+          "type": "gpuss-5",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone65": {
+          "type": "sys-therm-5",
+          "temp": "40164"
+        },
+        "/sys/class/thermal/thermal_zone27": {
+          "type": "cpu-1-1-0",
+          "temp": "51300"
+        },
+        "/sys/class/thermal/thermal_zone3": {
+          "type": "cpu-0-0-1",
+          "temp": "56700"
+        },
+        "/sys/class/thermal/thermal_zone55": {
+          "type": "ddr",
+          "temp": "48000"
+        },
+        "/sys/class/thermal/thermal_zone83": {
+          "type": "sdr0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone17": {
+          "type": "cpu-0-4-1",
+          "temp": "57100"
+        },
+        "/sys/class/thermal/thermal_zone45": {
+          "type": "camera-1",
+          "temp": "45500"
+        },
+        "/sys/class/thermal/thermal_zone73": {
+          "type": "pmih010x_tz",
+          "temp": "37238"
+        },
+        "/sys/class/thermal/thermal_zone35": {
+          "type": "gpuss-3",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone63": {
+          "type": "sys-therm-3",
+          "temp": "30453"
+        },
+        "/sys/class/thermal/thermal_zone25": {
+          "type": "cpu-1-0-0",
+          "temp": "50200"
+        },
+        "/sys/class/thermal/thermal_zone1": {
+          "type": "pm8550-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone53": {
+          "type": "nsphmx-2",
+          "temp": "44900"
+        },
+        "/sys/class/thermal/thermal_zone81": {
+          "type": "battery",
+          "temp": "29800"
+        },
+        "/sys/class/thermal/thermal_zone15": {
+          "type": "cpu-0-4-0",
+          "temp": "56300"
+        },
+        "/sys/class/thermal/thermal_zone43": {
+          "type": "mdmss-3",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone71": {
+          "type": "svooc_mos_btb_usr",
+          "temp": "42847"
+        },
+        "/sys/class/thermal/thermal_zone33": {
+          "type": "gpuss-1",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone61": {
+          "type": "shell_back",
+          "temp": "31626"
+        },
+        "/sys/class/thermal/thermal_zone23": {
+          "type": "cpuss-0-1",
+          "temp": "57100"
+        },
+        "/sys/class/thermal/thermal_zone51": {
+          "type": "nsphmx-0",
+          "temp": "47300"
+        },
+        "/sys/class/thermal/thermal_zone13": {
+          "type": "cpu-0-3-1",
+          "temp": "55600"
+        },
+        "/sys/class/thermal/thermal_zone41": {
+          "type": "mdmss-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone31": {
+          "type": "aoss-2",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone8": {
+          "type": "cpu-0-2-0",
+          "temp": "56700"
+        },
+        "/sys/class/thermal/thermal_zone21": {
+          "type": "cpu-0-5-1",
+          "temp": "56300"
+        },
+        "/sys/class/thermal/thermal_zone78": {
+          "type": "pm8550ve_g_tz",
+          "temp": "38910"
+        },
+        "/sys/class/thermal/thermal_zone11": {
+          "type": "cpu-0-3-0",
+          "temp": "55200"
+        },
+        "/sys/class/thermal/thermal_zone68": {
+          "type": "sys-therm-0",
+          "temp": "36925"
+        },
+        "/sys/class/thermal/thermal_zone6": {
+          "type": "pm8550-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone58": {
+          "type": "socd",
+          "temp": "58"
+        },
+        "/sys/class/thermal/thermal_zone48": {
+          "type": "nsphvx-0",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone76": {
+          "type": "pm8550ve_d_tz",
+          "temp": "42434"
+        },
+        "/sys/class/thermal/thermal_zone38": {
+          "type": "gpuss-6",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone66": {
+          "type": "sys-therm-7",
+          "temp": "-40960"
+        },
+        "/sys/class/thermal/thermal_zone28": {
+          "type": "cpu-1-1-1",
+          "temp": "51700"
+        },
+        "/sys/class/thermal/thermal_zone4": {
+          "type": "pm8550-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone56": {
+          "type": "pm8010m_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone84": {
+          "type": "mmw_ific0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone18": {
+          "type": "pmih010x-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone46": {
+          "type": "video",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone74": {
+          "type": "pmih010x_lite_tz",
+          "temp": "52451"
+        }
+      }
+    },
+    "scan_names": {
+      "seconds": 0.01691562500013788,
+      "operations": 8,
+      "interval_raw_ns": [
+        1992603799552,
+        1992620718614
+      ],
+      "operations_s": 472.935525582696,
+      "latency": {
+        "p50_us": 6958.438,
+        "p95_us": 10045.469,
+        "p99_us": 10045.469,
+        "max_us": 10045.469
+      },
+      "fsync": {},
+      "driver_cpu_s": 0.0,
+      "driver_RSS_KiB": 34404,
+      "driver_Swap_KiB": 0,
+      "host_after": {
+        "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+        "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          483596 kB\nMemAvailable:    3835048 kB\nBuffers:           30676 kB\nCached:          3743208 kB\nSwapCached:        17764 kB\nActive:          3555424 kB\nInactive:        3578544 kB\nActive(anon):    1768108 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1594204 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84184 kB\nWriteback:             0 kB\nAnonPages:       3582428 kB\nMapped:          1823020 kB\nShmem:            198580 kB\nKReclaimable:     378188 kB\nSlab:            1068428 kB\nSReclaimable:     281800 kB\nSUnreclaim:       786628 kB\nKernelStack:      186944 kB\nShadowCallStack:       0 kB\nPageTables:       340400 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   648299252 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404740 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          184212 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+        "/sys/devices/system/cpu/cpufreq/policy6": {
+          "related_cpus": "6 7",
+          "scaling_cur_freq": "1017600",
+          "scaling_max_freq": "3513600"
+        },
+        "/sys/devices/system/cpu/cpufreq/policy0": {
+          "related_cpus": "0 1 2 3 4 5",
+          "scaling_cur_freq": "1152000",
+          "scaling_max_freq": "2400000"
+        },
+        "/sys/class/power_supply/battery": {
+          "capacity": "42",
+          "status": "Discharging",
+          "temp": "298"
+        },
+        "/sys/class/thermal/thermal_zone36": {
+          "type": "gpuss-4",
+          "temp": "49400"
+        },
+        "/sys/class/thermal/thermal_zone64": {
+          "type": "sys-therm-4",
+          "temp": "38987"
+        },
+        "/sys/class/thermal/thermal_zone26": {
+          "type": "cpu-1-0-1",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone2": {
+          "type": "cpu-0-0-0",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone54": {
+          "type": "nsphmx-3",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone82": {
+          "type": "sdr0_pa",
+          "temp": "-273000"
+        },
+        "/sys/class/thermal/thermal_zone16": {
+          "type": "pmih010x-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone44": {
+          "type": "camera-0",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone72": {
+          "type": "pm8550vs_j_tz",
+          "temp": "46737"
+        },
+        "/sys/class/thermal/thermal_zone34": {
+          "type": "gpuss-2",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone62": {
+          "type": "sys-therm-2",
+          "temp": "46610"
+        },
+        "/sys/class/thermal/thermal_zone24": {
+          "type": "aoss-1",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone0": {
+          "type": "aoss-0",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone52": {
+          "type": "nsphmx-1",
+          "temp": "46500"
+        },
+        "/sys/class/thermal/thermal_zone80": {
+          "type": "usb",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone14": {
+          "type": "pmih010x-ibat-lvl1",
+          "temp": "47"
+        },
+        "/sys/class/thermal/thermal_zone42": {
+          "type": "mdmss-2",
+          "temp": "44800"
+        },
+        "/sys/class/thermal/thermal_zone70": {
+          "type": "pm8550_gpio04_usr",
+          "temp": "40407"
+        },
+        "/sys/class/thermal/thermal_zone32": {
+          "type": "gpuss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone9": {
+          "type": "cpu-0-2-1",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone60": {
+          "type": "shell_frame",
+          "temp": "30731"
+        },
+        "/sys/class/thermal/thermal_zone22": {
+          "type": "cpuss-0-0",
+          "temp": "55600"
+        },
+        "/sys/class/thermal/thermal_zone50": {
+          "type": "nsphvx-2",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone79": {
+          "type": "pm8550ve_i_tz",
+          "temp": "38408"
+        },
+        "/sys/class/thermal/thermal_zone12": {
+          "type": "pmih010x-ibat-lvl0",
+          "temp": "86"
+        },
+        "/sys/class/thermal/thermal_zone40": {
+          "type": "mdmss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone69": {
+          "type": "sys-therm-8",
+          "temp": "29899"
+        },
+        "/sys/class/thermal/thermal_zone30": {
+          "type": "cpuss-1-1",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone7": {
+          "type": "cpu-0-1-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone59": {
+          "type": "shell_front",
+          "temp": "32681"
+        },
+        "/sys/class/thermal/thermal_zone20": {
+          "type": "pmih010x-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone49": {
+          "type": "nsphvx-1",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone77": {
+          "type": "pm8550ve_f_tz",
+          "temp": "44081"
+        },
+        "/sys/class/thermal/thermal_zone10": {
+          "type": "vbat",
+          "temp": "3762"
+        },
+        "/sys/class/thermal/thermal_zone39": {
+          "type": "gpuss-7",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone67": {
+          "type": "sys-therm-6",
+          "temp": "36823"
+        },
+        "/sys/class/thermal/thermal_zone29": {
+          "type": "cpuss-1-0",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone5": {
+          "type": "cpu-0-1-0",
+          "temp": "53600"
+        },
+        "/sys/class/thermal/thermal_zone57": {
+          "type": "pmr735d_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone19": {
+          "type": "cpu-0-5-0",
+          "temp": "53600"
+        },
+        "/sys/class/thermal/thermal_zone47": {
+          "type": "aoss-3",
+          "temp": "47600"
+        },
+        "/sys/class/thermal/thermal_zone75": {
+          "type": "pm8550_tz",
+          "temp": "47947"
+        },
+        "/sys/class/thermal/thermal_zone37": {
+          "type": "gpuss-5",
+          "temp": "49400"
+        },
+        "/sys/class/thermal/thermal_zone65": {
+          "type": "sys-therm-5",
+          "temp": "40176"
+        },
+        "/sys/class/thermal/thermal_zone27": {
+          "type": "cpu-1-1-0",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone3": {
+          "type": "cpu-0-0-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone55": {
+          "type": "ddr",
+          "temp": "48000"
+        },
+        "/sys/class/thermal/thermal_zone83": {
+          "type": "sdr0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone17": {
+          "type": "cpu-0-4-1",
+          "temp": "55200"
+        },
+        "/sys/class/thermal/thermal_zone45": {
+          "type": "camera-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone73": {
+          "type": "pmih010x_tz",
+          "temp": "37371"
+        },
+        "/sys/class/thermal/thermal_zone35": {
+          "type": "gpuss-3",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone63": {
+          "type": "sys-therm-3",
+          "temp": "30415"
+        },
+        "/sys/class/thermal/thermal_zone25": {
+          "type": "cpu-1-0-0",
+          "temp": "50200"
+        },
+        "/sys/class/thermal/thermal_zone1": {
+          "type": "pm8550-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone53": {
+          "type": "nsphmx-2",
+          "temp": "44600"
+        },
+        "/sys/class/thermal/thermal_zone81": {
+          "type": "battery",
+          "temp": "29800"
+        },
+        "/sys/class/thermal/thermal_zone15": {
+          "type": "cpu-0-4-0",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone43": {
+          "type": "mdmss-3",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone71": {
+          "type": "svooc_mos_btb_usr",
+          "temp": "42834"
+        },
+        "/sys/class/thermal/thermal_zone33": {
+          "type": "gpuss-1",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone61": {
+          "type": "shell_back",
+          "temp": "31626"
+        },
+        "/sys/class/thermal/thermal_zone23": {
+          "type": "cpuss-0-1",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone51": {
+          "type": "nsphmx-0",
+          "temp": "46500"
+        },
+        "/sys/class/thermal/thermal_zone13": {
+          "type": "cpu-0-3-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone41": {
+          "type": "mdmss-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone31": {
+          "type": "aoss-2",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone8": {
+          "type": "cpu-0-2-0",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone21": {
+          "type": "cpu-0-5-1",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone78": {
+          "type": "pm8550ve_g_tz",
+          "temp": "38977"
+        },
+        "/sys/class/thermal/thermal_zone11": {
+          "type": "cpu-0-3-0",
+          "temp": "53600"
+        },
+        "/sys/class/thermal/thermal_zone68": {
+          "type": "sys-therm-0",
+          "temp": "36937"
+        },
+        "/sys/class/thermal/thermal_zone6": {
+          "type": "pm8550-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone58": {
+          "type": "socd",
+          "temp": "58"
+        },
+        "/sys/class/thermal/thermal_zone48": {
+          "type": "nsphvx-0",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone76": {
+          "type": "pm8550ve_d_tz",
+          "temp": "42333"
+        },
+        "/sys/class/thermal/thermal_zone38": {
+          "type": "gpuss-6",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone66": {
+          "type": "sys-therm-7",
+          "temp": "-40960"
+        },
+        "/sys/class/thermal/thermal_zone28": {
+          "type": "cpu-1-1-1",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone4": {
+          "type": "pm8550-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone56": {
+          "type": "pm8010m_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone84": {
+          "type": "mmw_ific0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone18": {
+          "type": "pmih010x-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone46": {
+          "type": "video",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone74": {
+          "type": "pmih010x_lite_tz",
+          "temp": "52317"
+        }
+      }
+    },
+    "scan_stat": {
+      "seconds": 0.02496000000019194,
+      "operations": 8,
+      "interval_raw_ns": [
+        1992654749239,
+        1992679710958
+      ],
+      "operations_s": 320.5128205103558,
+      "latency": {
+        "p50_us": 10213.125,
+        "p95_us": 13775.937,
+        "p99_us": 13775.937,
+        "max_us": 13775.937
+      },
+      "fsync": {},
+      "driver_cpu_s": 0.020000000000000018,
+      "driver_RSS_KiB": 34448,
+      "driver_Swap_KiB": 0,
+      "host_after": {
+        "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+        "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          482956 kB\nMemAvailable:    3832436 kB\nBuffers:           30676 kB\nCached:          3741236 kB\nSwapCached:        17764 kB\nActive:          3555796 kB\nInactive:        3576572 kB\nActive(anon):    1768480 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1592232 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84188 kB\nWriteback:             0 kB\nAnonPages:       3582824 kB\nMapped:          1823020 kB\nShmem:            198580 kB\nKReclaimable:     378188 kB\nSlab:            1068436 kB\nSReclaimable:     281800 kB\nSUnreclaim:       786636 kB\nKernelStack:      187008 kB\nShadowCallStack:       0 kB\nPageTables:       340716 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   648300384 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404724 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          184212 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+        "/sys/devices/system/cpu/cpufreq/policy6": {
+          "related_cpus": "6 7",
+          "scaling_cur_freq": "1017600",
+          "scaling_max_freq": "3513600"
+        },
+        "/sys/devices/system/cpu/cpufreq/policy0": {
+          "related_cpus": "0 1 2 3 4 5",
+          "scaling_cur_freq": "2400000",
+          "scaling_max_freq": "2400000"
+        },
+        "/sys/class/power_supply/battery": {
+          "capacity": "42",
+          "status": "Discharging",
+          "temp": "298"
+        },
+        "/sys/class/thermal/thermal_zone36": {
+          "type": "gpuss-4",
+          "temp": "49400"
+        },
+        "/sys/class/thermal/thermal_zone64": {
+          "type": "sys-therm-4",
+          "temp": "38975"
+        },
+        "/sys/class/thermal/thermal_zone26": {
+          "type": "cpu-1-0-1",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone2": {
+          "type": "cpu-0-0-0",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone54": {
+          "type": "nsphmx-3",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone82": {
+          "type": "sdr0_pa",
+          "temp": "-273000"
+        },
+        "/sys/class/thermal/thermal_zone16": {
+          "type": "pmih010x-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone44": {
+          "type": "camera-0",
+          "temp": "45900"
+        },
+        "/sys/class/thermal/thermal_zone72": {
+          "type": "pm8550vs_j_tz",
+          "temp": "46568"
+        },
+        "/sys/class/thermal/thermal_zone34": {
+          "type": "gpuss-2",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone62": {
+          "type": "sys-therm-2",
+          "temp": "46602"
+        },
+        "/sys/class/thermal/thermal_zone24": {
+          "type": "aoss-1",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone0": {
+          "type": "aoss-0",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone52": {
+          "type": "nsphmx-1",
+          "temp": "46500"
+        },
+        "/sys/class/thermal/thermal_zone80": {
+          "type": "usb",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone14": {
+          "type": "pmih010x-ibat-lvl1",
+          "temp": "160"
+        },
+        "/sys/class/thermal/thermal_zone42": {
+          "type": "mdmss-2",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone70": {
+          "type": "pm8550_gpio04_usr",
+          "temp": "40426"
+        },
+        "/sys/class/thermal/thermal_zone32": {
+          "type": "gpuss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone9": {
+          "type": "cpu-0-2-1",
+          "temp": "55200"
+        },
+        "/sys/class/thermal/thermal_zone60": {
+          "type": "shell_frame",
+          "temp": "30731"
+        },
+        "/sys/class/thermal/thermal_zone22": {
+          "type": "cpuss-0-0",
+          "temp": "56000"
+        },
+        "/sys/class/thermal/thermal_zone50": {
+          "type": "nsphvx-2",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone79": {
+          "type": "pm8550ve_i_tz",
+          "temp": "38408"
+        },
+        "/sys/class/thermal/thermal_zone12": {
+          "type": "pmih010x-ibat-lvl0",
+          "temp": "79"
+        },
+        "/sys/class/thermal/thermal_zone40": {
+          "type": "mdmss-0",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone69": {
+          "type": "sys-therm-8",
+          "temp": "29888"
+        },
+        "/sys/class/thermal/thermal_zone30": {
+          "type": "cpuss-1-1",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone7": {
+          "type": "cpu-0-1-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone59": {
+          "type": "shell_front",
+          "temp": "32681"
+        },
+        "/sys/class/thermal/thermal_zone20": {
+          "type": "pmih010x-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone49": {
+          "type": "nsphvx-1",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone77": {
+          "type": "pm8550ve_f_tz",
+          "temp": "44013"
+        },
+        "/sys/class/thermal/thermal_zone10": {
+          "type": "vbat",
+          "temp": "3722"
+        },
+        "/sys/class/thermal/thermal_zone39": {
+          "type": "gpuss-7",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone67": {
+          "type": "sys-therm-6",
+          "temp": "36829"
+        },
+        "/sys/class/thermal/thermal_zone29": {
+          "type": "cpuss-1-0",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone5": {
+          "type": "cpu-0-1-0",
+          "temp": "53200"
+        },
+        "/sys/class/thermal/thermal_zone57": {
+          "type": "pmr735d_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone19": {
+          "type": "cpu-0-5-0",
+          "temp": "54000"
+        },
+        "/sys/class/thermal/thermal_zone47": {
+          "type": "aoss-3",
+          "temp": "47600"
+        },
+        "/sys/class/thermal/thermal_zone75": {
+          "type": "pm8550_tz",
+          "temp": "48081"
+        },
+        "/sys/class/thermal/thermal_zone37": {
+          "type": "gpuss-5",
+          "temp": "49400"
+        },
+        "/sys/class/thermal/thermal_zone65": {
+          "type": "sys-therm-5",
+          "temp": "40170"
+        },
+        "/sys/class/thermal/thermal_zone27": {
+          "type": "cpu-1-1-0",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone3": {
+          "type": "cpu-0-0-1",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone55": {
+          "type": "ddr",
+          "temp": "48000"
+        },
+        "/sys/class/thermal/thermal_zone83": {
+          "type": "sdr0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone17": {
+          "type": "cpu-0-4-1",
+          "temp": "55200"
+        },
+        "/sys/class/thermal/thermal_zone45": {
+          "type": "camera-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone73": {
+          "type": "pmih010x_tz",
+          "temp": "37739"
+        },
+        "/sys/class/thermal/thermal_zone35": {
+          "type": "gpuss-3",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone63": {
+          "type": "sys-therm-3",
+          "temp": "30410"
+        },
+        "/sys/class/thermal/thermal_zone25": {
+          "type": "cpu-1-0-0",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone1": {
+          "type": "pm8550-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone53": {
+          "type": "nsphmx-2",
+          "temp": "44900"
+        },
+        "/sys/class/thermal/thermal_zone81": {
+          "type": "battery",
+          "temp": "29800"
+        },
+        "/sys/class/thermal/thermal_zone15": {
+          "type": "cpu-0-4-0",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone43": {
+          "type": "mdmss-3",
+          "temp": "45900"
+        },
+        "/sys/class/thermal/thermal_zone71": {
+          "type": "svooc_mos_btb_usr",
+          "temp": "42834"
+        },
+        "/sys/class/thermal/thermal_zone33": {
+          "type": "gpuss-1",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone61": {
+          "type": "shell_back",
+          "temp": "31626"
+        },
+        "/sys/class/thermal/thermal_zone23": {
+          "type": "cpuss-0-1",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone51": {
+          "type": "nsphmx-0",
+          "temp": "46900"
+        },
+        "/sys/class/thermal/thermal_zone13": {
+          "type": "cpu-0-3-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone41": {
+          "type": "mdmss-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone31": {
+          "type": "aoss-2",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone8": {
+          "type": "cpu-0-2-0",
+          "temp": "54800"
+        },
+        "/sys/class/thermal/thermal_zone21": {
+          "type": "cpu-0-5-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone78": {
+          "type": "pm8550ve_g_tz",
+          "temp": "38876"
+        },
+        "/sys/class/thermal/thermal_zone11": {
+          "type": "cpu-0-3-0",
+          "temp": "53600"
+        },
+        "/sys/class/thermal/thermal_zone68": {
+          "type": "sys-therm-0",
+          "temp": "36962"
+        },
+        "/sys/class/thermal/thermal_zone6": {
+          "type": "pm8550-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone58": {
+          "type": "socd",
+          "temp": "58"
+        },
+        "/sys/class/thermal/thermal_zone48": {
+          "type": "nsphvx-0",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone76": {
+          "type": "pm8550ve_d_tz",
+          "temp": "42366"
+        },
+        "/sys/class/thermal/thermal_zone38": {
+          "type": "gpuss-6",
+          "temp": "47800"
+        },
+        "/sys/class/thermal/thermal_zone66": {
+          "type": "sys-therm-7",
+          "temp": "-40960"
+        },
+        "/sys/class/thermal/thermal_zone28": {
+          "type": "cpu-1-1-1",
+          "temp": "50900"
+        },
+        "/sys/class/thermal/thermal_zone4": {
+          "type": "pm8550-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone56": {
+          "type": "pm8010m_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone84": {
+          "type": "mmw_ific0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone18": {
+          "type": "pmih010x-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone46": {
+          "type": "video",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone74": {
+          "type": "pmih010x_lite_tz",
+          "temp": "52485"
+        }
+      }
+    },
+    "write_fsync": {
+      "seconds": 0.01852812500010259,
+      "operations": 32,
+      "interval_raw_ns": [
+        1992711374864,
+        1992729908927
+      ],
+      "operations_s": 1727.1040647568393,
+      "latency": {
+        "p50_us": 1945.833,
+        "p95_us": 2947.135,
+        "p99_us": 3385.364,
+        "max_us": 3385.364
+      },
+      "fsync": {
+        "p50_us": 784.74,
+        "p95_us": 2215.521,
+        "p99_us": 2772.188,
+        "max_us": 2772.188
+      },
+      "driver_cpu_s": 0.019999999999999962,
+      "driver_RSS_KiB": 34452,
+      "driver_Swap_KiB": 0,
+      "guest_sync_after_s": 0.0042981250001048465,
+      "host_after": {
+        "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+        "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          481656 kB\nMemAvailable:    3831256 kB\nBuffers:           30676 kB\nCached:          3743596 kB\nSwapCached:        17764 kB\nActive:          3557868 kB\nInactive:        3576692 kB\nActive(anon):    1770552 kB\nInactive(anon):  1984340 kB\nActive(file):    1787316 kB\nInactive(file):  1592352 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84188 kB\nWriteback:             0 kB\nAnonPages:       3582364 kB\nMapped:          1822992 kB\nShmem:            200812 kB\nKReclaimable:     378188 kB\nSlab:            1068384 kB\nSReclaimable:     281800 kB\nSUnreclaim:       786584 kB\nKernelStack:      186928 kB\nShadowCallStack:       0 kB\nPageTables:       340264 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   648301968 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404804 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          183960 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+        "/sys/devices/system/cpu/cpufreq/policy6": {
+          "related_cpus": "6 7",
+          "scaling_cur_freq": "1017600",
+          "scaling_max_freq": "3513600"
+        },
+        "/sys/devices/system/cpu/cpufreq/policy0": {
+          "related_cpus": "0 1 2 3 4 5",
+          "scaling_cur_freq": "2400000",
+          "scaling_max_freq": "2400000"
+        },
+        "/sys/class/power_supply/battery": {
+          "capacity": "42",
+          "status": "Discharging",
+          "temp": "298"
+        },
+        "/sys/class/thermal/thermal_zone36": {
+          "type": "gpuss-4",
+          "temp": "49000"
+        },
+        "/sys/class/thermal/thermal_zone64": {
+          "type": "sys-therm-4",
+          "temp": "38994"
+        },
+        "/sys/class/thermal/thermal_zone26": {
+          "type": "cpu-1-0-1",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone2": {
+          "type": "cpu-0-0-0",
+          "temp": "54000"
+        },
+        "/sys/class/thermal/thermal_zone54": {
+          "type": "nsphmx-3",
+          "temp": "45700"
+        },
+        "/sys/class/thermal/thermal_zone82": {
+          "type": "sdr0_pa",
+          "temp": "-273000"
+        },
+        "/sys/class/thermal/thermal_zone16": {
+          "type": "pmih010x-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone44": {
+          "type": "camera-0",
+          "temp": "45900"
+        },
+        "/sys/class/thermal/thermal_zone72": {
+          "type": "pm8550vs_j_tz",
+          "temp": "46400"
+        },
+        "/sys/class/thermal/thermal_zone34": {
+          "type": "gpuss-2",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone62": {
+          "type": "sys-therm-2",
+          "temp": "46573"
+        },
+        "/sys/class/thermal/thermal_zone24": {
+          "type": "aoss-1",
+          "temp": "47100"
+        },
+        "/sys/class/thermal/thermal_zone0": {
+          "type": "aoss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone52": {
+          "type": "nsphmx-1",
+          "temp": "46100"
+        },
+        "/sys/class/thermal/thermal_zone80": {
+          "type": "usb",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone14": {
+          "type": "pmih010x-ibat-lvl1",
+          "temp": "84"
+        },
+        "/sys/class/thermal/thermal_zone42": {
+          "type": "mdmss-2",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone70": {
+          "type": "pm8550_gpio04_usr",
+          "temp": "40458"
+        },
+        "/sys/class/thermal/thermal_zone32": {
+          "type": "gpuss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone9": {
+          "type": "cpu-0-2-1",
+          "temp": "55200"
+        },
+        "/sys/class/thermal/thermal_zone60": {
+          "type": "shell_frame",
+          "temp": "30731"
+        },
+        "/sys/class/thermal/thermal_zone22": {
+          "type": "cpuss-0-0",
+          "temp": "55600"
+        },
+        "/sys/class/thermal/thermal_zone50": {
+          "type": "nsphvx-2",
+          "temp": "44900"
+        },
+        "/sys/class/thermal/thermal_zone79": {
+          "type": "pm8550ve_i_tz",
+          "temp": "38408"
+        },
+        "/sys/class/thermal/thermal_zone12": {
+          "type": "pmih010x-ibat-lvl0",
+          "temp": "55"
+        },
+        "/sys/class/thermal/thermal_zone40": {
+          "type": "mdmss-0",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone69": {
+          "type": "sys-therm-8",
+          "temp": "29896"
+        },
+        "/sys/class/thermal/thermal_zone30": {
+          "type": "cpuss-1-1",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone7": {
+          "type": "cpu-0-1-1",
+          "temp": "54000"
+        },
+        "/sys/class/thermal/thermal_zone59": {
+          "type": "shell_front",
+          "temp": "32681"
+        },
+        "/sys/class/thermal/thermal_zone20": {
+          "type": "pmih010x-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone49": {
+          "type": "nsphvx-1",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone77": {
+          "type": "pm8550ve_f_tz",
+          "temp": "43947"
+        },
+        "/sys/class/thermal/thermal_zone10": {
+          "type": "vbat",
+          "temp": "3759"
+        },
+        "/sys/class/thermal/thermal_zone39": {
+          "type": "gpuss-7",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone67": {
+          "type": "sys-therm-6",
+          "temp": "36852"
+        },
+        "/sys/class/thermal/thermal_zone29": {
+          "type": "cpuss-1-0",
+          "temp": "50200"
+        },
+        "/sys/class/thermal/thermal_zone5": {
+          "type": "cpu-0-1-0",
+          "temp": "53200"
+        },
+        "/sys/class/thermal/thermal_zone57": {
+          "type": "pmr735d_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone19": {
+          "type": "cpu-0-5-0",
+          "temp": "53600"
+        },
+        "/sys/class/thermal/thermal_zone47": {
+          "type": "aoss-3",
+          "temp": "47300"
+        },
+        "/sys/class/thermal/thermal_zone75": {
+          "type": "pm8550_tz",
+          "temp": "47779"
+        },
+        "/sys/class/thermal/thermal_zone37": {
+          "type": "gpuss-5",
+          "temp": "49400"
+        },
+        "/sys/class/thermal/thermal_zone65": {
+          "type": "sys-therm-5",
+          "temp": "40176"
+        },
+        "/sys/class/thermal/thermal_zone27": {
+          "type": "cpu-1-1-0",
+          "temp": "50500"
+        },
+        "/sys/class/thermal/thermal_zone3": {
+          "type": "cpu-0-0-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone55": {
+          "type": "ddr",
+          "temp": "48000"
+        },
+        "/sys/class/thermal/thermal_zone83": {
+          "type": "sdr0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone17": {
+          "type": "cpu-0-4-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone45": {
+          "type": "camera-1",
+          "temp": "45500"
+        },
+        "/sys/class/thermal/thermal_zone73": {
+          "type": "pmih010x_tz",
+          "temp": "37773"
+        },
+        "/sys/class/thermal/thermal_zone35": {
+          "type": "gpuss-3",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone63": {
+          "type": "sys-therm-3",
+          "temp": "30410"
+        },
+        "/sys/class/thermal/thermal_zone25": {
+          "type": "cpu-1-0-0",
+          "temp": "49800"
+        },
+        "/sys/class/thermal/thermal_zone1": {
+          "type": "pm8550-bcl-lvl0",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone53": {
+          "type": "nsphmx-2",
+          "temp": "44600"
+        },
+        "/sys/class/thermal/thermal_zone81": {
+          "type": "battery",
+          "temp": "29800"
+        },
+        "/sys/class/thermal/thermal_zone15": {
+          "type": "cpu-0-4-0",
+          "temp": "54000"
+        },
+        "/sys/class/thermal/thermal_zone43": {
+          "type": "mdmss-3",
+          "temp": "45500"
+        },
+        "/sys/class/thermal/thermal_zone71": {
+          "type": "svooc_mos_btb_usr",
+          "temp": "42822"
+        },
+        "/sys/class/thermal/thermal_zone33": {
+          "type": "gpuss-1",
+          "temp": "46300"
+        },
+        "/sys/class/thermal/thermal_zone61": {
+          "type": "shell_back",
+          "temp": "31626"
+        },
+        "/sys/class/thermal/thermal_zone23": {
+          "type": "cpuss-0-1",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone51": {
+          "type": "nsphmx-0",
+          "temp": "46500"
+        },
+        "/sys/class/thermal/thermal_zone13": {
+          "type": "cpu-0-3-1",
+          "temp": "53200"
+        },
+        "/sys/class/thermal/thermal_zone41": {
+          "type": "mdmss-1",
+          "temp": "45100"
+        },
+        "/sys/class/thermal/thermal_zone31": {
+          "type": "aoss-2",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone8": {
+          "type": "cpu-0-2-0",
+          "temp": "54400"
+        },
+        "/sys/class/thermal/thermal_zone21": {
+          "type": "cpu-0-5-1",
+          "temp": "54000"
+        },
+        "/sys/class/thermal/thermal_zone78": {
+          "type": "pm8550ve_g_tz",
+          "temp": "38910"
+        },
+        "/sys/class/thermal/thermal_zone11": {
+          "type": "cpu-0-3-0",
+          "temp": "52900"
+        },
+        "/sys/class/thermal/thermal_zone68": {
+          "type": "sys-therm-0",
+          "temp": "36968"
+        },
+        "/sys/class/thermal/thermal_zone6": {
+          "type": "pm8550-bcl-lvl2",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone58": {
+          "type": "socd",
+          "temp": "58"
+        },
+        "/sys/class/thermal/thermal_zone48": {
+          "type": "nsphvx-0",
+          "temp": "45300"
+        },
+        "/sys/class/thermal/thermal_zone76": {
+          "type": "pm8550ve_d_tz",
+          "temp": "42232"
+        },
+        "/sys/class/thermal/thermal_zone38": {
+          "type": "gpuss-6",
+          "temp": "47500"
+        },
+        "/sys/class/thermal/thermal_zone66": {
+          "type": "sys-therm-7",
+          "temp": "-40960"
+        },
+        "/sys/class/thermal/thermal_zone28": {
+          "type": "cpu-1-1-1",
+          "temp": "50200"
+        },
+        "/sys/class/thermal/thermal_zone4": {
+          "type": "pm8550-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone56": {
+          "type": "pm8010m_tz",
+          "temp": "37000"
+        },
+        "/sys/class/thermal/thermal_zone84": {
+          "type": "mmw_ific0",
+          "temp": "39000"
+        },
+        "/sys/class/thermal/thermal_zone18": {
+          "type": "pmih010x-bcl-lvl1",
+          "temp": "0"
+        },
+        "/sys/class/thermal/thermal_zone46": {
+          "type": "video",
+          "temp": "46700"
+        },
+        "/sys/class/thermal/thermal_zone74": {
+          "type": "pmih010x_lite_tz",
+          "temp": "52418"
+        }
+      }
+    }
+  },
+  "space_before": "Data, single: total=8388608, used=2097152\nSystem, DUP: total=8388608, used=16384\nMetadata, DUP: total=268435456, used=557056\nGlobalReserve, single: total=5767168, used=0\n",
+  "space_after": "Data, single: total=444596224, used=4194304\nSystem, DUP: total=8388608, used=16384\nMetadata, DUP: total=268435456, used=966656\nGlobalReserve, single: total=5767168, used=0\n",
+  "image_allocated_bytes": 20688896,
+  "all_files_remount_verified": true,
+  "host_after": {
+    "/proc/pressure/memory": "some avg10=0.46 avg60=0.84 avg300=0.55 total=16737422\nfull avg10=0.46 avg60=0.84 avg300=0.53 total=12682459\n",
+    "/proc/meminfo": "MemTotal:       15459816 kB\nMemFree:          443080 kB\nMemAvailable:    3792748 kB\nBuffers:           30688 kB\nCached:          3743840 kB\nSwapCached:        17764 kB\nActive:          3598572 kB\nInactive:        3574552 kB\nActive(anon):    1809040 kB\nInactive(anon):  1984340 kB\nActive(file):    1789532 kB\nInactive(file):  1590212 kB\nUnevictable:      225484 kB\nMlocked:          224112 kB\nSwapTotal:      16777212 kB\nSwapFree:       10775212 kB\nDirty:             84988 kB\nWriteback:             0 kB\nAnonPages:       3620968 kB\nMapped:          1814028 kB\nShmem:            201040 kB\nKReclaimable:     378180 kB\nSlab:            1068448 kB\nSReclaimable:     281792 kB\nSUnreclaim:       786656 kB\nKernelStack:      186188 kB\nShadowCallStack:       0 kB\nPageTables:       340064 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    24507120 kB\nCommitted_AS:   647584524 kB\nVmallocTotal:   257687552 kB\nVmallocUsed:      404548 kB\nVmallocChunk:          0 kB\nPercpu:            12288 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         655360 kB\nCmaFree:          141020 kB\nIonTotalCache:       768 kB\nIonTotalUsed:     526304 kB\nRsvPool:          550788 kB\nGPUTotalUsed:     538044 kB\nZramCompr:       1583956 kB\n",
+    "/sys/devices/system/cpu/cpufreq/policy6": {
+      "related_cpus": "6 7",
+      "scaling_cur_freq": "1017600",
+      "scaling_max_freq": "3513600"
+    },
+    "/sys/devices/system/cpu/cpufreq/policy0": {
+      "related_cpus": "0 1 2 3 4 5",
+      "scaling_cur_freq": "1785600",
+      "scaling_max_freq": "2400000"
+    },
+    "/sys/class/power_supply/battery": {
+      "capacity": "42",
+      "status": "Discharging",
+      "temp": "298"
+    },
+    "/sys/class/thermal/thermal_zone36": {
+      "type": "gpuss-4",
+      "temp": "49000"
+    },
+    "/sys/class/thermal/thermal_zone64": {
+      "type": "sys-therm-4",
+      "temp": "39038"
+    },
+    "/sys/class/thermal/thermal_zone26": {
+      "type": "cpu-1-0-1",
+      "temp": "50500"
+    },
+    "/sys/class/thermal/thermal_zone2": {
+      "type": "cpu-0-0-0",
+      "temp": "54800"
+    },
+    "/sys/class/thermal/thermal_zone54": {
+      "type": "nsphmx-3",
+      "temp": "45700"
+    },
+    "/sys/class/thermal/thermal_zone82": {
+      "type": "sdr0_pa",
+      "temp": "-273000"
+    },
+    "/sys/class/thermal/thermal_zone16": {
+      "type": "pmih010x-bcl-lvl0",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone44": {
+      "type": "camera-0",
+      "temp": "45900"
+    },
+    "/sys/class/thermal/thermal_zone72": {
+      "type": "pm8550vs_j_tz",
+      "temp": "46602"
+    },
+    "/sys/class/thermal/thermal_zone34": {
+      "type": "gpuss-2",
+      "temp": "45900"
+    },
+    "/sys/class/thermal/thermal_zone62": {
+      "type": "sys-therm-2",
+      "temp": "46392"
+    },
+    "/sys/class/thermal/thermal_zone24": {
+      "type": "aoss-1",
+      "temp": "47100"
+    },
+    "/sys/class/thermal/thermal_zone0": {
+      "type": "aoss-0",
+      "temp": "46700"
+    },
+    "/sys/class/thermal/thermal_zone52": {
+      "type": "nsphmx-1",
+      "temp": "45700"
+    },
+    "/sys/class/thermal/thermal_zone80": {
+      "type": "usb",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone14": {
+      "type": "pmih010x-ibat-lvl1",
+      "temp": "98"
+    },
+    "/sys/class/thermal/thermal_zone42": {
+      "type": "mdmss-2",
+      "temp": "44800"
+    },
+    "/sys/class/thermal/thermal_zone70": {
+      "type": "pm8550_gpio04_usr",
+      "temp": "40591"
+    },
+    "/sys/class/thermal/thermal_zone32": {
+      "type": "gpuss-0",
+      "temp": "46300"
+    },
+    "/sys/class/thermal/thermal_zone9": {
+      "type": "cpu-0-2-1",
+      "temp": "55200"
+    },
+    "/sys/class/thermal/thermal_zone60": {
+      "type": "shell_frame",
+      "temp": "30731"
+    },
+    "/sys/class/thermal/thermal_zone22": {
+      "type": "cpuss-0-0",
+      "temp": "55200"
+    },
+    "/sys/class/thermal/thermal_zone50": {
+      "type": "nsphvx-2",
+      "temp": "44900"
+    },
+    "/sys/class/thermal/thermal_zone79": {
+      "type": "pm8550ve_i_tz",
+      "temp": "38408"
+    },
+    "/sys/class/thermal/thermal_zone12": {
+      "type": "pmih010x-ibat-lvl0",
+      "temp": "100"
+    },
+    "/sys/class/thermal/thermal_zone40": {
+      "type": "mdmss-0",
+      "temp": "46700"
+    },
+    "/sys/class/thermal/thermal_zone69": {
+      "type": "sys-therm-8",
+      "temp": "29903"
+    },
+    "/sys/class/thermal/thermal_zone30": {
+      "type": "cpuss-1-1",
+      "temp": "51700"
+    },
+    "/sys/class/thermal/thermal_zone7": {
+      "type": "cpu-0-1-1",
+      "temp": "54000"
+    },
+    "/sys/class/thermal/thermal_zone59": {
+      "type": "shell_front",
+      "temp": "32681"
+    },
+    "/sys/class/thermal/thermal_zone20": {
+      "type": "pmih010x-bcl-lvl2",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone49": {
+      "type": "nsphvx-1",
+      "temp": "45300"
+    },
+    "/sys/class/thermal/thermal_zone77": {
+      "type": "pm8550ve_f_tz",
+      "temp": "44013"
+    },
+    "/sys/class/thermal/thermal_zone10": {
+      "type": "vbat",
+      "temp": "3755"
+    },
+    "/sys/class/thermal/thermal_zone39": {
+      "type": "gpuss-7",
+      "temp": "47500"
+    },
+    "/sys/class/thermal/thermal_zone67": {
+      "type": "sys-therm-6",
+      "temp": "36931"
+    },
+    "/sys/class/thermal/thermal_zone29": {
+      "type": "cpuss-1-0",
+      "temp": "50900"
+    },
+    "/sys/class/thermal/thermal_zone5": {
+      "type": "cpu-0-1-0",
+      "temp": "52900"
+    },
+    "/sys/class/thermal/thermal_zone57": {
+      "type": "pmr735d_tz",
+      "temp": "37000"
+    },
+    "/sys/class/thermal/thermal_zone19": {
+      "type": "cpu-0-5-0",
+      "temp": "53200"
+    },
+    "/sys/class/thermal/thermal_zone47": {
+      "type": "aoss-3",
+      "temp": "47300"
+    },
+    "/sys/class/thermal/thermal_zone75": {
+      "type": "pm8550_tz",
+      "temp": "48417"
+    },
+    "/sys/class/thermal/thermal_zone37": {
+      "type": "gpuss-5",
+      "temp": "49400"
+    },
+    "/sys/class/thermal/thermal_zone65": {
+      "type": "sys-therm-5",
+      "temp": "40228"
+    },
+    "/sys/class/thermal/thermal_zone27": {
+      "type": "cpu-1-1-0",
+      "temp": "51300"
+    },
+    "/sys/class/thermal/thermal_zone3": {
+      "type": "cpu-0-0-1",
+      "temp": "54000"
+    },
+    "/sys/class/thermal/thermal_zone55": {
+      "type": "ddr",
+      "temp": "47600"
+    },
+    "/sys/class/thermal/thermal_zone83": {
+      "type": "sdr0",
+      "temp": "39000"
+    },
+    "/sys/class/thermal/thermal_zone17": {
+      "type": "cpu-0-4-1",
+      "temp": "54400"
+    },
+    "/sys/class/thermal/thermal_zone45": {
+      "type": "camera-1",
+      "temp": "44800"
+    },
+    "/sys/class/thermal/thermal_zone73": {
+      "type": "pmih010x_tz",
+      "temp": "37271"
+    },
+    "/sys/class/thermal/thermal_zone35": {
+      "type": "gpuss-3",
+      "temp": "46700"
+    },
+    "/sys/class/thermal/thermal_zone63": {
+      "type": "sys-therm-3",
+      "temp": "30426"
+    },
+    "/sys/class/thermal/thermal_zone25": {
+      "type": "cpu-1-0-0",
+      "temp": "50200"
+    },
+    "/sys/class/thermal/thermal_zone1": {
+      "type": "pm8550-bcl-lvl0",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone53": {
+      "type": "nsphmx-2",
+      "temp": "44600"
+    },
+    "/sys/class/thermal/thermal_zone81": {
+      "type": "battery",
+      "temp": "29800"
+    },
+    "/sys/class/thermal/thermal_zone15": {
+      "type": "cpu-0-4-0",
+      "temp": "54000"
+    },
+    "/sys/class/thermal/thermal_zone43": {
+      "type": "mdmss-3",
+      "temp": "45900"
+    },
+    "/sys/class/thermal/thermal_zone71": {
+      "type": "svooc_mos_btb_usr",
+      "temp": "42740"
+    },
+    "/sys/class/thermal/thermal_zone33": {
+      "type": "gpuss-1",
+      "temp": "46700"
+    },
+    "/sys/class/thermal/thermal_zone61": {
+      "type": "shell_back",
+      "temp": "31626"
+    },
+    "/sys/class/thermal/thermal_zone23": {
+      "type": "cpuss-0-1",
+      "temp": "54400"
+    },
+    "/sys/class/thermal/thermal_zone51": {
+      "type": "nsphmx-0",
+      "temp": "46500"
+    },
+    "/sys/class/thermal/thermal_zone13": {
+      "type": "cpu-0-3-1",
+      "temp": "53200"
+    },
+    "/sys/class/thermal/thermal_zone41": {
+      "type": "mdmss-1",
+      "temp": "44800"
+    },
+    "/sys/class/thermal/thermal_zone31": {
+      "type": "aoss-2",
+      "temp": "47100"
+    },
+    "/sys/class/thermal/thermal_zone8": {
+      "type": "cpu-0-2-0",
+      "temp": "54400"
+    },
+    "/sys/class/thermal/thermal_zone21": {
+      "type": "cpu-0-5-1",
+      "temp": "53200"
+    },
+    "/sys/class/thermal/thermal_zone78": {
+      "type": "pm8550ve_g_tz",
+      "temp": "38910"
+    },
+    "/sys/class/thermal/thermal_zone11": {
+      "type": "cpu-0-3-0",
+      "temp": "52900"
+    },
+    "/sys/class/thermal/thermal_zone68": {
+      "type": "sys-therm-0",
+      "temp": "37072"
+    },
+    "/sys/class/thermal/thermal_zone6": {
+      "type": "pm8550-bcl-lvl2",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone58": {
+      "type": "socd",
+      "temp": "58"
+    },
+    "/sys/class/thermal/thermal_zone48": {
+      "type": "nsphvx-0",
+      "temp": "45300"
+    },
+    "/sys/class/thermal/thermal_zone76": {
+      "type": "pm8550ve_d_tz",
+      "temp": "42366"
+    },
+    "/sys/class/thermal/thermal_zone38": {
+      "type": "gpuss-6",
+      "temp": "47800"
+    },
+    "/sys/class/thermal/thermal_zone66": {
+      "type": "sys-therm-7",
+      "temp": "-40960"
+    },
+    "/sys/class/thermal/thermal_zone28": {
+      "type": "cpu-1-1-1",
+      "temp": "50900"
+    },
+    "/sys/class/thermal/thermal_zone4": {
+      "type": "pm8550-bcl-lvl1",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone56": {
+      "type": "pm8010m_tz",
+      "temp": "37000"
+    },
+    "/sys/class/thermal/thermal_zone84": {
+      "type": "mmw_ific0",
+      "temp": "39000"
+    },
+    "/sys/class/thermal/thermal_zone18": {
+      "type": "pmih010x-bcl-lvl1",
+      "temp": "0"
+    },
+    "/sys/class/thermal/thermal_zone46": {
+      "type": "video",
+      "temp": "47100"
+    },
+    "/sys/class/thermal/thermal_zone74": {
+      "type": "pmih010x_lite_tz",
+      "temp": "52350"
+    }
+  }
+}

@@ -11,7 +11,9 @@ bundle=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
 mkdir -p "$dist"
 stage=$(mktemp -d "$dist/.perf-package.XXXXXX")
 trap 'rmdir "$stage" 2>/dev/null || true' EXIT
-cp -a "$bundle" "$stage/btrfs-arm64-perf"
+mkdir "$stage/btrfs-arm64-perf"
+tar -C "$bundle" --exclude=__pycache__ --exclude='*.pyc' --exclude='*.pyo' -cf - . |
+    tar -C "$stage/btrfs-arm64-perf" -xf -
 install -m 755 "$built/libexec/lklfuse" "$stage/btrfs-arm64-perf/libexec/lklfuse"
 install -m 755 "$built/lib/libbtrfs-control.so" "$stage/btrfs-arm64-perf/lib/libbtrfs-control.so"
 if [ -f "$built/libexec/btrfs" ]; then
